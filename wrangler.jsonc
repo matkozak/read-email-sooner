@@ -4,7 +4,7 @@
  */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "little-sun-e56f",
+	"name": "read-email-sooner",
 	"main": "src/index.ts",
 	"compatibility_date": "2025-09-27",
 	"observability": {
