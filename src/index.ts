@@ -12,12 +12,18 @@
  */
 import PostalMime from "postal-mime";
 
+type EmailMetadata = {
+	from: string;
+	subject: string;
+	date: string;
+};
+
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		const url = new URL(request.url);
 		const key = url.pathname.slice(1);
 		console.log(key);
-		const { value, metadata } = await env.EMAIL_KV.getWithMetadata(key);
+		const { value, metadata } = await env.EMAIL_KV.getWithMetadata<EmailMetadata>(key);
 		if (!value) {
 			return new Response("Not found", { status: 404 });
 		}
@@ -26,6 +32,7 @@ export default {
 			<html>
 				<head>
 					<meta charset="utf-8">
+					<title>${metadata?.subject}</title>
 				</head>
 				<body>
 					${value}
@@ -50,15 +57,14 @@ export default {
 		const processed = body.trim();
 
 		const key = crypto.randomUUID();
+		const metadata: EmailMetadata = {
+			from: parsed?.from?.name ?? parsed?.from?.address ?? message.from ?? "unknown",
+			subject: parsed.subject ?? "untitled",
+			date: parsed.date ?? new Date().toISOString(),
+		};
+
 		console.log(key);
 		console.log(processed);
-		await env.EMAIL_KV.put(key, processed, {
-			metadata: {
-				from: message.from,
-				to: message.to,
-				subject: parsed.subject,
-				date: parsed.date,
-			},
-		});
+		await env.EMAIL_KV.put(key, processed, { metadata });
 	},
 } satisfies ExportedHandler<Env>;
