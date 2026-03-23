@@ -63,6 +63,6 @@ export default {
 
 		console.log(key);
 		console.log(processed);
-		await env.EMAIL_KV.put(key, processed, { metadata });
+		await env.EMAIL_KV.put(key, processed, { metadata, expirationTtl: 3600 });
 	},
 } satisfies ExportedHandler<Env>;
