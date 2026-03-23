@@ -13,7 +13,7 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"kv_namespaces": [
 		{
-			"binding": "read_email_sooner",
+			"binding": "EMAIL_KV",
 			"id": "df48019e6cd540d8bab6d7c5c6d16d27",
 		},
 	],
