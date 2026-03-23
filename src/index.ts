@@ -10,12 +10,30 @@
  *
  * Learn more at https://developers.cloudflare.com/workers/
  */
-import { randomUUID } from "node:crypto";
 import PostalMime from "postal-mime";
 
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
-		return new Response("Hello World!");
+		const url = new URL(request.url);
+		const key = url.pathname.slice(1);
+		console.log(key);
+		const { value, metadata } = await env.EMAIL_KV.getWithMetadata(key);
+		if (!value) {
+			return new Response("Not found", { status: 404 });
+		}
+		const html = `
+			<!DOCTYPE html>
+			<html>
+				<head>
+					<meta charset="utf-8">
+				</head>
+				<body>
+					${value}
+				</body>
+			</html>`;
+		return new Response(html, {
+			headers: { "Content-Type": "text/html;charset=utf-8" },
+		});
 	},
 	async email(message, env, ctx) {
 		const rawEmail = await new Response(message.raw).text();
@@ -31,7 +49,7 @@ export default {
 		// whatever light processing want
 		const processed = body.trim();
 
-		const key = randomUUID();
+		const key = crypto.randomUUID();
 		console.log(key);
 		console.log(processed);
 		await env.EMAIL_KV.put(key, processed, {
