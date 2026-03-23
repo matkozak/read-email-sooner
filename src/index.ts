@@ -22,6 +22,9 @@ export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		const url = new URL(request.url);
 		const key = url.pathname.slice(1);
+		if (key === "") {
+			return new Response("ok");
+		}
 		console.log(key);
 		const { value, metadata } = await env.EMAIL_KV.getWithMetadata<EmailMetadata>(key);
 		if (!value) {
@@ -42,16 +45,11 @@ export default {
 			headers: { "Content-Type": "text/html;charset=utf-8" },
 		});
 	},
+
 	async email(message, env, ctx) {
 		const rawEmail = await new Response(message.raw).text();
 		const parsed = await PostalMime.parse(rawEmail);
-
-		// parsed.text  — plaintext body (or null)
-		// parsed.html  — HTML body (or null)
-		// parsed.attachments — array of { filename, mimeType, content }
-		// parsed.subject, parsed.from, parsed.to, parsed.date, etc.
-
-		const body = parsed.text ?? parsed.html ?? "";
+		const body = parsed.html ?? parsed.text ?? "nothing";
 
 		// whatever light processing want
 		const processed = body.trim();
