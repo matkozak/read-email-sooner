@@ -64,5 +64,15 @@ export default {
 		console.log(key);
 		console.log(processed);
 		await env.EMAIL_KV.put(key, processed, { metadata, expirationTtl: 3600 });
+		// call instapaper
+		const credentials = btoa(`${env.INSTAPAPER_USERNAME}:${env.INSTAPAPER_PASSWORD}`);
+		await fetch("https://www.instapaper.com/api/add", {
+			method: "POST",
+			headers: { Authorization: `Basic ${credentials}` },
+			body: new URLSearchParams({
+				url: `${env.WORKER_URL}/${key}`,
+				title: metadata.subject,
+			}),
+		});
 	},
 } satisfies ExportedHandler<Env>;
