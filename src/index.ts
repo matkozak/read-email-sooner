@@ -35,6 +35,7 @@ export default {
 			<html>
 				<head>
 					<meta charset="utf-8">
+					<meta name="author" content="${metadata?.from}">
 					<title>${metadata?.subject}</title>
 				</head>
 				<body>
