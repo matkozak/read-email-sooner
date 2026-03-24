@@ -35,7 +35,7 @@
 	 * https://developers.cloudflare.com/workers/configuration/secrets/
 	 */
 	"vars": {
-		"WORKER_URL": "https://read-email-sooner.gippity.workers.dev/",
+		"WORKER_URL": "https://read-email-sooner.gippity.workers.dev",
 	},
 	/**
 	 * Static Assets
