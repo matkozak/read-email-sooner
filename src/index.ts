@@ -1,5 +1,7 @@
 import { parseEmail, serve, EmailMetadata } from "./email";
 
+const KV_TTL_SECONDS = 30 * 24 * 60 * 60;
+
 export default {
 	async fetch(request, env, ctx): Promise<Response> {
 		const url = new URL(request.url);
@@ -30,7 +32,7 @@ export default {
 		}
 
 		const { doc, metadata } = await parseEmail(message);
-		await env.EMAIL_KV.put(key, doc, { metadata, expirationTtl: 604_800 });
+		await env.EMAIL_KV.put(key, doc, { metadata, expirationTtl: KV_TTL_SECONDS });
 		const credentials = btoa(`${env.INSTAPAPER_USERNAME}:${env.INSTAPAPER_PASSWORD}`);
 		await fetch("https://www.instapaper.com/api/add", {
 			method: "POST",
