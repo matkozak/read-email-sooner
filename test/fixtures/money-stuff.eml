@@ -1,0 +1,1794 @@
+Delivered-To: fixture-recipient@example.com
+Received: by 2002:ad4:5c65:0:b0:89c:6614:8c12 with SMTP id i5csp475169qvh;
+        Wed, 18 Mar 2026 09:38:03 -0700 (PDT)
+X-Received: by 2002:a05:690c:9a0f:b0:79a:225a:6ba7 with SMTP id 00721157ae682-79a718c7007mr40475457b3.20.1773851883552;
+        Wed, 18 Mar 2026 09:38:03 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773851883; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Rc41+jwSoNrj9RvGEzkmYTYyiqMCrqadHkWuzm/sDtdk3f0hjsVeoPsDFYuV02C7Co
+         YobfsyBh15vlqIqcFnlRb+382Z4S6lXIivqEpQmdqEANok1/DKSDRsAtmpd4udkYNUkQ
+         jnmAxuwzZeGyYwABlmBEuX3SN1m45IvqvH8PraiJ8ScqmOfp1uQEmnLAwwlxrmroH11x
+         giu7m7A4W0bjI+3mq3BkVzgiO9bEWM69dwesHgyDCpx9qj+phTgTcqAlVuwhejzUdFQg
+         CVEKLg8BD85bnggFTHC0pL/WdW2OM/Z79Aec2YDFiOF+c1SILRzRJ0p4okLh5PvdQaAW
+         G31Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:from:subject:list-unsubscribe-post:reply-to
+         :list-unsubscribe:mime-version:date:message-id:to:dkim-signature;
+        bh=mOZJ84UV+5IKhL/IW4IoxihLxxa2PdIfgPl4giE3Cos=;
+        fh=h53+7Ny7PpMVJycPRwBIV84G3+Kmhv68EC+W6jW1htA=;
+        b=M9Gdd4XrUuMR3ArXK7s81yYkuFWsKxvyI8SKKj3Djak1vsyUQHGm/YhSuxTxbvT5qn
+         pR4hIg9vEMH8RqJktafDY9auLu3nFHl/F8w8DmgX6VtupZexoVXqWJaLjcahYAzR8XON
+         zHndKJG0m8+9/AfnVbKTp0iQNCgSw1dBPnsew8v/bDCj60W7LFyT82FiWd6c4RABH6Ou
+         wb6d7j3fuW/EUjY5VaCj5+YO7UxR5foLVCxjEq5VjVtTWdHqjuM42IkzxiajYzWl8AUk
+         KLK2elm/3blCoZ7sA3DG4K6rNGaOYk9E/NQN1mMQtVPwBEF9yC+H55wFOgTKvtMn0vnf
+         SDSQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@news.bloomberg.com header.s=20240320 header.b="oxb4h/c2";
+       spf=pass (google.com: domain of msprvs1=205379bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com designates 168.203.32.19 as permitted sender) smtp.mailfrom="msprvs1=205379Bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=news.bloomberg.com
+Return-Path: <msprvs1=205379Bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com>
+Received: from mta-203-32-19.sparkpostmail.com (mta-203-32-19.sparkpostmail.com. [168.203.32.19])
+        by mx.google.com with ESMTPS id 00721157ae682-79a715d9fcdsi28704227b3.103.2026.03.18.09.38.03
+        for <fixture-recipient@example.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 18 Mar 2026 09:38:03 -0700 (PDT)
+Received-SPF: pass (google.com: domain of msprvs1=205379bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com designates 168.203.32.19 as permitted sender) client-ip=168.203.32.19;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@news.bloomberg.com header.s=20240320 header.b="oxb4h/c2";
+       spf=pass (google.com: domain of msprvs1=205379bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com designates 168.203.32.19 as permitted sender) smtp.mailfrom="msprvs1=205379Bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=news.bloomberg.com
+Return-Path: <msprvs1=205379Bg3-nre=bounces-280172-1781@bounce.news.bloomberg.com>
+X-MSFBL: REDACTED
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=news.bloomberg.com;
+	s=20240320; t=1773851879; i=@news.bloomberg.com;
+	bh=mOZJ84UV+5IKhL/IW4IoxihLxxa2PdIfgPl4giE3Cos=;
+	h=To:Message-ID:Date:Content-Type:List-Unsubscribe:
+	 List-Unsubscribe-Post:Subject:From:From:To:Cc:Subject;
+	b=oxb4h/c2kinLBmrsmEK96LiLF9Y6n8zd0n6uxSscQEngBhlr+yZNfD7zeohPxjNIb
+	 dLs/KMzQ2sJHqB02QgL+FQmeR0ilasT6dfkUyDH6EXe+YpfGc7iZE/NvmPSWcugOCo
+	 SQNUpt6u6AnkzHbak9PnPR4iimDwke+qSqcnF96BPRdyK/N9w++CBoaggfuKgXryQk
+	 lHP/8w7jXS4FRntrJncAXHp9GInaosa+7V7URp5TU93zR0jRQnseu2IVksoetnMHDV
+	 uxSwSD2geTg/CJ5F9cZgFaCXoHnPx37EGXtC8bMwBKfZfP0C1fZqycR0I3gxwZ2Ji+
+	 ddEws+2RpPYtA==
+Received: from [10.90.45.0] ([10.90.45.0])
+	by i-0e64970d7181a315a.mta1vrest.sd.prd.sparkpost (ecelerity 5.2.0.75207 r(msys-ecelerity:tags/5.2.0.3)) with REST
+	id 8E/19-01040-7E4DAB96; Wed, 18 Mar 2026 16:37:59 +0000
+To: fixture-recipient@example.com
+Message-ID: <fixture-message-id.invalid>
+Date: Wed, 18 Mar 2026 16:37:59 +0000
+Content-Type: multipart/alternative; boundary="_----sZyXeg46LKcc7/3p73AeMw===_FD/19-01040-7E4DAB96"
+MIME-Version: 1.0
+X-Campaign-ID: 17334030
+List-Unsubscribe: <https://www.bloomberg.com/email-settings/out/?l=1&cid=1002&uid=REDACTED>,<mailto:unsubscribe+redacted@unsubscribe.iterable.com>
+X-Message-ID: REDACTED
+X-Feedback-ID: REDACTED
+Reply-To: noreply@news.bloomberg.com
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Subject: Money Stuff: Tokens Are Not Securities
+From: "Matt Levine" <noreply@news.bloomberg.com>
+Feedback-ID: REDACTED
+
+--_----sZyXeg46LKcc7/3p73AeMw===_FD/19-01040-7E4DAB96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+
+Money Stuff =0A Crypto, PE, Musk, Milton, cowbell, SPACE. =0A=0AView in bro=
+wser <https://bloom.bg/4rDo7V2> =0A <https://bloom.bg/4rClIdi> =0A=0A =0A<h=
+ttps://sli.bloomberg.com/click=3Fs=3D1149004&li=3D17334030&m=3D73da8a7b47a7=
+1489358d810a0476d0dd&p=3D03182026&lctg=3D2fc14e0c-d601-47f3-b206-ec2d489a7f=
+86&stpe=3Ddefault>=0A =0A<https://sli.bloomberg.com/click=3Fs=3D1149004&li=
+=3D17334030&m=3D73da8a7b47a71489358d810a0476d0dd&p=3D03182026&lctg=3D2fc14e=
+0c-d601-47f3-b206-ec2d489a7f86&stpe=3Ddefault>=0A=0A=0AProgramming note: Mo=
+ney Stuff will be off tomorrow and Friday, back on Monday.=0A=0A=0ASEC toke=
+n taxonomy=0A=0AIn the late 2010s and early 2020s, you could raise hundreds=
+ of millions of =0Adollars for a business by selling =E2=80=9Ctokens=E2=80=
+=9D =E2=80=9Cof=E2=80=9D the business, tokens that were =0Ain some loose bu=
+t definite sense linked to the economic success of that =0Abusiness. You co=
+uld go around saying =E2=80=9Cwe are launching the next hot crypto =0Aproto=
+col, and it isgoing to be <https://bloom.bg/40zqWvn> =E2=80=98a life-changi=
+ng, you =0Aknow, world-altering protocol that=E2=80=99s gonna replace all t=
+he big banks,=E2=80=99 and when =0Ait does that the tokens of the protocol =
+will be worth a lot of money, so you =0Ashould buy some.=E2=80=9D People wo=
+uld believe you, so they would buy the tokens, from =0Ayou, and then you wo=
+uld have money to build your business. If you built the =0Abusiness success=
+fully, the tokens probablywould be worth a lot of money, and =0Athe people =
+who bought them would get a nice return on their investment.=0A=0AThe US Se=
+curities and Exchange Commission, in the late 2010s and early 2020s, =0Aobj=
+ected to this state of affairs. Its objection had two main strands:=0A=0A *=
+ That proposition =E2=80=94 =E2=80=9Cgive us money to build a business, and=
+ you=E2=80=99ll get rich =0Awhen we succeed=E2=80=9D =E2=80=94 is obviously=
+ asecurities offering, there are rules that =0Aregulate the registration an=
+d disclosure of securities offerings, and the =0Acrypto businesses tended n=
+ot to follow those rules. =0A * Also sometimes the people who raised the mo=
+ney would steal it, or would lie =0Aabout the business they were building, =
+or would otherwise commit what the SEC =0Awould call securities fraud. =0AT=
+he SEC pursued the first objection in an interesting way. It sued a few tok=
+en =0Aissuers for violating securities laws, some because they were lying a=
+nd =0Astealing the money, but otherspurely for technical reasons, because t=
+hey had =0Asold tokens without following SEC registration and disclosure re=
+quirements. But =0Athe SEC also <https://bloom.bg/41icpUV> went after crypt=
+o exchanges =0A<https://bloom.bg/4ssuprN>. The theory was that, because the=
+se token offerings =0Aweresecurities offerings, therefore the tokens were s=
+ecurities. Therefore, the =0Aexchanges that listed the tokens had to regist=
+er with the SEC as national =0Asecurities exchanges. The crypto exchanges w=
+ere not registered with the SEC, in =0Apart because being a registered nati=
+onal securities exchange would in various =0Aways be impractical for a cryp=
+to exchange, and in larger part because the SEC =0Aprobably wouldn=E2=80=99=
+t let them <https://bloom.bg/3NamHTZ>. =0A=0AThere was a lot of pushback ag=
+ainst the SEC from the crypto industry. Tokens, =0Apeople argued, are notse=
+curities; they are tokens. They are something else, =0Asomething new, not s=
+ubject to SEC jurisdiction. The strong form of this =0Aargument would be: =
+=E2=80=9CTokens are not securities, so token offerings are not =0Asecuritie=
+s offerings, so we don=E2=80=99t have to register them or follow SEC =0Adis=
+closure requirements.=E2=80=9D Token issuers sometimes made this argument.=
+=0A=0AA weaker form of the argument would be: =E2=80=9COkay, sure, selling =
+tokens to raise =0Amoney to build a business does look like a securities of=
+fering. So, fine, those =0Aofferings should comply with SEC rules, either b=
+y registering them or by =0Ameeting some exemption from registration (like =
+selling only to foreigners, or =0Aonly to accredited investors). But just b=
+ecause thetoken offering is a =0Asecurities offering, that doesn=E2=80=99t =
+make thetoken a security. When a crypto =0Aissuer sells tokens to raise mon=
+ey, sure, it should have to follow SEC rules, =0Abecause it is raising mone=
+y from investors and undertaking to build a business. =0ABut when those tok=
+ens start trading, they are just tokens; people buy them for =0Aall sorts o=
+f reasons, not necessarily because anyone promised to build a =0Abusiness.=
+=E2=80=9D=0A=0AI never found this argument  entirely convincing <https://bl=
+oom.bg/4biRrLN>, =0Abut it has a real logic to it. Cryptoissuers with caref=
+ul lawyers followed this =0Alogic: They would raise money from institutiona=
+l investors in exempt securities =0Aofferings by selling them SAFTs, =E2=80=
+=9Csimple agreements for future tokens,=E2=80=9D and =0Athen once they had =
+built the business out they would deliver the tokens, which =0Athe investor=
+s could go sell on a crypto exchange. The SAFT was a securities =0Aoffering=
+, they argued, but the underlying tokens were not.=0A=0AAnd crypto exchange=
+s definitely followed this logic: =E2=80=9CHey, whatever some =0Aissuer did=
+ or did not promise when it was raising money is not our problem, but =0Ano=
+w these tokens are just tokens and we want to trade them without worrying =
+=0Aabout securities law.=E2=80=9D=0A=0AThe crypto industry had some  wins <=
+https://bloom.bg/4biRrLN> and  losses =0A<https://bloom.bg/4lzgg9L> in cour=
+t, but in the broader sense it definitively =0Awon the argument: Donald Tru=
+mp promised to roll back crypto regulation, the =0Acrypto industry mostly s=
+upported him, he won the election, and yesterdaythe SEC =0Aannounced <https=
+://bloom.bg/3PJvTiJ>:=0A=0AThe Securities and Exchange Commission (SEC) tod=
+ay issued an interpretation =0Aclarifying how the federal securities laws a=
+pply to certain crypto assets and =0Atransactions involving crypto assets. =
+...=0A=0A=E2=80=9CAfter more than a decade of uncertainty, this interpreta=
+tion will provide =0Amarket participants with a clear understanding of how =
+the Commission treats =0Acrypto assets under federal securities laws. This =
+is what regulatory agencies =0Aare supposed to do: draw clear lines in clea=
+r terms,=E2=80=9D said SEC Chairman Paul S. =0AAtkins. =E2=80=9CIt also ack=
+nowledges what the former administration refused to =0Arecognize =E2=80=93 =
+that most crypto assets are not themselves securities. And it =0Areflects t=
+he reality that investment contracts can come to an end. This effort =0Aser=
+ves as an important bridge for entrepreneurs and investors as Congress work=
+s =0Ato advance bipartisan market structure legislation, which I look forwa=
+rd to =0Aimplementing with Chairman Selig in the near future.=E2=80=9D=0A=
+=0AHere is the interpretation <https://bloom.bg/4ssupYP>. Some highlights:=
+=0A=0A * Most tokens you can think of, including =E2=80=9CAptos (APT); Aval=
+anche (AVAX); =0ABitcoin (BTC); Bitcoin Cash (BCH); Cardano (ADA); Chainlin=
+k (LINK); Dogecoin =0A(DOGE); Ether (ETH); Hedera (HBAR); Litecoin (LTC); P=
+olkadot (DOT); Shiba Inu =0A(SHIB); Solana (SOL); Stellar (XLM); Tezos (XTZ=
+); and XRP (XRP)=E2=80=9D are =E2=80=9Cdigital =0Acommodities,=E2=80=9D and=
+ thus not securities. =0A * Most nonfungible tokens you can think of, inclu=
+ding =E2=80=9CCryptoPunks, Chromie =0ASquiggles, Fan Tokens, WIF, and VCOIN=
+=E2=80=9D are =E2=80=9Cdigital collectibles,=E2=80=9D and thus not =0Asecur=
+ities. =0A * Payment stablecoins are not securities. =0A * Shares of stock =
+wrapped in tokens are obviously securities,  come on man =0A<https://bloom.=
+bg/3PKgjDx>. =0A * Mining and staking, in which token holders can lock up t=
+heir tokens to =0Areceive token rewards, are not securities. (Previously th=
+e SEC argued =0A<https://bloom.bg/4rCQFOg> that staking programs are securi=
+ties.) =0ABut the main thing is probably that the SEC adopted the =E2=80=9C=
+securities offerings =0Adon=E2=80=99t make securities=E2=80=9D theory. The =
+relevant Supreme Court case,SEC v. W.J. =0AHowey Co. <https://bloom.bg/4sPC=
+eHL>, defines when something is an =E2=80=9Cinvestment =0Acontract=E2=80=9D=
+ and thus a security <https://bloom.bg/4ssuprN>. Yesterday=E2=80=99s =0Aint=
+erpretation says:=0A=0AA non-security crypto asset becomes subject to an in=
+vestment contract when an =0Aissuer offers it by inducing an investment of =
+money in a common enterprise with =0Arepresentations or promises to underta=
+ke essential managerial efforts from =0Awhich a purchaser would reasonably =
+expect to derive profits.=0A=0AThe issuer=E2=80=99s representations or prom=
+ises to engage in essential managerial =0Aefforts from which a purchaser wo=
+uld reasonably expect to derive profits, when =0Acombined with an investmen=
+t of money in a common enterprise, creates an =0Ainvestment contract under =
+theHowey test. As is the case with other non-security =0Aassets, the fact t=
+hat a non-security crypto asset is subject to an investment =0Acontract doe=
+s not transform the non-security crypto asset itself into a =0Asecurity. =
+=E2=80=A6=0A=0AA non-security crypto asset that was offered and sold subjec=
+t to an investment =0Acontract does not necessarily remain subject to the a=
+ssociated investment =0Acontract in perpetuity.=0A=0AThe token can stop bei=
+ng a security in two ways: The issuer can fulfill its =0Apromises by comple=
+ting =E2=80=9Cthe essential managerial efforts it represented or =0Apromise=
+d it would undertake,=E2=80=9D or it cangive up, so that it =E2=80=9Cbecome=
+[s] clear to =0Ainvestors that the issuer has neither conducted the essenti=
+al managerial =0Aefforts it represented or promised it would undertake nor =
+indicated that it =0Astill intends to conduct such efforts.=E2=80=9D=0A=0AT=
+hus, loosely speaking, a crypto business can raise money to build its crypt=
+o =0Aprotocol, but that is probably a securities offering. (Perhaps it=E2=
+=80=99s a SAFT to =0Ainstitutional investors, so exempt from SEC registrati=
+on.) But once it builds =0Aits protocol, the tokens can trade freely withou=
+t being securities; theexchanges=0Aare fine. Also if it doesn=E2=80=99t bui=
+ld much that=E2=80=99s fine too. In success or failure, =0Ait=E2=80=99s onl=
+y a security for a little while.=0A=0AI guess I would make two points here.=
+ One is that it is a somewhat novel =0Atheory of securities law, something =
+like =E2=80=9Cstartup crypto businesses are subject =0Ato securities law bu=
+t mature ones aren=E2=80=99t.=E2=80=9D There is a real logic to this; in =
+=0Atheory, mature crypto businesses are supposed to bedecentralized, that i=
+s, not =0Acontrolled by their founders and promoters, so their tokens proba=
+bly shouldn=E2=80=99t =0Abe securities. (In practice this is not always tru=
+e. [1]  <>) But =0Aimplementation will be strange: If you are the founder a=
+nd leading proponent of =0Aa crypto protocol, and you control a lot of its =
+tokens, and you go around =0Atelling everyone that it is the future of fina=
+nce, and you arelying, then there =0Ais some mysterious point at which your=
+ lies transition from =E2=80=9Csecurities fraud=E2=80=9D =0Ato =E2=80=9Cnot=
+ the SEC=E2=80=99s problem.=E2=80=9D=0A=0AThe other point I would make is: =
+In the late 2010s and early 2020s you could =0Araise hundreds of millions o=
+f dollars for a business by selling =E2=80=9Ctokens=E2=80=9D =E2=80=9Cof=E2=
+=80=9D =0Athe business, but the SEC didn=E2=80=99t like it. In 2026, the SE=
+C is fine with it, but =0Acan you still do it=3F The crypto boom is, uh, no=
+t what it used to be. We=E2=80=99ve got =0Aprediction markets and AI now. T=
+he desire to invest hundreds of millions of =0Adollars in the next world-ch=
+anging crypto protocol seems to have faded abit. =0AWhen crypto was booming=
+, it was legally ambiguous in the US; now its legal =0Astatus is clearer, b=
+ut how much will that matter=3F=0A=0A =0A<https://sli.bloomberg.com/click=
+=3Fs=3D868432&stpe=3Ddefault&li=3D17334030&m=3D73da8a7b47a71489358d810a0476=
+d0dd&p=3D03182026&lctg=3D2fc14e0c-d601-47f3-b206-ec2d489a7f86>=0A=0A =0A<ht=
+tps://sli.bloomberg.com/click=3Fs=3D868432&stpe=3Ddefault&li=3D17334030&m=
+=3D73da8a7b47a71489358d810a0476d0dd&p=3D03182026&lctg=3D2fc14e0c-d601-47f3-=
+b206-ec2d489a7f86>=0A=0AAnti-PE=0A=0AI wrote yesterday <https://bloom.bg/4r=
+EoVZW> that =E2=80=9Ca possibly good business =0Aniche would be =E2=80=98pr=
+ivate equity front.=E2=80=99=E2=80=9D You=E2=80=99ve got family-owned small=
+ =0Abusinesses that want to cash out, you=E2=80=99ve got a private equity f=
+irm that is the =0Ahighest bidder, but you=E2=80=99ve got broad public oppr=
+obrium against private equity =0Aownership. What you want, I wrote, is a Pr=
+ivate Equity Concealment Consultant =0Ato structure a deal:=0A=0AThe founde=
+r-grandson sells the private equity firm a prepaid total return swap =0Aon =
+his shares and enters into a software supply contract, or he enters into a =
+=0Amanagement services agreement with the PE firm that gives it certain con=
+trol =0Arights and a variable claim on the company=E2=80=99s cash flows, et=
+c. etc. etc., but he =0Astill =E2=80=9Cowns=E2=80=9D the =E2=80=9Cshares=E2=
+=80=9D and has his picture on the billboards. ... This seems =0Alike it wou=
+ld create a lot of value, somebody should do it, and I know I am =0Agoing t=
+o get emails saying that somebody did.=0A=0AA couple of readers pointed out=
+ that my basic model here =E2=80=94 a private equity =0Afirm doesn=E2=80=99=
+t =E2=80=9Cbuy=E2=80=9D a =E2=80=9Ccompany,=E2=80=9D but rather enters into=
+ some sort of service =0Aagreement that entitles it to much of the economic=
+s of that company =E2=80=94is pretty =0Acommon in private-equity rollups of=
+ medical, accounting and legal practices. My =0Apoint yesterday was that pr=
+ivate equity ownership is informally unpopular, so =0Ait would be good mark=
+eting and public relations to structure around it. But in =0Asome areas pri=
+vate equity ownership isillegal, so you really have to structure =0Aaround =
+it. The structuring takes the form of a =E2=80=9Cmanaged service organizati=
+on=E2=80=9D =0Athat does notbuy the company but that enters into some contr=
+acts to acquire =0Amuch of its economics. Here=E2=80=99s aFinancial Times a=
+rticle =0A<https://bloom.bg/4bjcRs9> from January about a possible quasi-bu=
+yout of a law =0Afirm:=0A=0AIt is similar to models that have already been =
+used to prise open medical =0Apractices and accounting firms to private equ=
+ity ownership in recent years. ...=0A=0AThe structure under consideration w=
+ould split [the firm] into two parts: a =0Abusiness giving advice to client=
+s that is fully owned by its lawyers, and a =0Aseparate =E2=80=9Cmanaged se=
+rvice organisation=E2=80=9D that the lawyer-owned firm would buy =0Aservice=
+s from. That could include back-office work, licensing its brand and =0Abuy=
+ing IT services. Investors could buy a stake in the MSO, giving them a =0Ar=
+evenue stream designed to be attractive to private equity investors.=0A=0AT=
+he lawyers =E2=80=9Cown=E2=80=9D the =E2=80=9Cfirm=E2=80=9D for ethical pur=
+poses, but the private equity firm =0Agets a share of the profits and the l=
+awyers get an up-front payment.=0A=0ASeparately, another reader emailed me =
+about American Operator =0A<https://bloom.bg/3NKUqn2>, which is not quite t=
+he business I proposed, but =0Adefinitely playing in a similar anti-private=
+-equity-private-equity-rollup =0Aspace. Here=E2=80=99s aNew York Post artic=
+le <https://bloom.bg/4lBDYlr> from last week:=0A=0AWilliam Fry, who launche=
+d American Operator late last year, is trying to offer =0Aa fresh alternati=
+ve.=0A=0AHis Austin-based firm helps operators =E2=80=94 typically a longti=
+me employee or =0Aindustry veteran =E2=80=94 co-purchase retiring owners=E2=
+=80=99 businesses. With AO=E2=80=99s help, the =0Aoperators starts with 10%=
+ equity and a clear path to 70% majority ownership. =0AMeanwhile, the selle=
+r gets their liquidity event and the business stays local.=0A=0AUnlike PE, =
+which buys to flip, often selling to another PE company, American =0AOperat=
+or has no intention of selling the businesses it buys. Their goal is to =0A=
+keep Main Street in the hands of Main Street.=0A=0AI just think that, like,=
+ Blackstone Group could also come up with a product in =0Awhich (1) they bu=
+y 90% ownership of local companies and (2) they say =E2=80=9Cour goal =0Ais=
+ to keep Main Street in the hands of Main Street.=E2=80=9D=0A=0A=0AAbsent p=
+rincipal=0A=0AI write <https://bloom.bg/40EG5vi> occasionally <https://bloo=
+m.bg/4lBgkpn> =0Athat Elon Musk is our foremost modern theorist of legal re=
+alism. =E2=80=9CLegal =0Arealism=E2=80=9D is the theory, associated with Ka=
+rl Llewellyn, that =0A<https://bloom.bg/4rXHU1P> =E2=80=9Cwhat officials do=
+ about disputes is the law =0Aitself,=E2=80=9D and that =E2=80=9Crules are =
+only important so far as they help you see or =0Apredict what judges will d=
+o or help you to get judges to do something.=E2=80=9D [2]  <> =0AMusk, it s=
+eems to me, takes this theory more seriously and applies it more =0Acreativ=
+ely than any lawyer. By which I mean, when lawyers come to him and tell =0A=
+him that something he wants to do is against the rules, he is =0Aworld-hist=
+orically good at saying =E2=80=9Cwell what are they gonna do about it=3F=E2=
+=80=9D=0A=0AIn that vein, if I ever teach Securities Regulation at a law sc=
+hool, [3]  <> =0Athis Financial Times article <https://bloom.bg/4dzMwY2> is=
+ going to be the =0Areading assignment for the first class:=0A=0ALawyers fo=
+r Elon Musk sought to negotiate a settlement of a Securities and =0AExchang=
+e Commission case accusing him of failing to properly disclose his =0ATwitt=
+er stake without involving the Wall Street watchdog=E2=80=99s lawyers, cour=
+t =0Arecords show.=0A=0AAt a hearing on the case in Washington federal cour=
+t earlier this month, Sarah =0AConcannon, a lawyer for Musk, informed the j=
+udge that settlement negotiations =0Aover the case had been ongoing for som=
+e time, but that opposing lawyers from =0Athe SEC =E2=80=9Cwere not fully r=
+ead in on that=E2=80=9D. =E2=80=A6=0A=0AIt was not clear who Musk=E2=80=99s=
+ lawyers had been holding settlement talks with. =0AExcluding the agency th=
+at filed the case from settlement discussions would be =0Aunusual, and the =
+exchange raises questions about whether Musk or his lawyers =0Awere tapping=
+ relationships with other officials in the Trump administration in =0Aan ef=
+fort to dispense with the case. =E2=80=A6=0A=0AA person familiar with the t=
+alks denied the White House was involved and said =0Adiscussions were held =
+with higher echelons of the SEC.=0A=0A=E2=80=9CIf you=E2=80=99re being sued=
+ by the SEC, and you want to settle, you negotiate the =0Asettlement with t=
+he SEC lawyers who are suing you,=E2=80=9D is what most lawyers would =0Ate=
+ll you, but it=E2=80=99s not what legal realism would tell Elon Musk!=0A=0A=
+=0ATrevor Milton is back=0A=0AI have <https://bloom.bg/4ssurQr> consistentl=
+y <https://bloom.bg/40EBqJN> =0Aargued <https://bloom.bg/4lAPGNt> around <h=
+ttps://bloom.bg/47U1wfM> here =0A<https://bloom.bg/4rCQti4> that <https://b=
+loom.bg/4rIajc3> it can be good, for =0Ayour financial career, to lose a bi=
+llion dollars. Losing a billion dollars will =0Aprobably get you fired from=
+ your current job, but it will make you intriguing =0Ato potential future e=
+mployers: Someone trusted you with a billion dollars, you =0Atook big risks=
+ with it, and presumably you have learned something from your =0Amistakes. =
+A lot of potential employers =E2=80=94 hedge funds, but also venture =0Ainv=
+estors =E2=80=94 are looking to hirerisk-takers, and if nothing else you ha=
+ve proven =0Athat you=E2=80=99re that.=0A=0AI am always half-joking about t=
+his, but only half. This logic is plausible, it =0Akind of works, it has ki=
+nd of worked for a long time, and it has almost become =0Aconventional wisd=
+om. The industries that seek out and reward risk-takers have =0Along been w=
+illing, even eager, to give second chances to big risk-takers whose =0Arisk=
+s didn=E2=80=99t work out. Failure, in tech startups and sometimes in hedge=
+ funds, =0Acan be a badge of honor.=0A=0ARecently, though, I have made a di=
+fferent though related argument, which is =0Athat it can be good, for your =
+financial career, to develop a reputation as a =0Ascammer. Unlike the thing=
+ about losing a billion dollars, this strikes me as =0Arather novel, and le=
+ss logically compelling. Still=3F I wrote a few months ago =0A<https://bloo=
+m.bg/3NKUmni>:=0A=0ATraditionally, if you took $100 million of people=E2=80=
+=99s money, and you never gave =0Ait back, and when they asked for it back =
+you were like =E2=80=9Cteehee I know I=E2=80=99m such =0Aa rascal aren=E2=
+=80=99t I,=E2=80=9D you would have a hard time raisingnew money. There woul=
+d be =0Anewspaper articles about your failed venture and your disgruntled i=
+nvestors, =0Aand if you wanted to find new investors for a new venture, you=
+ might have to =0Achange your name or move to another country or at leastex=
+plain yourself. Whereas=0Anow, if you take $100 million of people=E2=80=99s=
+ money and never give it back and get =0Astories written about you, you can=
+ go out to new investors and show them the =0Astories and be like =E2=80=9C=
+lol look what a rascal I am,=E2=80=9D and they will be like =E2=80=9Coh =0A=
+man youare a rascal, here=E2=80=99s $200 million.=E2=80=9D=0A=0AAnd we have=
+ talked <https://bloom.bg/4sSZXHg> a few times about the =0Amostly-joking r=
+evival of Enron Corp.;I once wrote <https://bloom.bg/41a2Nvt> =0Athat =E2=
+=80=9C=E2=80=98Synonymous with willful corporate fraud and corruption=E2=80=
+=99 is the sort of =0Ameme that, in 2024, isvaluable.=E2=80=9D=0A=0AThese t=
+wo points shade into each other: If you lose a lot of other people=E2=80=99=
+s =0Amoney honestly, some of those people might accuse you of fraud; if you=
+ take a =0Alot of people=E2=80=99s money by fraud, there is probably some c=
+ore of legitimate =0Arisk-taking. It is not always easy to tell, from the o=
+utside, whether some =0Adisaster is better characterized as =E2=80=9Cthat g=
+uy lost a lot of money for =0Ainvestors=E2=80=9D or =E2=80=9Cthat guy stole=
+ a lot of money from investors.=E2=80=9D But a few years =0Aago, I would ha=
+ve said something like =E2=80=9Cyeah sure it=E2=80=99s good to lose a billi=
+on =0Adollars honestly, but if there is any taint of illegality =E2=80=94 c=
+ertainly if you are=0Aprosecutedfor it =E2=80=94 that=E2=80=99s going to ma=
+ke it hard to recover.=E2=80=9D Now I would never =0Asay that; that=E2=80=
+=99s dumb.=0A=0AAnyway the Wall Street Journal checks in with Trevor Milton=
+ =0A<https://bloom.bg/418vsRE>:=0A=0AEarly [in 2025], Nikola, the hydrogen =
+truck company Milton had founded, filed =0Afor bankruptcy. Milton had left =
+Nikola in 2020 under a cloud, and by 2022 had =0Abeen convicted of defraudi=
+ng the company=E2=80=99s investors with what prosecutors said =0Awere his r=
+epeated lies about the development of the company=E2=80=99s zero-emissions =
+=0Atrucks and technology. He faced a four-year prison term=E2=80=94he was f=
+ree on =0Aappeal=E2=80=94and federal prosecutors were seeking roughly $676 =
+million in restitution =0Afrom him.=0A=0AIt was wiped away with a phone cal=
+l. In March 2025, Trump called Milton to =0Atell him he had signed an uncon=
+ditional pardon. Milton had styled himself as a =0Apolitical victim of the =
+Biden administration, and Trump agreed. ...=0A=0ANow, Milton has joined an =
+exclusive group of post-pardon businesspeople, =0Aseemingly anointed by Tru=
+mp=E2=80=99s favor. =E2=80=9CI walk into meetings now, and I=E2=80=99ll get=
+ =0Ahigh-fives from the most wealthy people in the world,=E2=80=9D he said.=
+ =E2=80=9CThey=E2=80=99re like, =0A=E2=80=98Welcome to the club. You can wi=
+thstand the fire. We can trust you now.=E2=80=99=E2=80=9D=0A=0A=E2=80=9CWe =
+can trust you now=E2=80=9D because a jury convicted you of fraud. We really=
+ do =0Alive in interesting times. Anyway:=0A=0AMilton has wasted little tim=
+e embarking on his second act. He=E2=80=99s now CEO of =0ASyberJet Aircraft=
+, an ailing jet manufacturer, which he said he purchased with =0Aan investm=
+ent group. He brought on dozens of former Nikola staffers to =0Arejuvenate =
+it. =E2=80=9CI love to find products that are unreal and need someone with =
+=0Avision or guts to be able to bring it to market,=E2=80=9D he said.=0A=0A=
+Back in 2021, when Nikola released a report saying that Milton had not been=
+ =0Aentirely truthful about its electric trucks,I wrote <https://bloom.bg/4=
+lBQ6D1>:=0A=0AThat is, like, startups, man. What you want, when you invest =
+in a startup, is =0Aa founder who combines (1) an insanely ambitious vision=
+ with (2) a clear-eyed =0Aplan to make it come true and (3) the ability to =
+make people believe in the =0Avision now. =E2=80=A6 The goal is to get the =
+investor to see the future, so she=E2=80=99ll give =0Ayou money today, so t=
+hat you can build the future tomorrow.=0A=0AMilton is apparently good at th=
+at.=0A=0A=0ABig cowbells=0A=0AIf you work in trading or investment banking =
+at a big bank, and you complete =0Asome big project successfully, what gene=
+rally happens is that the project =0Aproduces money and you get a big bonus=
+. If you work in the technology =0Ainfrastructure and back-office parts of=
+ the bank, and you complete some big =0Aproject successfully, what happens,=
+ at best, is that everything at the bank =0Aruns a bit more smoothly. Or so=
+metimes the big project is just =E2=80=9Cprevent things =0Afrom runningless=
+ smoothly.=E2=80=9D The benefits are not as tangible, so you will have =0At=
+o seek fulfillment in other ways.=0A=0AHere=E2=80=99s a Financial Times art=
+icle <https://bloom.bg/4sSZZyS> about how UBS =0AGroup AG =E2=80=9Chas comp=
+leted the most complex stage of its integration of Credit =0ASuisse, three =
+years after agreeing to buy it, by =E2=80=9Ccomplet[ing] the transfer of =
+=0A1.2mn of its former rival=E2=80=99s clients on to its own systems after =
+a 10-month =0Aoperation involving more than 80,000 tests and 132,000 hours =
+of staff =0Atraining.=E2=80=9D If you do this transition really really well=
+ then what will happen =0Ais pretty much that you won=E2=80=99t lose track =
+of anyone=E2=80=99s money, which is good, but =0Anot particularly exciting.=
+ You=E2=80=99re not supposed to lose track of anyone=E2=80=99s money. =0ASt=
+ill there is some excitement:=0A=0AExecutives said that as the project prog=
+ressed their teams marked milestones =0Ain the changeover by ringing four S=
+wiss cowbells, each so large that two people =0Awere required to hold them.=
+=0A=0AThe ringing of the bells, modelled on those worn by cows in the Swiss=
+ Alps, =0Abecame a ritual as the bank completed months of testing, overnigh=
+t checks and =0Alive migrations.=0A=0AIt=E2=80=99s something I guess.=0A=0A=
+=0ASPACEs=0A=0AI used to be a derivatives structurer at an investment bank,=
+ and one thing =0Athat you learn as a derivatives structurer is how to cons=
+truct and appreciate=0Agood acronyms <https://bloom.bg/3PIMeEo> for financi=
+al instruments. Good job SES=0A <https://bloom.bg/3NM0I5Q>:=0A=0AEuropean s=
+atellite operator SES SA, a rival to Elon Musk=E2=80=99s Starlink network, =
+=0Ahas launched the sale of unusually structured hybrid bonds, which it hop=
+es will =0Ahelp it reclaim an investment-grade credit rating.=0A=0AThe comp=
+any aims to raise an expected =E2=82=AC500 million ($576 million) by issuin=
+g =0Aso-called Space bonds =E2=80=94 subordinated perpetual with automatic =
+conversion events =0A=E2=80=94 for which investors have placed more than =
+=E2=82=AC3 billion of bids so far, said a =0Aperson familiar with the matte=
+r who asked not to be identified.=0A=0ASPACE, =E2=80=9Csubordinated perpetu=
+al with automatic conversion events,=E2=80=9D love it. =0AHere=E2=80=99sFit=
+ch=E2=80=99s description <https://bloom.bg/4bNLHJZ>; they=E2=80=99re sort o=
+f CoCos =0A<https://bloom.bg/4dtaJPK>, but with a good brand name.=0A=0A=0A=
+Things happen=0A=0AArizona Charges Kalshi With  Illegal Gambling Operation =
+=0A<https://bloom.bg/47aEXDj>. Kirkland defies private equity downturn with=
+ record =0A$11mn partner pay <https://bloom.bg/41gOuVS>. Texas makes its pi=
+tch to lure =0Acorporate America to =E2=80=98Y=E2=80=99all Street <https://=
+bloom.bg/4bgsJvs>.=E2=80=99 Victory Capital =0ARaises Cash Offer in Revised=
+ Bid forJanus Henderson <https://bloom.bg/40Ejz5L>. =0APimco Sees Private C=
+redit Strains Triggering Wake-Up Call on Liquidity Risks =0A<https://bloom.=
+bg/41bj2bB>. Microsoft weighs legal action over $50bn =0AAmazon-OpenAI clou=
+d deal <https://bloom.bg/3Pg2AEq>. Why Your Private Banker =0A<https://bloo=
+m.bg/4sgN5dQ> Is Now Handling Your Travel and Shopping Needs. =0APeople Are=
+ Using Claude to Do Their Taxes <https://bloom.bg/4rGTnTg> (But Maybe =0ATh=
+ey Shouldn=E2=80=99t). How EpsteinCollected Insider Tips <https://bloom.bg/=
+41a2Rvd> =0Aon Stocks and Startups From His Network. =E2=80=98Steroid Olymp=
+ics =0A<https://bloom.bg/41c71CN>=E2=80=99 company to start selling peptide=
+s after Kennedy =0Asignals deregulation.=0A=0AIf you'd like to get Money St=
+uff in handy email form, right in your inbox, =0Apleasesubscribe at this li=
+nk <https://bloom.bg/447aq8q>. Or you can subscribe =0Ato Money Stuff and o=
+ther great Bloomberg newslettershere =0A<https://bloom.bg/4gyj3wg>. Thanks!=
+=0A=0A[1] The word =E2=80=9Cdecentralized=E2=80=9D or its variants appears =
+only nine times in the =0ASEC release, mostly in footnotes. Nothing really =
+turns, legally, on whether the =0Acrypto thing is =E2=80=9Cdecentralized.=
+=E2=80=9D Instead, the distinction is whether the issuer =0Ahas =E2=80=9Cfu=
+lfilled its representations or promises to engage in essential =0Amanageria=
+l efforts, even if the issuer continues to provide efforts that are =0Anot =
+essential managerial efforts.=E2=80=9D=0A=0A[2] These are slightly modified=
+ quotations from Llewellyn=E2=80=99s book =E2=80=9CThe Bramble =0ABush <htt=
+ps://bloom.bg/4sgI0lL>=E2=80=9D; I have quoted them more accurately  here =
+=0A<https://bloom.bg/4rXHU1P>.=0A=0A[3] My dreams include teaching Sec Reg =
+at a law school and teaching =0A<https://bloom.bg/4rxt2Xr>  Meme Finance <h=
+ttps://bloom.bg/4scM9r3> at a =0Abusiness school and I feel like they'll bo=
+th eventually happen.=0A=0A=0A <https://bloom.bg/4ey6nWe> =0A=0AFollow Us  =
+<https://bloom.bg/4nqVBoU>  <https://bloom.bg/4k7tEj3>  =0A<https://bloom.b=
+g/3ZTy0mC>  Get the newsletter  <https://bloom.bg/41HS7pA> =0A=0A=0ALike ge=
+tting this newsletter=3F  Subscribe to Bloomberg.com =0A<https://www.bloomb=
+erg.com/subscriptions=3Futm_medium=3Demail&utm_source=3Dnewsletter&utm_camp=
+aign=3Dmoneystuff&utm_content=3Dtout-money-stuff&utm_term=3D>=0A for unlimi=
+ted access to trusted, data-driven journalism and subscriber-only =0Ainsigh=
+ts.=0A=0ABefore it=E2=80=99s here, it=E2=80=99s on the Bloomberg Terminal. =
+Find out more about how the =0ATerminal delivers information and analysis t=
+hat financial professionals can=E2=80=99t =0Afind anywhere else.Learn more =
+=0A<https://link.mail.bloombergbusiness.com/click/15638356.78421/aHR0cHM6Ly=
+93d3cuYmxvb21iZXJnLmNvbS9wcm9mZXNzaW9uYWwvc29sdXRpb24vYmxvb21iZXJnLXRlcm1pb=
+mFsLw/55088ec43b35d034698d38aeBe3d4e6ab>=0A.=0A=0AWant to sponsor this news=
+letter=3F  Get in touch here =0A<https://www.bloombergmedia.com/contact/=3F=
+utm_medium=3Demail&utm_source=3Dnewsletter&utm_campaign=3Dmoneystuff>=0A.=
+=0A=0A You received this message because you are subscribed to Bloomberg's =
+Money =0AStuff newsletter. =0AUnsubscribe =0A<https://www.bloomberg.com/acc=
+ount/newsletters/money-stuff=3Fsource=3Dnewsletter_unsub&email=REDACTED&hash=REDACTED>=0A |Bloomber=
+g.com <https://bloom.bg/41BzmUH> | Contact Us =0A<https://bloom.bg/3PWd74F>=
+ =0A=0A <https://bloom.bg/4kguDNP>  |  <https://bloom.bg/40s7Jfd> =0ABloomb=
+erg L.P. 731 Lexington, New York, NY, 10022  =0A<https://links.message.bloo=
+mberg.com/s/eh/pn4V6-zLr3TAZgPLh3xoRVIJlaXtOfFMeI6V_15D7ppE9L7ExaRcQziBONVb=
+O2M7YvVRLMfCM-CNwfubdgaAt10ZYgcSV38m79FsMscMTtzPVb88BmLt6tCs5nUIk5lXXJdaZhC=
+3GGvLkljD6p5MC5JVMqArE9GpTcI_OQ6ZfIUjmDu8K-x1aPlK86G1nodDtLUgqVLJU4n0ZiX1I6=
+5VSuxG5aXvfQFxsPjCb8C-R2zFfBJ7CI6bGt05JMwcYxvDBjwWb_AfhtV4AolH_TgQwelXSJphx=
+rMEwxmsIEYylWF9qq9Nnl18HV05CrQq3dGOkMOuAkCYsMXNR9cFqnP5jRDr-Kg/WNp5lTikGUaM=
+eidsHMBABuwfp96qgxwG/18>
+--_----sZyXeg46LKcc7/3p73AeMw===_FD/19-01040-7E4DAB96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org=
+/TR/xhtml1/DTD/xhtml1-strict.dtd"> <html xmlns=3D"http://www.w3.org/1999/xh=
+tml" style=3D"width: 100%;"> <head> <meta http-equiv=3D"Content-Type" conte=
+nt=3D"text/html; charset=3Dutf-8"> <meta name=3D"viewport" content=3D"initi=
+al-scale=3D1"> <title>Money Stuff</title> <!--[if (mso)|(mso 16)]><style ty=
+pe=3D"text/css">a{text-decoration:none}</style><![endif]--> <style>body{wid=
+th:100%;-webkit-font-smoothing:antialiased;font-family:Helvetica,Arial,sans=
+-serif;font-size:16px;line-height:150%;margin:0;padding:0}img{max-width:550=
+px}.body-component a:visited{color:#000;text-decoration:none!important;bord=
+er-bottom:1px solid #000;background-color:#ccc}.body-component h1 a:visited=
+{text-decoration:none;color:#000}@media only screen and (max-width:480px){.=
+lihide{display:none!important}.lishow{display:block!important;width:auto!im=
+portant;overflow:visible!important;float:none!important;max-height:inherit!=
+important;line-height:inherit!important}.email-ssl-image{width:100%!importa=
+nt;height:auto!important}.body-image img{width:100%!important}.logo-image{w=
+idth:100%!important}}</style></head> <body style=3D"width: 100%; -webkit-fo=
+nt-smoothing: antialiased; font-family: Helvetica, Arial, sans-serif; font-=
+size: 16px; line-height: 150%; margin: 0; padding: 0;">=0D=0A<div style=3D"=
+color:transparent;visibility:hidden;opacity:0;font-size:0px;border:0;max-he=
+ight:1px;width:1px;margin:0px;padding:0px;border-width:0px!important;displa=
+y:none!important;line-height:0px!important;"><img border=3D"0" width=3D"1" =
+height=3D"1" src=3D"https://post.spmailtechnolo.com/q/RcDrcJdfRL0m6LlgrWcvb=
+A~~/AARGbBA~/aORpnXs4u1hwope1TubbPXj8RMPNnUdkGBwqTz-ms65FmS4pw5uAfuQnnwjkg7=
+MdWk2zXDyvike5FCbtC-gGUw~~" alt=3D""/></div>=0D=0A<span style=3D"color:tran=
+sparent;visibility:hidden;display:none;opacity:0;height:0;width:0;font-size=
+:0;"></span><img src=3D"https://links.message.bloomberg.com/s/eo/SWBa3Z9DrG=
+u809ZfogUACfd8lnDPvHq5OncTPHclJzV4j0CwtDA6ajPcKGXUlwIuKVT_VS5Kpw3Hv0RH6FgUa=
+R7buqjkKE3ByIqr7jqh793TI7h8uBHEPWDdyYYJCHvODbXKNdZSwybFrp2mncq6oC5Nincn3O5f=
+qCNrsACc_XtJ95FTRWo8_uA2c0ZNaSy3ppvksOzwAvuS4IsbI1H0C3rg6V4gjZigbNEN/ZP6_y5=
+fpvzgLk2nQeoVBSNeqrngSFc9N/18" style=3D"border:0;width:1px;height:1px;borde=
+r-width:0px!important;display:none!important;line-height:0!important;" widt=
+h=3D"1" height=3D"1"/> <table id=3D"wrapper" width=3D"100%" align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"-webkit-font-sm=
+oothing: antialiased; font-family: Helvetica, Arial, sans-serif; font-size:=
+ 16px; max-width: 550px; width: 100% !important;"> <!--[if mso]><center> <t=
+r><td> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"550=
+"><![endif]--> <tr> <td style=3D"border-collapse: collapse; mso-table-lspac=
+e: 0pt; mso-table-rspace: 0pt;"> <div style=3D"display: none; max-height: 0=
+px; overflow: hidden;"> Crypto, PE, Musk, Milton, cowbell, SPACE. </div> </=
+td> </tr> <tr> <td style=3D"border-collapse: collapse; mso-table-lspace: 0p=
+t; mso-table-rspace: 0pt; padding-bottom: 15px;"> <table width=3D"100%" bor=
+der=3D"0" cellspacing=3D"0" cellpadding=3D"0"> <tr> <td align=3D"center" st=
+yle=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: =
+0pt; padding: 20px 0px 10px;"> <a href=3D"https://links.message.bloomberg.c=
+om/s/c/Q7dyYyTWeG8Tczi6xj-BvtavbEiI2L2D9f2Bm-jzqVI9GYSFEUzDuwB94PyxchleJF5C=
+N_EbkmC0DCVlQleZwZkbsH07jsU9kBKkwcoHIvdmlr3L6rqlgkorCrxH5rKWzhZR-SFXpJRforA=
+1biiWs3KjWnKXoCM38Rxxikua6Am5yQISIXo0RCoYnmtYoR-sD5mZTAVk4hEEbRiQ5jndrqggvj=
+c6KYrOVhrZP51KOFYmu6XQIYe1OGV1FuH1vu9twWOhxs82mVzNPN4p4VXJgOwmWY7csYyFilh2R=
+So0Zvaff4z5cG_vY--pmpmcPiKX4bFF81z1r8jlckPfiIC1JbxAtmePESZsOcCO-_S8FpKRH2iu=
+wPSUY7P2sw/KHigLzwoe3_y5gOMjUkCFCCgnMGrz_wy/18" style=3D"font-family: Helve=
+tica, Arial, sans-serif; text-decoration: underline; font-size: 14px; color=
+: #767676 !important;">View in browser</a> </td> </tr> <tr> <td align=3D"ce=
+nter" style=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso-table-=
+rspace: 0pt; padding-bottom: 5px;"> <a href=3D"https://links.message.bloomb=
+erg.com/s/c/YTj-LCbRHvHjTHXPvgV57B3OMlh6EDmCsk8NFG9pHRiibTWds2WtHVnM2sgJhAc=
+8KNdleP-7BBskGashTdDTkrAarIqS3OtPe5WIShCBklKExcA5D3ghISdTPrGwcUIio6xkJZQvJq=
+Znc2nSi3boI7LaKPkLH3qit0dwXFTFIbPkJOBNwOOW0l8a9pToLVqQnbKEyPyssBmOFmO0HPzWv=
+hTwPW_FOSARJM6xeSoRZc3J1b3JEOo7JHRToPmMJ6cSMYlJUIJbx4R3-SIaVEexf_12em1H6rMb=
+gh4NA-toBlncgCblSmnatQ_ihfIHhBwKUtq4ddX24jhQPhnPRqOYNjhsw2LAAN_iODTEcUGZIGx=
+CPEQpkmPapvTQMw/DjWFgX6b7fDsb553thr7SgVTM5D2keoz/18"><!--[if mso]><table wi=
+dth=3D"550"><tr><td><img alt=3D"Bloomberg" src=3D"https://assets.bwbx.io/im=
+ages/users/iqjWHBFdfxIU/img7rZ7yYddA/v0/-1x-1.png" width=3D"550"/></td></tr=
+></table> <div style=3D"display:none"><![endif]--><img class=3D"logo-image"=
+ src=3D"https://assets.bwbx.io/images/users/iqjWHBFdfxIU/img7rZ7yYddA/v0/-1=
+x-1.png" border=3D"0" alt=3D"Bloomberg" style=3D"max-width: 550px; width: 5=
+30px; display: block;" width=3D"530"><!--[if mso]></div><![endif]--></a> </=
+td> </tr> </table><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" data-lt-version=3D"3.0.0"> <tr> <td colspan=3D"2" align=3D"=
+center" style=3D"line-height: 1px"> <img src=3D"https://sli.bloomberg.com/i=
+mp=3Fs=3D1149004&amp;li=3D17334030&amp;m=3D73da8a7b47a71489358d810a0476d0dd=
+&amp;p=3D03182026&amp;lctg=3D2fc14e0c-d601-47f3-b206-ec2d489a7f86&amp;stpe=
+=3Dstatic" border=3D"0" style=3D"max-width: 550px; display: block; max-heig=
+ht: 12px !important;"> </td> </tr> <tr> <td colspan=3D"2" style=3D"line-hei=
+ght: 1px"> <a href=3D"https://links.message.bloomberg.com/s/c/PUzXxSYtG3_kE=
+SGDgXQQfoChZZkSy85Jav4Nj5yWBUSMT_eQEWde5wZXEaPcWvwvrtqT3_iAqpMcD5r1q8eG6y0h=
+G6khqpEpbgqD_oJcE1W9HoEkYi6VsaUB1tAHG92rSvsG6HYdnsXiOtzi1giSRFQp6KuDN48SYLP=
+xJcBj3RnUBw3tmR5sQDmpFTRftM430QkFS3rOWTMuX2ML9xdBfBsxoymMjs6NHNrvA8DMfn2-2i=
+hgqldYriUc8MVk6GwkrQMNhwR82O6TxTqltmuX39fe_GSEzyqNS4-Sj0T_pdmuWP80ZTysxTanK=
+mgQ-KF5Vk1AVELwiYIArZlfvc08aByKMhL3ezx-njD9otLNKBOdAqfbMn8i9CZpR4u1XNIIynXz=
+Q7E_r9xYUGwopeCp8jZVBcGwyUXIRJf6wrMSFlhyEDrL3c8RapEJMwPDnYC_u2bcZAGKD4wG6o1=
+gQ3ZLdJRmyvqTGIdKeFhJ9ZtnmsAg3qbnl9-8Ku_TWaanXTYcV9MqVRpKoplQTZGbRxARdUAhgN=
+01q4SpqiwxIl1Fo-jq0V_EFPX3gIstOYkobr-Ozx0K5NdBEK23Jk7gMg51MIEZCSFYL_3YBJsHa=
+QeutVTkm64Nzu-sWGPrI8lglLcowbo1EnfGg_Oe9HEb7giK51t_tE9PxDfTuqWhB4vCqhPGScWK=
+xk40KCUcAdLW9WU/fdRKFq6aLgV76eoIsme87q2rp6LKAf5-/18" rel=3D"nofollow" targe=
+t=3D"_blank"> <img src=3D"https://sli.bloomberg.com/imp=3Fs=3D1149004&li=3D=
+17334030&m=3D73da8a7b47a71489358d810a0476d0dd&p=3D03182026&lctg=3D2fc14e0c-=
+d601-47f3-b206-ec2d489a7f86&stpe=3Ddefault&li_coord=3Ddesktop&collapse_widt=
+h=3D550" border=3D"0" width=3D"550" style=3D"display: block; width: 100% !i=
+mportant; max-width: 550px !important;"> </a> </td> </tr> <!--[if !mso]>-->=
+ <tr style=3D"display: none"> <td colspan=3D"2" style=3D"line-height: 1px">=
+ <a href=3D"https://links.message.bloomberg.com/s/c/1ckmjrRr2YHSUGPHHTGfkS8=
+N6SHhIEQ-XOFCbhlKISjkoa7wDxsjGQn6ptbShq4YYSp48DWg4Wp5bcu1GP9K9Bj2haCR86zeNa=
+eVVObFhC7s3JeELkIkxwZdT0SqD3HX5YVK8AgrnbeQTZF79dBJ7w2FA2UP-54PcfOM4fp3y0YlJ=
+cN9BwnG7UPGb9A2yHdno7CjWVQa9t4K0feSbpqBxtddmBQzHlMUvJPrXejWMMlGGtj6aDwE9InT=
+eM9Tc7sXJ322QEPd1cc8O6pVCFhS2Dnx5kzSGf36JN9Q0N8sbGPka6A-4nIbqEK-v8itaAowvIl=
+nyl3K93n66_NK5XyFL6plNBDlKwztKN2YzsVCPnFh5d_R2ElUq5IAOU4Bx7UlTKzPjZFYqQFY-P=
+3h3wyCZVYHakjz-p2bhNQ0ODScjA3S92NeHpZNlbfKuslgBsWTnru175Aplekt1gD_uvLEV89NE=
+0Np18f-v4cK4DDbDznZpZixYgO3gIaILLSB_-l3sK19036eU1n0O_vfOArICbdYmngHmvhKCPkw=
+NpWBD3LjWBDheIg7KCJKo1bCZ5XYG9V9UmIaKB6fIjHbaxS5Zn2GFcl4YXrVo464GUjjuaPXHaD=
+0dwmPYQUhM4Bbirqt1quJGWTcMGHyLEO_CZyW1f0-yw80jmOsFxjUPyRHf0EI90uXpcqrb7qjG8=
+pCQhg/GjAMnXToivDMAU0yn7rJg27Svt-3WzG6/18" rel=3D"nofollow" target=3D"_blan=
+k"> <img src=3D"https://sli.bloomberg.com/imp=3Fs=3D1149004&li=3D17334030&m=
+=3D73da8a7b47a71489358d810a0476d0dd&p=3D03182026&lctg=3D2fc14e0c-d601-47f3-=
+b206-ec2d489a7f86&stpe=3Ddefault&li_coord=3Dmobile&collapse_width=3D550" bo=
+rder=3D"0" width=3D"550" style=3D"display: block !important; width: 100% !i=
+mportant; max-width: 550px !important;"> </a> </td> </tr> <!--<![endif]--> =
+</table> </td> </tr> <tr> <td style=3D"border-collapse: collapse; mso-table=
+-lspace: 0pt; mso-table-rspace: 0pt;"> <table width=3D"100%" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0"> <tr> <td style=3D"border-collapse: coll=
+apse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; line-height: 150%; padd=
+ing: 0 10px;"> <p style=3D"margin: 16px 0;"><strong>Programming note:</stro=
+ng> <em>Money Stuff will be off tomorrow and Friday, back on Monday.</em></=
+p> <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"> =
+<tr> <td style=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso-tab=
+le-rspace: 0pt;"> <h2 style=3D"font-weight: bold; font-family: &quot;Arial =
+Black&quot;, Arial, Helvetica, sans-serif; letter-spacing: -1px; font-size:=
+ 20px; border-bottom-width: 1px; border-bottom-style: dotted; margin: 0px; =
+padding: 16px 0px 5px;">SEC token taxonomy</h2> </td> </tr> </table> <p sty=
+le=3D"margin: 16px 0;">In the late 2010s and early 2020s, you could raise h=
+undreds of millions of dollars for a business by selling =E2=80=9Ctokens=E2=
+=80=9D =E2=80=9Cof=E2=80=9D the business, tokens that were in some loose bu=
+t definite sense linked to the economic success of that business. You could=
+ go around saying =E2=80=9Cwe are launching the next hot crypto protocol, a=
+nd it is <a href=3D"https://links.message.bloomberg.com/s/c/8qUfJMikU-IHsmd=
+vH1g2kKbQDfDoDWtbdLs2LVHtYJtNE_WmxsmES-NmIDZ_CcpdCLM1oUne1CD-qZmMH1LfaBNyFS=
+5yCjAVZpkPRFZqZWds4F4qWbC3QvcK_7-sqOOh9pX3sWkH2MDbkdMJczOubhOyKvAZgnorr8J0Z=
+RLrsvcXacdxRRa1uq5yvp7DMsjaB3q5XkOIZ8ghwcGSKwaYQoOb6ai8n58ZhbENlNHSmJsVfuym=
+X14sym678JE0uNpoNNtv0lSJ2dyaU6RYnBJ9Ar3jUOuJj6yBLI0grrTouJgriFTmvSzR2GdXxOx=
+K2X32em5nLGN9u51wpZ_oIBS9GKRUQuw8W0lac6vggbD6Qvq-aK2e0AwRW3hFeA/HxeBlN5btLe=
+2YgpwaLT8z2_oDIi-x8th/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" ta=
+rget=3D"_blank" style=3D"color: #000000; text-decoration: none !important; =
+border-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style=
+: solid; background-color: #ccc;">going to be</a>=C2=A0=E2=80=98a life-chan=
+ging, you know, world-altering protocol that=E2=80=99s gonna replace all th=
+e big banks,=E2=80=99 and when it does that the tokens of the protocol will=
+ be worth a lot of money, so you should buy some.=E2=80=9D People would bel=
+ieve you, so they would buy the tokens, from you, and then you would have m=
+oney to build your business. If you built the business successfully, the to=
+kens probably=C2=A0<em>would=C2=A0</em>be worth a lot of money, and the peo=
+ple who bought them would get a nice return on their investment.</p> <p sty=
+le=3D"margin: 16px 0;">The US Securities and Exchange Commission, in the la=
+te 2010s and early 2020s,=C2=A0objected to this state of affairs. Its objec=
+tion had two main strands:</p> <ol style=3D"list-style-type: decimal; paddi=
+ng-left: 40px; margin: 16px 0;"> <li style=3D"margin-bottom: 5px;">That pro=
+position =E2=80=94=C2=A0=E2=80=9Cgive us money to build a business, and you=
+=E2=80=99ll get rich when we succeed=E2=80=9D =E2=80=94=C2=A0is obviously a=
+=C2=A0<em>securities offering</em>, there are rules that regulate the regis=
+tration and disclosure of securities offerings, and the crypto businesses t=
+ended not to follow those rules.</li> <li style=3D"margin-bottom: 5px;">Als=
+o sometimes the people who raised the money would steal it, or would lie ab=
+out the business they were building, or would otherwise commit what the SEC=
+ would call securities fraud.</li> </ol> <p style=3D"margin: 16px 0;">The S=
+EC pursued the first objection in an interesting way. It sued a few token i=
+ssuers for violating securities laws, some because they were lying and stea=
+ling the money, but others=C2=A0<em>purely=C2=A0</em>for technical reasons,=
+ because they had sold tokens without following SEC registration and disclo=
+sure requirements. But the SEC <a href=3D"https://links.message.bloomberg.c=
+om/s/c/1BTC9QltpMNVx1BwlUooIdwAHsPk7UQqzHeae55jNlBi2Mst6AKoTE6E3ql0d1O9kKME=
+a7muDaDOa3DGvbjF-ZF4Vo5C0fQGJLuPJeorqPDZUViCD0TkYj8OMHM8rH8w5GoDx-9FEZYyb-F=
+J3TRRAw-mN9Y7lCjbiX9FfT8ShIPwpbpXHbou7R9VnY5GQbJL_szlFSRGRsAHUCJKTGQIOPBWvJ=
+CswiOTF1K5BaSnwUwWhYSR5RbU-zpgh1X_rRSfex7cajsf3r6wlfqlMHePaxWSUgECAT69kw_F6=
+fvRzUZ6l2jorqxVblczsZurogMBtQBn3J_pHkykgWsLYsGeRyUT1a1SV9SWLT_vohB4rRdlZrlN=
+TABzI7vJJQ/sfCwkTiebf3J7EXXuJSfjYPDRkY_99dg/18" itemprop=3D"StoryLink" item=
+scope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-decorat=
+ion: none !important; border-bottom-width: 1px; border-bottom-color: #00000=
+0; border-bottom-style: solid; background-color: #ccc;"> also</a> went afte=
+r crypto=C2=A0<a href=3D"https://links.message.bloomberg.com/s/c/pygHQp5yK_=
+opP_VJi9N-aJbxf1wlzqe6OK7znP0_978wBAaPK0VU7o4xFHBCEonvfclUN_lv5-rYw-aqVCskg=
+nMOR7PHD6GRfbk5f5hV00NJ3ov_9yI2E3UjJUsbqLJ5F62krKPp95uRAvh7kz_s42OPthAtTkiT=
+PbRT5BBmn36d478cVC1kNAuRPo_VVPHZxEUHmNu6Ttvtmcukv7eXdqKRz8AO5ogyphZtN3bEtQ5=
+bs37yt9T6X3aEvbaK4tTedDmF24fLF_0wY-LUUf-W1fCdKk44lQXRuS_Sq96MCoZ4jNG2eZmXU-=
+OWTYXFzLfIa4WGmfOpzmcxWq73h8uR3nuaFs7PEqTDvAJvDhIDfFZ0593DVnw_dfB6FQ/IgXpxJ=
+74qd4poaxUC8eADcuEsM9MxMVl/18" itemprop=3D"StoryLink" itemscope=3D"itemscop=
+e" target=3D"_blank" style=3D"color: #000000; text-decoration: none !import=
+ant; border-bottom-width: 1px; border-bottom-color: #000000; border-bottom-=
+style: solid; background-color: #ccc;"><em>exchanges</em></a>. The theory w=
+as that, because these <em>token offerings</em> were <em>securities offerin=
+gs</em>, therefore the <em>tokens </em>were <em>securities</em>. Therefore,=
+ the exchanges that listed the tokens had to register with the SEC as natio=
+nal securities exchanges. The crypto exchanges were not registered with the=
+ SEC, in part because being a registered national securities exchange would=
+ in various ways be impractical for a crypto exchange, and in larger part b=
+ecause the SEC <a href=3D"https://links.message.bloomberg.com/s/c/_5HJkqkv1=
+Xh_0Ik_cpbmbAMPm3mf2BxazcB4HvxkjSTYOR5vYCX-sEW1x3vbNv8bPLzfgtqvOhkgXk6LcWfs=
+HNdTKG_08JAO55fVU74FlI0myjn4nanbukNSLSaGke58E8hEgZ5X_noNgqp78-bwavJL5M4645Q=
+SQgOOXUOsL9ASMqKlRZlv_g_ZDeth6kivAZlC37FRPvTa5jDKclysJ0UcqIX24mC8lPQva1ZjIm=
+qZuv_ZhJ_yVJDnbZnRvZJlB3FQiV7rI0MYlsik6QClRybWSBRP_aGJOrJp-gi--vFAmZo_j_K1-=
+zKGD2b8dKohu4RQ-TFw5gK7ORiAYnS2HqPC5mJCwSWyElMGvlqcOLhHwEBan8lvkHW1sA/Su4P0=
+vxgMjzfgcX7wWELLgoeKl3lumW7/18" itemprop=3D"StoryLink" itemscope=3D"itemsco=
+pe" target=3D"_blank" style=3D"color: #000000; text-decoration: none !impor=
+tant; border-bottom-width: 1px; border-bottom-color: #000000; border-bottom=
+-style: solid; background-color: #ccc;"> probably wouldn=E2=80=99t let them=
+</a>.=C2=A0</p> <p style=3D"margin: 16px 0;">There was a lot of pushback ag=
+ainst the SEC from the crypto industry. Tokens, people argued, are not=C2=
+=A0<em>securities</em>; they are=C2=A0<em>tokens</em>. They are something e=
+lse, something new, not subject to SEC jurisdiction. The strong form of thi=
+s argument would be: =E2=80=9CTokens are not securities, so token offerings=
+ are not securities offerings, so we don=E2=80=99t have to register them or=
+ follow SEC disclosure requirements.=E2=80=9D Token issuers sometimes made =
+this argument.</p> <p style=3D"margin: 16px 0;">A weaker form of the argume=
+nt would be: =E2=80=9COkay, sure, selling tokens to raise money to build a =
+business does look like a securities offering. So, fine, those offerings sh=
+ould comply with SEC rules, either by registering them or by meeting some e=
+xemption from registration (like selling only to foreigners, or only to acc=
+redited investors). But just because the=C2=A0<em>token offering=C2=A0</em>=
+is a securities offering, that doesn=E2=80=99t make the=C2=A0<em>token=C2=
+=A0</em>a <em>security</em>. When a crypto issuer sells tokens to raise mon=
+ey, sure, it should have to follow SEC rules, because it is raising money f=
+rom investors and undertaking to build a business. But when those tokens st=
+art trading, they are just tokens; people buy them for all sorts of reasons=
+, not necessarily because anyone promised to build a business.=E2=80=9D=C2=
+=A0</p> <p style=3D"margin: 16px 0;">I never found this argument <a href=3D=
+"https://links.message.bloomberg.com/s/c/kP-1OsV1YdDr4TRy1FPc9z0-kJI-0MCuQk=
+hL9r35_RabCupp_POf_cRCZBQpVrZwWbROaZwxunaKuJdHuvSW0VWW3YHxQC16FgpI7-SrmVcBo=
+AR572YZ7uH2kR75Xai2ewKNq2lcXiR7vc9c5_3h3FiG1NkrlvIEsg-88bJxJke_TyFvU1yCW7Z4=
+Cd9PjdcpKAZfod13wJ6cskzozZ8Ue0COzsPon24VSZFGroKnNg51NUiEkBYiRNlT1ft4LR2AVp1=
+E6ZK5zXVFG8z0C6AjTXbxVEUMdtHAV9bQujGoqlkHLNUV3wfcYIj0_-j8wTAVPrIARvLmTVVsJy=
+Nm8plSEcdWLjpRg98b_NXJyAywo2dF0tGFfEjxEVrPpw/XW3X1esRpw_0zni7hNtURqCSvhIVEh=
+I7/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" sty=
+le=3D"color: #000000; text-decoration: none !important; border-bottom-width=
+: 1px; border-bottom-color: #000000; border-bottom-style: solid; background=
+-color: #ccc;"> entirely convincing</a>, but it has a real logic to it. Cry=
+pto=C2=A0<em>issuers=C2=A0</em>with careful lawyers followed this logic: Th=
+ey would raise money from institutional investors in exempt securities offe=
+rings by selling them SAFTs, =E2=80=9Csimple agreements for future tokens,=
+=E2=80=9D and then once they had built the business out they would deliver =
+the tokens, which the investors could go sell on a crypto exchange. The SAF=
+T was a securities offering, they argued, but the underlying tokens were no=
+t.=C2=A0</p> <p style=3D"margin: 16px 0;">And crypto=C2=A0<em>exchanges=C2=
+=A0</em>definitely followed this logic: =E2=80=9CHey, whatever some issuer =
+did or did not promise when it was raising money is not our problem, but no=
+w these tokens are just tokens and we want to trade them without worrying a=
+bout securities law.=E2=80=9D</p> <p style=3D"margin: 16px 0;">The crypto i=
+ndustry had some <a href=3D"https://links.message.bloomberg.com/s/c/niUJ9PS=
+ziIfLEH7igS3tv1ObwgracHdPpt8FJB2ACmJqv_mS5eLGUaG7vJh7N_Y8tlLNomFPEbmJH0XEmy=
+PoEecouyJRHdfyhWcYZoBFwJILrKJ7v9kAPFu3wcZ0doFq6L83C19JQpnvieT99f5JsmFbChHLJ=
+thc3871EleqM9rn4N7LxGFN3RV322sgSw9POBliEWRPQNCxLSOusj5lCMPNEWa9E2wC_FU6oXN6=
+uTARn78w-Qr2kClnsef2mFcaN4HYQCie5R4eitlIDNVKIJZrfmaU7p4b53DTlCSWvIssqJYSwtp=
+zgjReXQui4R_nR0DpeSwHoIS5CELEhh2dpr21LAKuhaOrIj-uK9VWeBsMJitxtyQVyBqA9mM/o7=
+uG0HqeC7rlXmQSy3xoiL6X0VrAzut9/18" itemprop=3D"StoryLink" itemscope=3D"item=
+scope" target=3D"_blank" style=3D"color: #000000; text-decoration: none !im=
+portant; border-bottom-width: 1px; border-bottom-color: #000000; border-bot=
+tom-style: solid; background-color: #ccc;"> wins</a> and <a href=3D"https:/=
+/links.message.bloomberg.com/s/c/Xl3nq6SLZdTZ4Ms2ixGWUnjvCWPIbYVTkvk_NWmwdO=
+gqAqwix-4lnvJtYuvgoZUm0lHU4Kvx2vHuZgUmOMH5tEL_3Md-xrry8dUxGUUkQ28vekjjnYddm=
+1kCDsvk0_ItP3mXwdAVLAQ60zwah00mrpbOpy3XtlPrBO5Yfc8Kd5z8PTtJ8KO-eOXTNGJyn7Ad=
+7Owo4EknW9ZihvGWzX9Llsxfr9BgUid5FIPSloTnfAQX9w1EMZaX-_R9Nix6hZfr__t_yLi3DOs=
+wcakhDphYMar2ngHXMVI64n0UDXYaH4o3qY5XDqsRlg1LMgoMo38vT0SIqZ0YXUgsLOXq18NUHt=
+-kD9DZWaZqjZQ61YXtIlbnJwR4T7PdJ5SEHNQ/cf5q284TOPGlRMy3qRNJwmy4mWfR_vZs/18" =
+itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"c=
+olor: #000000; text-decoration: none !important; border-bottom-width: 1px; =
+border-bottom-color: #000000; border-bottom-style: solid; background-color:=
+ #ccc;"> losses</a> in court, but in the broader sense it definitively won =
+the argument: Donald Trump promised to roll back crypto regulation, the cry=
+pto industry mostly supported him, he won the election, and yesterday <a hr=
+ef=3D"https://links.message.bloomberg.com/s/c/vErb-5jKDPfp256pP2_T1zB9us8m6=
+4dPmZMzJm5uI02mGZ5Rq3pbUmlhkAq-CD3tZbuSduom05N3oUqvF3Msdsv-d8ZzMhB8o2zuD7Hq=
+J5ypKeGbzzZei-nsY6-xhj2xX5UG1McHqFDqhx1zrRm8ogjFOVdgQzBkwK4-8K9F7E6N5ycHFI-=
+V3kzd9B9EQYiPysdruc_n9cIaWJZHeegq3WzkdQGTXMBC_AewQZiDZvNqCvFgaN3IX3ehyz7Ger=
+eDHhDGDWDkHEsagWAVJ4Mj_hcgqd05DZjCyS4IvKBxVOmeu25uek6z_u7pcvujwd-r65l7rW8ZX=
+Gx5klN2KDpIDBXcH4kwNGejDPjjXo0RAllqk4dd1LxnDzkCEP8/zmL0uxM_ZPkokJy51wu7E5AL=
+ELENXFR7/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blan=
+k" style=3D"color: #000000; text-decoration: none !important; border-bottom=
+-width: 1px; border-bottom-color: #000000; border-bottom-style: solid; back=
+ground-color: #ccc;">the SEC announced</a>:</p> <blockquote> <p style=3D"ma=
+rgin: 16px 0;">The Securities and Exchange Commission (SEC) today issued an=
+ interpretation clarifying how the federal securities laws apply to certain=
+ crypto assets and transactions involving crypto assets. ...</p> <p style=
+=3D"margin: 16px 0;">=E2=80=9CAfter more than a decade of uncertainty, this=
+ interpretation will provide market participants with a clear understanding=
+ of how the Commission treats crypto assets under federal securities laws. =
+This is what regulatory agencies are supposed to do: draw clear lines in cl=
+ear terms,=E2=80=9D said SEC Chairman Paul S. Atkins. =E2=80=9CIt also ackn=
+owledges what the former administration refused to recognize =E2=80=93 that=
+ most crypto assets are not themselves securities. And it reflects the real=
+ity that investment contracts can come to an end. This effort serves as an =
+important bridge for entrepreneurs and investors as Congress works to advan=
+ce bipartisan market structure legislation, which I look forward to impleme=
+nting with Chairman Selig in the near future.=E2=80=9D</p> </blockquote> <p=
+ style=3D"margin: 16px 0;">Here is <a href=3D"https://links.message.bloombe=
+rg.com/s/c/gZJHsZ0jv0iGnTZ-syGAwe-wgIBdeMdytQeCuXa3w1mx6n3rbxH5s8Bxbbcyo2Lx=
+jwPBttKWfbqnMT_ji8rEnh9Ynsf-cme6YeEPsIULUxIPzMkwPvAhJ9geeHjXzRBM5bho8VHgFjl=
+ZbJPUYIbmT9k0XBTG53fMzoXf6xdBEiRDDuzqTt_En0QjR2ZjHVpSL1GLhk9cMRAo7Wo6-50YiL=
+39Go-bewlEqll9JWCr2a5Ha2SvGFyOKxemvCC5hrsO_ifYhcWh4Fd89jNH2e7UThU3Fv8li_W_W=
+YA8eKCnxEiuVucgcFGHrWp-nt1ObDn9R6prmnmEAdh8-xcJCVJk2eB7kEw10Px6d9xMKWkfOfkO=
+cU9f4wMViztsf9M/PLEu0SS8z9r_-FwNG6z4KR-tQSPJ1zpH/18" itemprop=3D"StoryLink"=
+ itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-de=
+coration: none !important; border-bottom-width: 1px; border-bottom-color: #=
+000000; border-bottom-style: solid; background-color: #ccc;">the interpreta=
+tion</a>. Some highlights:</p> <ol style=3D"list-style-type: decimal; paddi=
+ng-left: 40px; margin: 16px 0;"> <li style=3D"margin-bottom: 5px;">Most tok=
+ens you can think of, including =E2=80=9CAptos (APT); Avalanche (AVAX); Bit=
+coin (BTC); Bitcoin Cash (BCH); Cardano (ADA); Chainlink (LINK); Dogecoin (=
+DOGE); Ether (ETH); Hedera (HBAR); Litecoin (LTC); Polkadot (DOT); Shiba In=
+u (SHIB); Solana (SOL); Stellar (XLM); Tezos (XTZ); and XRP (XRP)=E2=80=9D =
+are =E2=80=9Cdigital commodities,=E2=80=9D and thus not securities.</li> <l=
+i style=3D"margin-bottom: 5px;">Most nonfungible tokens you can think of, i=
+ncluding =E2=80=9CCryptoPunks,=C2=A0Chromie Squiggles,=C2=A0Fan Tokens,=C2=
+=A0WIF, and VCOIN=E2=80=9D are =E2=80=9Cdigital collectibles,=E2=80=9D and =
+thus not securities.</li> <li style=3D"margin-bottom: 5px;">Payment stablec=
+oins are not securities.</li> <li style=3D"margin-bottom: 5px;">Shares of s=
+tock wrapped in tokens are obviously securities, <a href=3D"https://links.m=
+essage.bloomberg.com/s/c/49twzV2LtmUtjfjensMQPFs9VXM6uTn_xh4eKRH4qgll4NuJv1=
+W5b5B1DrqohLJGwmI2lCAxLOYZNKXD4DzIvcBEdbZX1AZS_hOUFZfxa2XPSzj7pdOcUB0S7f9Ak=
+LTETD1cbioaG2CGHYju4vg0nDjQuOIhNFQJS0kvZcgsIvJEgJPzz_FuK0PU8wiuwiqt8UjLVXrQ=
+2u2T-7EPqUFB-NKYcL_ZLhI0r7ZF-8suJH1y5zfr39BWNjNO7f9O3g3Z0vTSZ0o-toKd3Y481wY=
+2aNThRyq5MOrC6Eoh-a_fGKhQEjVh-jl7uB1Q6shbxoeNgIGTmOM4KXwqaINf3ofQwpBnDdcxsd=
+CScUOdWGwGRhdTWSYrE5VO6VAWz6E/IxSmJ2V90wMxz8hyUWfOws7d_1u6V6tH/18" itemprop=
+=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #0=
+00000; text-decoration: none !important; border-bottom-width: 1px; border-b=
+ottom-color: #000000; border-bottom-style: solid; background-color: #ccc;">=
+ come on man</a>.</li> <li style=3D"margin-bottom: 5px;">Mining and staking=
+, in which token holders can lock up their tokens to receive token rewards,=
+ are not securities. (Previously <a href=3D"https://links.message.bloomberg=
+.com/s/c/65Z-k7nDwt3KE4KouE4M7a9xZ2eGFpGW16HMBflum9gZym2lPMiJIThNegGdnJDKT=
+lQ66joOK1VxfOgNvKJvbaJeKLPSa_rfKuSR2GGMk8Q3m9Y8Vm8G8QmW5p6jBYrmHFSUV6oLv0oW=
+1qKHMZRDzuMZeRHicNZS1heZgoHOw7vciRbn8YN6f5fVeGfhEy2NGu0BhUC5MZdM-RuXSVPepYm=
+hefT__W_KuUsBcBSfm6GEip4RSxt_AFPOAK_ngf8fPZES_pVRa8rHcCbKRhw7y10VUeajs5sZn9=
+IiNtJbhZpcBX4hequffFy-7XYK497uF-36jqGPQ0BEWcRnCvmRErxGPH9bXq3Dpj4hUePulTGmP=
+-1QxbF5OloL2PE/AgWCEED0CZz4RQJLetSKK0iJtk1Nbh39/18" itemprop=3D"StoryLink" =
+itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-dec=
+oration: none !important; border-bottom-width: 1px; border-bottom-color: #0=
+00000; border-bottom-style: solid; background-color: #ccc;"> the SEC argued=
+</a> that staking programs are securities.)</li> </ol> <p style=3D"margin: =
+16px 0;">But the main thing is probably that the SEC adopted the =E2=80=9Cs=
+ecurities offerings don=E2=80=99t make securities=E2=80=9D theory. The rele=
+vant Supreme Court case, <a href=3D"https://links.message.bloomberg.com/s/c=
+/VsN5vS7d_0RGtuQg8vVg_PwRlRy77noOq0Eulz6h3NBH0vmq-5AwMrwC0m4QiG5zQr9gescIel=
+MOoqHVWB8Mf3Yrr_BuZTTzdq4vJlPq_EB1wtF2tMF9b24_55JjHaGT8WX9Iq_sq-kV_CcMClEOc=
+Zgy9xCxuHeEpqZUdIIVCtU1tcJr0y1lEMYaMTFz7EpabJQs-0wODnFKb8jFHyeB616IBzxrl48n=
+OQvzPNkRAxbrvW2VTuA31sHpxvwuaYgRp-ftq703vysSdjse64CpxnzQ44w6NkoNQyspQOXSE1t=
+KciLUi2nsUxZEHVKT1oKx2--3J2KUkl7rjCJ8_MP1RtlWt58bxiZM99x8XDq9GQ9_wQwHMegd6g=
+cTOZo/qvZgjqDuZlKRiwYfc0UCSp0F4XWfISZT/18" itemprop=3D"StoryLink" itemscope=
+=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-decoration: =
+none !important; border-bottom-width: 1px; border-bottom-color: #000000; bo=
+rder-bottom-style: solid; background-color: #ccc;">SEC v. W.J. Howey Co.</a=
+>, defines when something is an =E2=80=9Cinvestment contract=E2=80=9D and <=
+a href=3D"https://links.message.bloomberg.com/s/c/-oxhAZmM02MxPymmSD7bH_mFO=
+FJMD2oihh8WiA5qPpVhGYRAySMxKgZtxVjsh81sFENiYpLJ8CpihMckgqT-xPL-eVgT1-RQm83D=
+_yjaCkx0BbnVAHgQXa7xRER54_hBufcuk4XvymsrSSyhR1c-eP8hAoH39_MmsuLc1C2xw61wYCN=
+WoXQf0YBWxhxLqJ1EfuOX2l5S9FJe89kds6ydkeQYzEHm-TQOX9_t0ZowNlJtpVmqcAl3PQzbAb=
+ri3KinBJBoQs4ztXsEThr8ZaEp9jFQpWyM4vwLqSWAR3RYuUMsQoYmFn9KeMvnNsNM-Fs69Qwfn=
+iuA9seGBRBOZlODPq9qkwpehIhCEaqym0ez9gV4mFADodW_x7Jc5_o/BlMFo2cBsxTYGHIhwHy4=
+nWotLXfEOp2t/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_=
+blank" style=3D"color: #000000; text-decoration: none !important; border-bo=
+ttom-width: 1px; border-bottom-color: #000000; border-bottom-style: solid; =
+background-color: #ccc;"> thus a security</a>. Yesterday=E2=80=99s interpre=
+tation says:</p> <blockquote> <p style=3D"margin: 16px 0;">A non-security c=
+rypto asset becomes subject to an investment contract when an issuer offers=
+ it by inducing an investment of money in a common enterprise with represen=
+tations or promises to undertake=C2=A0essential managerial efforts from whi=
+ch a purchaser would reasonably expect to derive profits.=C2=A0</p> <p styl=
+e=3D"margin: 16px 0;">The issuer=E2=80=99s representations or promises to e=
+ngage in essential managerial efforts from which a purchaser would reasonab=
+ly expect to derive profits, when combined with an investment of money in a=
+ common enterprise, creates an investment contract under the <em>Howey</em>=
+ test. As is the case with other non-security assets,=C2=A0the fact that a =
+non-security crypto asset is subject to an investment contract does not tra=
+nsform the non-security crypto asset itself into a security.=C2=A0=E2=80=A6=
+=C2=A0</p> <p style=3D"margin: 16px 0;">A non-security crypto asset that wa=
+s offered and sold subject to an investment contract does not necessarily r=
+emain subject to the associated investment contract in perpetuity.=C2=A0</p=
+> </blockquote> <p style=3D"margin: 16px 0;">The token can stop being a sec=
+urity in two ways: The issuer can fulfill its promises by completing =E2=80=
+=9Cthe essential managerial efforts it represented or promised it would und=
+ertake,=E2=80=9D or it can=C2=A0<em>give up</em>, so that it=C2=A0=E2=80=9C=
+become[s] clear to investors that the issuer has neither conducted the esse=
+ntial managerial efforts it represented or promised it would undertake nor =
+indicated that it still intends to conduct such efforts.=E2=80=9D</p> <p st=
+yle=3D"margin: 16px 0;">Thus, loosely speaking, a crypto business can raise=
+ money to build its crypto protocol, but that is probably a securities offe=
+ring. (Perhaps it=E2=80=99s a SAFT to institutional investors, so exempt fr=
+om SEC registration.) But once it builds its protocol, the tokens can trade=
+ freely without being securities; the=C2=A0<em>exchanges=C2=A0</em>are fine=
+. Also if it doesn=E2=80=99t build much that=E2=80=99s fine too. In succes=
+s or failure, it=E2=80=99s only a security for a little while.</p> <p style=
+=3D"margin: 16px 0;">I guess I would make two points here. One is that it i=
+s a somewhat novel theory of securities law, something like =E2=80=9Cstartu=
+p crypto businesses are subject to securities law but mature ones aren=E2=
+=80=99t.=E2=80=9D There is a real logic to this; in theory, mature crypto b=
+usinesses are supposed to be=C2=A0<em>decentralized</em>, that is,=C2=A0<em=
+>not=C2=A0</em>controlled by their founders and promoters, so their tokens =
+probably shouldn=E2=80=99t be securities. (In practice this is not always t=
+rue.<a href=3D"#footnote-1" style=3D"color: #000000; text-decoration: none =
+!important; border-bottom-width: 1px; border-bottom-color: #000000; border-=
+bottom-style: none !important; background-color: transparent !important; di=
+splay: inline-block;"> <span>[1]</span> </a>) But implementation will be st=
+range: If you are the founder and leading proponent of a crypto protocol, a=
+nd you control a lot of its tokens, and you go around telling everyone that=
+ it is the future of finance, and you are=C2=A0<em>lying</em>, then there i=
+s some mysterious point at which your lies transition from =E2=80=9Csecurit=
+ies fraud=E2=80=9D to =E2=80=9Cnot the SEC=E2=80=99s problem.=E2=80=9D</p> =
+<p style=3D"margin: 16px 0;">The other point I would make is: In the late 2=
+010s and early 2020s you could raise hundreds of millions of dollars for a =
+business by selling =E2=80=9Ctokens=E2=80=9D =E2=80=9Cof=E2=80=9D the busin=
+ess, but the SEC didn=E2=80=99t like it. In 2026, the SEC is fine with it, =
+but can you still do it=3F The crypto boom is, uh, not what it used to be. =
+We=E2=80=99ve got prediction markets and AI now. The desire to invest hundr=
+eds of millions of dollars in the next world-changing crypto protocol seems=
+ to have faded abit. When crypto was booming, it was legally ambiguous in t=
+he US; now its legal status is clearer, but how much will that matter=3F</p=
+> <table width=3D"auto" cellpadding=3D"0" cellspacing=3D"0" align=3D"center=
+"> <tr> <td colspan=3D"2" align=3D"center" valign=3D"top" style=3D"padding:=
+0 0px"> <a href=3D"https://links.message.bloomberg.com/s/c/JTIDWaW_FqNXJi-H=
+_Fe-wLcEGvg4TJ5PX5S4vxxL6hsH6HnZQnsWtf5ewvQnuaoDeQwSECMJAUpU-A5lQxVCR2SW6AY=
+wNWDHh02iVT1tZBQVTVvNKWzTxGgeMUx1asa4G8efCNMv9W42p9gvdgUXD0jGz2mL2OEStCwhBV=
+MwkIjeJLbs2I2BOgIT1S_i6vN-qc1cMTBfDmL8E6TuPNzout7tibqGvdnXEiq9qxUer4XuHHS6n=
+Khn1Cx0YUCSj6_f2xzBMZrsuxPRjgEJSn3vy8GPXmP7KJ0fNdt7XKiyqWcCNM6RIT5R3pS6Sa4w=
+wwYDFBehII9nae_9OYrZePMUB-hCN9rG5vOGT40LWmvKfg7m8rZWH0nweNAKpKjb7AoQBo_WcZW=
+is0FXgJ3KqB0r2jc4QMAG-Hk8rIt9S6JoQHQH7TeQzApHljjhYSXP3mRR7kZ0SlihTEO-gS7aQ8=
+DI4HAoO7c0_wCRKEkP14iprKmgdtmrV5j0sPjUZsiryh40TZMNV3wvRwaHaNXtdT6JnEkzWreIS=
+97R4YSE9wP3RfqtZ96Gc6nkhv4RyMyw891jE7oQInuoaClFCzGGBLV1T1AGAzoCmYBL_sjPAzc8=
+C221N3uxAWQ1ctYygCRGWonBGML0Wg1hwAwzSP9DLmfM92QMKBSAciu5fGJ_7CYSIYLSeWf6sLQ=
+C7Eoy146Zrg/iLwprfk0X7-zNiz39Z-m0B1uqErtWEZX/18" target=3D"_blank"> <img sr=
+c=3D"https://sli.bloomberg.com/imp=3Fs=3D868432&stpe=3Ddefault&li_coord=3Dd=
+esktop&collapse_width=3D550&li=3D17334030&m=3D73da8a7b47a71489358d810a0476d=
+0dd&p=3D03182026&lctg=3D2fc14e0c-d601-47f3-b206-ec2d489a7f86" width=3D"550"=
+ border=3D"0" style=3D"display: block; height: auto; width: 100%; max-width=
+: 550px;" alt class=3D"lihide"> </a> </td> </tr> <tr> <td colspan=3D"2" ali=
+gn=3D"center" valign=3D"top"> <!--[if !mso]><!--> <div style=3D"display:non=
+e; overflow:hidden; width:0; max-height:0; line-height:0;" class=3D"lishow"=
+> <table width=3D"auto" cellpadding=3D"0" cellspacing=3D"0" align=3D"center=
+"> <tr> <td align=3D"center" valign=3D"top" style=3D"padding:0 0px"> <a hre=
+f=3D"https://links.message.bloomberg.com/s/c/Yffi6hCg4RtUrnrzIoNkz0AgPBYZcM=
+lJNgwqcvPLGuXLfBAKFBOxfd02zi1Qd6tPGRqb_KMclzq4iVs2tqhLhPR_o9bnmxJClPgUh-SOk=
+UuFdeMPuViIfifqvGMyhB1f7iiJzpCO9EB5NzMdIttVQE3p48ttjf5q4bl5asjEnigfsD643ZKl=
+QjAFwh6bEOlIoCveUdDDVRD0VDJ8ryPFWEyY9_I3HzwNY5KYThUCxAl57phBNlkKYLQse_T5rdr=
+q2AGIhGKbZevhO3vYdx67aV36omL5JVZf79g4yqUByYzQ-H82e9shYZkIcLD5VERoJ2knO25RfA=
+As6LTxT7GSbddUfO2zyaLFj-VNanhvCFZoiTlDecbc18cZ9Op2I6-4ZnqQYsoht-E553K0lwSto=
+nKnVnWJgnKQUCiX92YNPAUe5s7_2v5xhIdhH7Qn2dU9SCVtOhdwM5uB6yad16VvLw2TmhEOAs1Z=
+P7NBi2gUa6QAVk8Jn1fMBdIUB7Gq31dEIhO8XvvH6_zNHYGVVu308yNC5BoQXOJTfQnr46XFfz4=
+NNmxz-TgnWd-jQNCBS-fQWKzaqdbNydKb_NSY1xnD52TGMRnj4ENdYNBL6hm2Xtc0Rpw7wDab4z=
+iu8wNlCK3jeemujnfVYka-5O2kaD-9o5PwH5YXQRcGmImwnIbIrib_OVThORVn2naa9i78lw/sX=
+-id_oCkfQkoBffpEGvcn5wbaSkyNig/18" target=3D"_blank"> <img src=3D"https://s=
+li.bloomberg.com/imp=3Fs=3D868432&stpe=3Ddefault&li_coord=3Dmobile&collapse=
+_width=3D550&li=3D17334030&m=3D73da8a7b47a71489358d810a0476d0dd&p=3D0318202=
+6&lctg=3D2fc14e0c-d601-47f3-b206-ec2d489a7f86" width=3D"100%" border=3D"0" =
+style=3D"max-width: 550px; display: block; height: auto;" alt> </a> </td> <=
+/tr> </table> </div> <!--<![endif]--> </td> </tr> </table> <table width=3D"=
+100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"> <tr> <td style=3D"b=
+order-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"> <=
+h2 style=3D"font-weight: bold; font-family: &quot;Arial Black&quot;, Arial,=
+ Helvetica, sans-serif; letter-spacing: -1px; font-size: 20px; border-botto=
+m-width: 1px; border-bottom-style: dotted; margin: 0px; padding: 16px 0px 5=
+px;">Anti-PE</h2> </td> </tr> </table> <p style=3D"margin: 16px 0;">I <a hr=
+ef=3D"https://links.message.bloomberg.com/s/c/2g0wisehM62ZojP3A8jo9808_lEXA=
+2oqXfLVvslZtdsyuaQk5a15pi1-nFrbI1DP2tkycUsVThfV89y78LUpEgz5JOHczaDoU3gLnQ4h=
+cvjSURT1QqO4AJlsbUcCWrPbmKenHg4w2ZMiLTbvDGJGv_HHXTVC8srKFP9d4aZMnp_9M894M6G=
+Y_QOkYav37tTJ4yDjjWFx6j0CU92AyTb0-xVnAYi4aJ134_GUYUL20ZHJeb3iU0r7vHOSyelAnR=
+SfYYbEscrRoBRAtvGwzX1bBZsaxkeef8KFsKI3AHdQzm7i8bZz11HwvkQLZOinL50Imf3nCk5Rx=
+5e5C-qyIJIu1A3Auxmi5N6sazM_CN6Mbp9ft2o92JjmyU4YbE4/Gdtj-PH0S9Vrm0cDQBG8_poV=
+WzrXk1sn/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blan=
+k" style=3D"color: #000000; text-decoration: none !important; border-bottom=
+-width: 1px; border-bottom-color: #000000; border-bottom-style: solid; back=
+ground-color: #ccc;">wrote yesterday</a> that =E2=80=9Ca possibly good busi=
+ness niche would be =E2=80=98private equity front.=E2=80=99=E2=80=9D You=E2=
+=80=99ve got family-owned small businesses that want to cash out, you=E2=80=
+=99ve got a private equity firm=C2=A0that is the highest bidder, but you=E2=
+=80=99ve got broad public opprobrium against private equity ownership. What=
+ you want, I wrote, is a Private Equity Concealment Consultant to structure=
+ a deal:</p> <blockquote><p style=3D"margin: 16px 0;">The founder-grandson =
+sells the private equity firm a prepaid total return swap on his shares and=
+ enters into a software supply contract, or he enters into a management ser=
+vices agreement with the PE firm that gives it certain control rights and a=
+ variable claim on the company=E2=80=99s cash flows, etc. etc. etc., but he=
+ still =E2=80=9Cowns=E2=80=9D the =E2=80=9Cshares=E2=80=9D and has his pict=
+ure on the billboards. ... This seems like it would create a lot of value, =
+somebody should do it, and I know I am going to get emails saying that some=
+body did.</p></blockquote> <p style=3D"margin: 16px 0;">A couple of readers=
+ pointed out that my basic model here =E2=80=94=C2=A0a private equity firm =
+doesn=E2=80=99t =E2=80=9Cbuy=E2=80=9D a =E2=80=9Ccompany,=E2=80=9D but rath=
+er enters into some sort of service agreement that entitles it to much of t=
+he economics of that company =E2=80=94=C2=A0<em>is=C2=A0</em>pretty common =
+in private-equity rollups of medical, accounting and legal practices. My po=
+int yesterday was that private equity ownership=C2=A0is informally unpopula=
+r, so it would be good marketing and public relations to structure around i=
+t. But in some areas private equity ownership is=C2=A0<em>illegal</em>,<em>=
+=C2=A0</em>so you <em>really </em>have to structure around it. The structur=
+ing takes the form of a =E2=80=9Cmanaged service organization=E2=80=9D that=
+ does not=C2=A0<em>buy=C2=A0</em>the company but that enters into some cont=
+racts to acquire much of its economics.=C2=A0Here=E2=80=99s a <a href=3D"ht=
+tps://links.message.bloomberg.com/s/c/aVxoYoH0Z38lVRzVHJS9x8SUZpCAdqw4lhvuT=
+wh7qkv_EqV0kVrv6dw9FXE9ByIQkNPhqaZiFCVo2esbwba22L6VNOaTkwCvmqZyuCqUkARZ4YVf=
+xUrheM4EGeS4ldmY02WV0kcp7PubbP0kDaAmQ62hcZDhQMbBiDzWUHToAXarcvfWl8D3V6pmEwV=
+mRASc38mqItjrPhw6UL_dY1WvF5rHZREDJs9trUodKY-nYXVElIhUHydMXSr33A1IDjuA0nU3mV=
+jA8ritexJ0mXfH36tPx783T3nEredB0NsrdNdqYJ-dOcbNWFlS_t0agYdjqQt5VGXzhHA3-x_xL=
+3AQojfdEqE5pl-v4T7JwdqC98eN2ERAhnmgDcfom0c/5hY4-shm-DNXau8J5BY1L5DckqYrm9oR=
+/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=
+=3D"color: #000000; text-decoration: none !important; border-bottom-width: =
+1px; border-bottom-color: #000000; border-bottom-style: solid; background-c=
+olor: #ccc;">Financial Times article</a> from January about a possible quas=
+i-buyout of a law firm:</p> <blockquote> <p style=3D"margin: 16px 0;">It is=
+ similar to models that have already been used to prise open medical practi=
+ces and accounting firms to private equity ownership in recent years. ...</=
+p> <p style=3D"margin: 16px 0;">The structure under consideration would spl=
+it [the firm] into two parts: a business giving advice to clients that is f=
+ully owned by its lawyers, and a separate =E2=80=9Cmanaged service organisa=
+tion=E2=80=9D that the lawyer-owned firm would buy services from. That coul=
+d include back-office work, licensing its brand and buying IT services. Inv=
+estors could buy a stake in the MSO, giving them a revenue stream designed =
+to be attractive to private equity investors.</p> </blockquote> <p style=3D=
+"margin: 16px 0;">The lawyers =E2=80=9Cown=E2=80=9D the =E2=80=9Cfirm=E2=80=
+=9D for ethical purposes, but=C2=A0the private equity firm gets a share of =
+the profits and the lawyers get an up-front payment.</p> <p style=3D"margin=
+: 16px 0;">Separately, another=C2=A0reader=C2=A0emailed me about <a href=3D=
+"https://links.message.bloomberg.com/s/c/ufI6U1ioi4w_yFy7Y8xhMXoKUqr1gbCXu7=
+FXG3hEIEO_w-4RkYvCTgCdbn_4y2SAFDJ8Sx3a7g_PtDArgX9hjZMwbDCaoGQeqsNljdDGJGq_Z=
+TaLwdZ2vvJ8mR5hU9QNhMoc557RN2fn1PC9DNM4tpqAUHs92gAoBbjMJdgcgt-Br30mlOH-EMBk=
+RbHamCBQ2xbvqFuzm1qzjxHDywlMOVKSa_m8QBmHHBjXu136tWWAiKjii9pidxCByjiOly1iKGt=
+Lm4BnGLZX2r3jZTo9sJaQsf1doU0NSZIDXDU91iW4LLf194UQtOnSkrz8Pt-yGwVXuysnZvSyg6=
+oYyowox8zDGnW_cMNV_KDqWPsr9NYzc0zSnWksPpxRjcw/mIa6eIGMDLwft9QK3_cep_nqi0CV1=
+sDu/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" st=
+yle=3D"color: #000000; text-decoration: none !important; border-bottom-widt=
+h: 1px; border-bottom-color: #000000; border-bottom-style: solid; backgroun=
+d-color: #ccc;">American Operator</a>, which is not <em>quite </em>the busi=
+ness I proposed,=C2=A0but definitely playing in a similar anti-private-equi=
+ty-private-equity-rollup space. Here=E2=80=99s a <a href=3D"https://links.m=
+essage.bloomberg.com/s/c/J4r9cHsIgbEcOf-3wYJYn7hERmfspjLvidvYWx1zq7RvEOyv-Z=
+j43XsWx4t2iHfjjvvcMy5EwSWKFWbxadnJwLjHihPTK8YO41q-X_6PzsqlzYnGNlXEZJtQzykBw=
+diJb9t-3iSkov15N2wiPOFKS5XaFMkDJoIgqZu7mNb468pelvgRY_p_7yCnGKURlIsUU2VSy91j=
+YwLtTYjo7p96tl8GLE2I5NMhSFrzCwWsoDN6vrHRN89VLSdY-5S3rAqHOwlbTQ-RYAYtztVo4vr=
+il-NAEgG7RNY_DolKj4jyDXU4isPpHrwY0j5ex4IoTC4A1lvzhqfYqQuHr7uD6gZtyG-Hpra5Wd=
+ec94DoPJX2HyfaXn3GfMXOOypd_zU/zqz91Wo7Pz0MIvSFCkGvnLK90rDHqzg9/18" itemprop=
+=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #0=
+00000; text-decoration: none !important; border-bottom-width: 1px; border-b=
+ottom-color: #000000; border-bottom-style: solid; background-color: #ccc;">=
+New York Post article</a> from last week:</p> <blockquote> <p style=3D"marg=
+in: 16px 0;">William Fry, who launched American Operator late last year, is=
+ trying to offer a fresh alternative.</p> <p style=3D"margin: 16px 0;">His =
+Austin-based firm helps operators =E2=80=94 typically a longtime employee o=
+r industry veteran =E2=80=94 co-purchase retiring owners=E2=80=99 businesse=
+s. With AO=E2=80=99s help, the operators starts with 10% equity and a clear=
+ path to 70% majority ownership. Meanwhile, the seller gets their liquidity=
+ event and the business stays local.</p> <p style=3D"margin: 16px 0;">Unlik=
+e PE, which buys to flip, often selling to another PE company, American Ope=
+rator has no intention of selling the businesses it buys. Their goal is to =
+keep Main Street in the hands of Main Street.</p> </blockquote> <p style=3D=
+"margin: 16px 0;">I just think that, like, Blackstone Group could=C2=A0<em>=
+also=C2=A0</em>come up with a product in which (1) they buy 90% ownership o=
+f local companies and (2) they say =E2=80=9Cour goal is to keep Main Street=
+ in the hands of Main Street.=E2=80=9D</p> <table width=3D"100%" border=3D"=
+0" cellspacing=3D"0" cellpadding=3D"0"> <tr> <td style=3D"border-collapse: =
+collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"> <h2 style=3D"font=
+-weight: bold; font-family: &quot;Arial Black&quot;, Arial, Helvetica, sans=
+-serif; letter-spacing: -1px; font-size: 20px; border-bottom-width: 1px; bo=
+rder-bottom-style: dotted; margin: 0px; padding: 16px 0px 5px;">Absent prin=
+cipal</h2> </td> </tr> </table> <p style=3D"margin: 16px 0;">I <a href=3D"h=
+ttps://links.message.bloomberg.com/s/c/MOC17iM1UcnHXSEqyqZ3G-DRB10zHL6AuEqZ=
+NLezb69Cojs9zLVVAsIpEslTnuopanhlD2Nan_bTrzb1PE4-xAfiwaX8X06E6ftqOk9zQ9F4Lkj=
+shlfHvfJcbY9bwIoePwgrUCk_O4VJm-DoXVeIDcrqp3InfClqr0hLKvJsHOLt2J79LwkYwGQ0JX=
+aHBomhAm6a3tIR2GY45w8wlSACqZ3W_Pog3unXlVojAHpp-XVkcHacV2pEDg10FR7127iH1gxrA=
+ac_evmJVIFMBLfFOQvbkmZAtW1Iw-qUwnyrFTjf_v7HbkP6CmAwAftFy_ZOkYYqLcG29i4Hd-iq=
+V2V2n4q7PV5435z-Nm___eKqANDpL-62Km3gaNSQK88/T0IvKFXScYI5Cl3vtzc9znGwPbpbEyZ=
+k/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" styl=
+e=3D"color: #000000; text-decoration: none !important; border-bottom-width:=
+ 1px; border-bottom-color: #000000; border-bottom-style: solid; background-=
+color: #ccc;">write</a> <a href=3D"https://links.message.bloomberg.com/s/c/=
+pcApczB_VQ5N6n3b_s2-BRxKKUWPxCiwMijlUKLamSLJwIP4VbIc3L90ztn_G7wuebf1LRIZn6h=
+5f-LSMwVEBepMlgYQTmruzY4_f8cUhYIC7b5nX62RP3wUN734n7chcmbR2phQPnKvXNu_DvBxwv=
+_Fi-MHsTp0qZ3aE_JMNZJNQY9HbfTvPuOGO312GnwEdIB6BMa2aEXGeu9dMtVhulDs2Hd7jHCkh=
+6qjjet98PJq6OSPFZOwv0dDv3eac6sI5f7W9uNJ_Cek_C6T76HnSr0M6uG2K2ajEAnIivdU7WZn=
+OfwVyMnL84cTLs4_pgKs2YCxK7C383IsFiP5e-HhbGrmGql1ESiVtAChTXUWJpxVVmNawxTwodQ=
+GWSs/BrPbahgAnpOW_hsyki4SP5KgR0jnhjok/18" itemprop=3D"StoryLink" itemscope=
+=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-decoration: =
+none !important; border-bottom-width: 1px; border-bottom-color: #000000; bo=
+rder-bottom-style: solid; background-color: #ccc;">occasionally</a> that El=
+on Musk is our foremost modern theorist of legal realism. =E2=80=9CLegal re=
+alism=E2=80=9D is the theory, associated with Karl Llewellyn, <a href=3D"ht=
+tps://links.message.bloomberg.com/s/c/2ETLmLrx5U5Qy8IyECCRUQ_YU07WPEdcDTYXc=
+mCLkmMOI62TII8GF6Wsvq_rV4MN8cIuadPbd0Vr-oe74W7oc3wnH0vqDZmuujFKhKNeV5lpP6me=
+d_mINAt4eJMvxr7DQDJMtkIaPD5kHSZKxf9m06asxraKe7Q1hdJcG3TWUWT3qnRHJF1UsoZ9ADI=
+0WKTcMD9iXdkiLL6FzQhde456wvTj6e2G-22CDUnWiqpjFK0VvehVKQbYZZTK5F6dn_JbuPAa5P=
+n8Un4choqTFX82Ce4LecHMWfVLEtQx-a2ziZo0kMknbQuWsDE5mfifVfp9YOfWeCzMe08IvuXFx=
+ldeWOIn-6k09qBEA2pOHRIi_rTz3BI4moN9e_P-Jw0/pOtxik0UDBb50gfN2nrSdIZkYrzoLL7H=
+/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=
+=3D"color: #000000; text-decoration: none !important; border-bottom-width: =
+1px; border-bottom-color: #000000; border-bottom-style: solid; background-c=
+olor: #ccc;"> that</a>=C2=A0=E2=80=9Cwhat officials do about disputes is th=
+e law itself,=E2=80=9D and that =E2=80=9Crules are only important so far as=
+ they help you see or predict what judges will do or help you to get judges=
+ to do something.=E2=80=9D<a href=3D"#footnote-2" style=3D"color: #000000; =
+text-decoration: none !important; border-bottom-width: 1px; border-bottom-c=
+olor: #000000; border-bottom-style: none !important; background-color: tran=
+sparent !important; display: inline-block;"> <span>[2]</span> </a> Musk, it=
+ seems to me, takes this theory more seriously and applies it more creative=
+ly than any lawyer. By which I mean, when lawyers come to him and tell him =
+that something he wants to do is against the rules, he is world-historicall=
+y good at saying =E2=80=9Cwell what are they gonna do about it=3F=E2=80=9D<=
+/p> <p style=3D"margin: 16px 0;">In that vein, if I ever teach=C2=A0Securit=
+ies Regulation at a law school,<a href=3D"#footnote-3" style=3D"color: #000=
+000; text-decoration: none !important; border-bottom-width: 1px; border-bot=
+tom-color: #000000; border-bottom-style: none !important; background-color:=
+ transparent !important; display: inline-block;"> <span>[3]</span> </a>=C2=
+=A0<a href=3D"https://links.message.bloomberg.com/s/c/BV4O0DuGVKtoZpC7LJX_E=
+WBR12Ytvvg_5jW60fGMHdW5G-Vy-TzR-dZ9glQmEiMItknur7HmvH3SshByfKr3UZuIcEVCM745=
+RXngLlJx4WUB0ZpR-z8F-p8E7RoOi9x3ZngDBao9sHDlC753fkSjOUqU_ZOZxkeqA8lO6Q-bAxH=
+Rwt4jC0LpcmH9Tos0wtcvC7WJUkoWdPaurdEtJeRwyWJbH_MeS8FLqy4Tyn2jWHC2OgvhwHGI-D=
+fUbWG-xOWQYl96gnNOb8qwgDNALEt7NB9a8V9DjS8aSD8kmYBCWRZEbd1ebrHSQe5fXp84xDnIi=
+Whd-QEJVnl0Xh21zPgAOiSa0ZdUTdkzUVwJUDJA4RFNdJ5f3p-1jmAfOzw/bNc2M1clNjwRi8vh=
+Y2m9myGQN7apWNqx/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=
+=3D"_blank" style=3D"color: #000000; text-decoration: none !important; bord=
+er-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: so=
+lid; background-color: #ccc;">this Financial Times article</a> is going to =
+be the reading assignment for the first class:</p> <blockquote> <p style=3D=
+"margin: 16px 0;">Lawyers for Elon Musk sought to negotiate a settlement of=
+ a Securities and Exchange Commission case accusing him of failing to prope=
+rly disclose his Twitter stake without involving the Wall Street watchdog=
+=E2=80=99s lawyers, court records show.</p> <p style=3D"margin: 16px 0;">At=
+ a hearing on the case in Washington federal court earlier this month, Sara=
+h Concannon, a lawyer for Musk, informed the judge that settlement negotiat=
+ions over the case had been ongoing for some time, but that opposing lawyer=
+s from the SEC =E2=80=9Cwere not fully read in on that=E2=80=9D. =E2=80=A6<=
+/p> <p style=3D"margin: 16px 0;">It was not clear who Musk=E2=80=99s lawyer=
+s had been holding settlement talks with. Excluding the agency that filed t=
+he case from settlement discussions would be unusual, and the exchange rais=
+es questions about whether Musk or his lawyers were tapping relationships w=
+ith other officials in the Trump administration in an effort to dispense wi=
+th the case. =E2=80=A6</p> <p style=3D"margin: 16px 0;">A person familiar w=
+ith the talks denied the White House was involved and said discussions were=
+ held with higher echelons of the SEC.</p> </blockquote> <p style=3D"margin=
+: 16px 0;">=E2=80=9CIf you=E2=80=99re being sued by the SEC, and you want t=
+o settle, you negotiate the settlement=C2=A0with the SEC lawyers who are su=
+ing you,=E2=80=9D is what most lawyers would tell you, but it=E2=80=99s not=
+ what legal realism would tell Elon Musk!</p> <table width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0"> <tr> <td style=3D"border-collap=
+se: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"> <h2 style=3D"=
+font-weight: bold; font-family: &quot;Arial Black&quot;, Arial, Helvetica, =
+sans-serif; letter-spacing: -1px; font-size: 20px; border-bottom-width: 1px=
+; border-bottom-style: dotted; margin: 0px; padding: 16px 0px 5px;">Trevor =
+Milton is back</h2> </td> </tr> </table> <p style=3D"margin: 16px 0;">I <a =
+href=3D"https://links.message.bloomberg.com/s/c/EDMFhBQQDkwaDT_ihIh3z7TBata=
+lS9pe3-y9KEeZPG8DnffYhBzwuSVEWEd4DbJfAVmKxZPiQHT0z0MmQXa_YxYoSS6cgkrti5i-kZ=
+dkUiyjkGBhVFOJtgsME0h1l8osxRrZA2yF--F-iO4sYxFHnfQVxCj9voJi7Im4UxT2EbqUC5fpA=
+pptCQHJ8ZpSgpP-hPkNorwcS8kyQef6Zvd4qE1ZbPmEMhzuxD08LloGvT-kIMTaP8yyP-y_Qg9-=
+JAtkKf55PQMovZzJxyJB3fdjRNkudHm3gMXRsaFotufBp6RdbVBg-5Mv62iHSAXPV5OgYQej2bQ=
+-2-_Z0Ykz4lfNfSZ9upA4CtBTpBDx2E_5hGUcbcbAMnXkhSLKKaA/QarZM-1TsKVv1NF8MMx2gK=
+RxIGCCuYLX/18" target=3D"_blank" style=3D"color: #000000; text-decoration: =
+none !important; border-bottom-width: 1px; border-bottom-color: #000000; bo=
+rder-bottom-style: solid; background-color: #ccc;">have</a>=C2=A0<a href=3D=
+"https://links.message.bloomberg.com/s/c/tIJRka75Obmo2UCFrOoFx5OlBMuWxCXgvW=
+S5f3lyNQjZHVHj0hP07Md06YKxh5r-rVgg3-tx2cpzPJqvhSf39yhjo59McbyrngMOymKKkNYfx=
+bSNpwqzfYHiHNc03R6iKFuPau7jfBO9xGXe6fNQS5R-i4b1j2-4IpxIUu-14J24OAjDgs2fw11h=
+rI4TSVNQhsHGlhp1gH2El9zHHYtOVYxyaIVnA8HW0S3ldumLn82aEKffsP5zsms9J--NHJtqAI4=
+d5PcAGdgugvFXeJY2BeY0afSLFdKBr69gscJQnUADuXC54AL4FfW-Yu87qx7l_yMeO_ruWGVXWI=
+oCf9gbu-3sg0CEdbnI29ECwtquBspD2sgnhaUJ_a8LDG4/y6vzk0654w25Rcd9FlOEyVydFpauD=
+3Dr/18" target=3D"_blank" style=3D"color: #000000; text-decoration: none !i=
+mportant; border-bottom-width: 1px; border-bottom-color: #000000; border-bo=
+ttom-style: solid; background-color: #ccc;">consistently</a>=C2=A0<a href=
+=3D"https://links.message.bloomberg.com/s/c/rn05kacpjHfSR2ASdopQ88t1pze3v9m=
+QQ2W_Hf2lE7q4Lur6ON0SQWrgvT7ch1OJ553mI6TAccPTSuBNbtoY10VKdjneyi6yGkDlJav2vw=
+x5gNcytQsDfdlI4bw8Emm-tNuhUV8L-qQulTFyAYd4e4I1UH79vjXJkdEG14XG6ej2mfWSlvMtc=
+2EGZobO0M2d2sf_uY85_ZrjLSzSgQq3T8l_AsxvSu-AkkHyknGSySIw5t2UxGxtHVrGnP-9Yi9b=
+eq3tGplLbznJMFUeDu94s5bX5NdEzeI49C4Pq3FKW2Jq1HgDF8ec73VXiMRV9xQmtdz3rJaoJIZ=
+uWTOGSAT6W2sZMzwPr11LqeYV80LDItDjGTYHyLFXHdi12bQ/nMFlLyZyctb2Je6RBf-bDhFBW2=
+P5xEWV/18" target=3D"_blank" style=3D"color: #000000; text-decoration: none=
+ !important; border-bottom-width: 1px; border-bottom-color: #000000; border=
+-bottom-style: solid; background-color: #ccc;">argued</a>=C2=A0<a href=3D"h=
+ttps://links.message.bloomberg.com/s/c/yspFzh4ELXF99-AnCSNWYeGwwzqdsKq5qyZ3=
+tD04DBkrfIk3Wkz2TSo9x3TE85iuJYYUcK4V-fx9W1iH3EHf2H0BiaZWfj83zQEl1_nEGG81B2r=
+pfnN2AuB53kczEibCXTEs1ntJwEi5peg3N-F6Dw0BZgFNxEdhpIm-YgHRwMBUsfBV-9OsASNX_J=
+Tm0Ncv_kCtr0J8UNFdh_H4SDc7t2qUdEJNs125jTwa7ekWInC4MDADjGgKDIbjMCHCueKg_qdtA=
+EGg_FaR7FnxbIXtxy_-0Hycjz4cb6w4niGOW-okVdA2EnmoU77aWOskMm7ftIhjad8GwwYz9s0-=
+C3JqgPqWb88ahHk3R4onGowkOJ5I0ePW1ABlzY9dNLM/FnAAEEWtlkb0nDdr43VqCn6zFm-CwQ4=
+c/18" target=3D"_blank" style=3D"color: #000000; text-decoration: none !imp=
+ortant; border-bottom-width: 1px; border-bottom-color: #000000; border-bott=
+om-style: solid; background-color: #ccc;">around</a>=C2=A0<a href=3D"https:=
+//links.message.bloomberg.com/s/c/R4RUdSLMonplgB3N_o_rhNBM9iy34jLGMYqBTh07s=
+Fu_rPsOjKfAoyyTqZ7i54OydqFNGqJwuAOp5hHhRyfbN6oJHa8nZOT2re_MZ7fmW2nK-QVfbUUx=
+7q6cCbr6z0vn7OVKSnqb6FXMfA7zRTyQF8G5igC08G1Aa244xaHJtR4wNB9d9nHs2DB-WxECB2y=
+kFiz1G6HtGxPDCPj_EIu4ztp3EKZj28tHK96mdfKPpM-ItWZ77cPQfeJlcL0DPgQcEGEOAow0Gb=
+KWJQPamwJeMzeRyNEfC0OHq-r9bLIk53bTzkwIgb6nF-CrcPMBuuK1n4Y18shEi9ctffY0JChm9=
+WRuKG5p_9704AHZdjk1zOSApjxCfLYODvsv63Q/RnhLn2HPct7W4zkbhBl1Ik57LRwjTHUn/18"=
+ target=3D"_blank" style=3D"color: #000000; text-decoration: none !importan=
+t; border-bottom-width: 1px; border-bottom-color: #000000; border-bottom-st=
+yle: solid; background-color: #ccc;">here</a>=C2=A0<a href=3D"https://links=
+.message.bloomberg.com/s/c/TaCUOuv7FTCPtJ6AY2FM0sLTb-vHeZR3yXXV46SRlxPFGAl=
+9aJ-FioII22P3-WZkqSABCOi3HOCphMipqmmQjwiO_fP0MnzUxufXME4dH7FoYR6PRRsATb3Is7=
+23aZkxZfxh_8TGVZjuf2RouCYfBqU5fqduq4Eq0dWQg5vI6IMdj1tlpPo0hRuicllSLtWFKbCSm=
+J_mHINjo-zNVy0BvBbFyj-K1dyRED4lSzcjfq-Q31i4tSOYXqM0g5lX_llT_6-UoDJvxTHty9_1=
+1lk2DuWFJRLQsWC0bRQuQnBdlO-MgL1jzWEpL3IH3ght5ljozw_2-75eCc8jC7An9ZyIUaa39Qp=
+CHUzImRE-nwyvk_B-6KR1hByWX8Gk8Zw/Rn0efVZOYMVgCmhtzKgDpqhFwP6dQ2fc/18" itemp=
+rop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color:=
+ #000000; text-decoration: none !important; border-bottom-width: 1px; borde=
+r-bottom-color: #000000; border-bottom-style: solid; background-color: #ccc=
+;">that</a> it can be good, for your financial career, to lose a billion do=
+llars. Losing a billion dollars will probably get you fired from your curre=
+nt job, but it will make you intriguing to potential future employers: Some=
+one trusted you with a billion dollars, you took big risks with it, and pre=
+sumably you have learned something from your mistakes. A lot of potential e=
+mployers =E2=80=94=C2=A0hedge funds, but also venture investors =E2=80=94=
+=C2=A0are looking to hire=C2=A0<em>risk-takers</em>, and if nothing else yo=
+u have=C2=A0proven that you=E2=80=99re that.</p> <p style=3D"margin: 16px 0=
+;">I am always half-joking about this, but only half. This logic is plausib=
+le, it kind of works, it has kind of worked for a long time, and it has alm=
+ost become conventional wisdom. The industries that seek out and reward ris=
+k-takers have long been willing, even eager, to give second chances to big =
+risk-takers whose risks didn=E2=80=99t work out. Failure, in tech startups =
+and sometimes in hedge funds, can be a badge of honor.</p> <p style=3D"marg=
+in: 16px 0;">Recently, though,=C2=A0I have made a different though related =
+argument, which is that it can be good, for your financial career, to devel=
+op a reputation as a scammer. Unlike the thing about losing a billion dolla=
+rs, this strikes me as rather novel, and less logically compelling. Still=
+=3F I <a href=3D"https://links.message.bloomberg.com/s/c/CMdTeZfpa3LZHH3tYM=
+QKtr4rZ2QmpoB4Tpw-4aSc9tTvN3aLq5GIuLkKpxQxnXjr1VMiPQBH4I5FoBURi_EoZZh5-LeK0=
+QQTB7bkHEYsiw7mPQi8899cKAbkAoEXEZYQKwYuNvJTRPPjrmwPZxj_49m541p0gB6e5PeOxfO6=
+AhTrmRWxLN7-xrMiogM3u7OkxuSG8wggp5Xw4Yrdrz5Vs9hUCryX0ghVYZ3CO1ryGSDXqZi-_uH=
+w0LDnnDFnK9SzMwXw6u_cG7F9y-JHZhXBg4cmBptPJNekR5xJno1vQEjQ5JJUWugVPY28wwc3V9=
+UD41p1AEHCROisdDoLqZ44kiGTN52bkYAqGin_fHpeIGMQLPsWF6J6eMkE4Aw/RL201Xxuf5kdn=
+CtF7JCbkPCAybAC5rlo/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" targ=
+et=3D"_blank" style=3D"color: #000000; text-decoration: none !important; bo=
+rder-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: =
+solid; background-color: #ccc;"> wrote a few months ago</a>:</p> <blockquot=
+e><p style=3D"margin: 16px 0;">Traditionally, if you took $100 million of p=
+eople=E2=80=99s money, and you never gave it back, and when they asked for =
+it back you were like =E2=80=9Cteehee I know I=E2=80=99m such a rascal aren=
+=E2=80=99t I,=E2=80=9D you would have a hard time raising=C2=A0<em>new=C2=
+=A0</em>money. There would be newspaper articles about your failed venture =
+and your disgruntled investors, and if you wanted to find new investors for=
+ a new venture, you might have to change your name or move to another count=
+ry or at least=C2=A0<em>explain=C2=A0</em>yourself. Whereas=C2=A0<em>now</e=
+m>, if you take $100 million of people=E2=80=99s money and never give it ba=
+ck and get stories written about you, you can go out to new investors and s=
+how them the stories and be like =E2=80=9Clol look what a rascal I am,=E2=
+=80=9D and they will be like =E2=80=9Coh man you=C2=A0<em>are=C2=A0</em>a r=
+ascal, here=E2=80=99s $200 million.=E2=80=9D</p></blockquote> <p style=3D"m=
+argin: 16px 0;">And we have <a href=3D"https://links.message.bloomberg.com/=
+s/c/yAzTLaZDNPEUatl1XKswUIkHRIZaKIk6NxcOfQV9LSZieuwgV7mWZP6QxdSuYKMB6njXeck=
+w-VpAFhN3GC4HTP0DnMtRzFlt7V6sxM4d9ooqezyAoMxTvKmHfiDIAy9M1n6NPTnIwoLmPlk1uV=
+9JVCEfYNpDIoyKNZV0nHiHkkSOwro1wVpmqUCJ8mn20RmjL5PWGrLXxPOyv9TQvymXrrRKUF4St=
+SQWmPzH9euMLzm_S2P0oC01kBtJTJBS5L9i9-AOV2C5_9Vgr3ECh1LLlxC30LZUpao8L72TMzEH=
+mrVcZ4vl_0AUujdbzR5Ybsr1osLvQWovBWfaKVotbPYF3H_glYmBR3ZQwprScQGx2gmk9EcL4WB=
+fCFlJf-Q/DBRY2ltT8X0IAVtmWexU5oQJQjFWJm0D/18" itemprop=3D"StoryLink" itemsc=
+ope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-decoratio=
+n: none !important; border-bottom-width: 1px; border-bottom-color: #000000;=
+ border-bottom-style: solid; background-color: #ccc;">talked</a> a few time=
+s about the mostly-joking revival of Enron Corp.; <a href=3D"https://links.=
+message.bloomberg.com/s/c/fSrwk71YlONjXxfTqlvRMYznA_GSBhbnapKKw-GlH-RTDA5YO=
+4GNHbRaUzgV3FEoNpNc3WVuRCCzfUdA8MBnESKK8QV2TkhgJEK-F1kztGGucMWhF8AyKSnj4s_l=
+z-u03TeaNFQ50YTeSiUa94uuHqnnkVmaen28ev97TfVCcABGXOYYzmIU5vFqCABiryEPQWxVteX=
+1dt6yvHQqRHYVn6XL2wFGyFmTrfPdv8rloOIEsPdeWa1WhdDqF8RcVAExKO6Yu-MLQGDNUYzHuA=
+dOy1wp5vFe7_4rJkFJGO-PvkTErAH04v3JddKKFPTQ6cPA6QegvHGW1ACjTk8TCKCNWSFlJrIaQ=
+GRZcM1mPg5pZKpAwgw-uXxH-Y7wYQo/Oa7uDlbYQuGtTlM12fJ-9pxNQ_C0ebMy/18" itempro=
+p=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #=
+000000; text-decoration: none !important; border-bottom-width: 1px; border-=
+bottom-color: #000000; border-bottom-style: solid; background-color: #ccc;"=
+>I once wrote</a>=C2=A0that =E2=80=9C=E2=80=98Synonymous with willful corpo=
+rate fraud and corruption=E2=80=99 is the sort of meme that, in 2024, is=C2=
+=A0<em>valuable</em>.=E2=80=9D</p> <p style=3D"margin: 16px 0;">These two p=
+oints shade into each other: If you lose a lot of other people=E2=80=99s mo=
+ney honestly, some of those people might accuse you of fraud; if you take a=
+ lot of people=E2=80=99s money by fraud, there is probably some core of leg=
+itimate risk-taking. It is not always easy to tell, from the outside, wheth=
+er some disaster is better characterized as =E2=80=9Cthat guy lost a lot of=
+ money for investors=E2=80=9D or =E2=80=9Cthat guy stole a lot of money fro=
+m investors.=E2=80=9D But a few years ago, I would have said something like=
+ =E2=80=9Cyeah sure it=E2=80=99s good to lose a billion dollars honestly, b=
+ut if there is any taint of illegality =E2=80=94=C2=A0certainly if you are=
+=C2=A0<em>prosecuted=C2=A0</em>for it =E2=80=94=C2=A0that=E2=80=99s going t=
+o make it hard to recover.=E2=80=9D Now I would never say that; that=E2=80=
+=99s dumb.</p> <p style=3D"margin: 16px 0;">Anyway the Wall Street Journal =
+<a href=3D"https://links.message.bloomberg.com/s/c/OlFIkkNd7_pUEJO3ExMgNJlp=
+3gKbsLaRn1ury4PcLBmnwh16CMiYzq3nBBMFHQZPj5xrkclp42Ju3-mIejmfiDbyPpDl7FkycAK=
+_vixCVpIL-IQxfbuh1xMeKhslEV8m9bwCOPuQ7wqjXnZBKhD_2tgWynl9uc5i-hBY0UiOOGkszR=
+fl0paZQ1MIU8p_UNlc_5MB4y4-GwL_MUlpQo9GkKN50DEzLwKIIU0B9Fbtj2qckLBwjXMcDeryX=
+YEen2VPOurzZUkVbjSnIKM3Yyq_XlCQqr4tDHMa8jcqXwX9VER7AK7fWxuG-xut6NQK8zA8E0Qb=
+p5h-r7leE2qv980OZWbR-x5zGgn6pf_sUrXcApslGs3DuVOfuP1oNX4/m0a_fgffCpW3qocNpMl=
+bCWHZiXa_cPjS/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"=
+_blank" style=3D"color: #000000; text-decoration: none !important; border-b=
+ottom-width: 1px; border-bottom-color: #000000; border-bottom-style: solid;=
+ background-color: #ccc;">checks in with Trevor Milton</a>:</p> <blockquote=
+> <p style=3D"margin: 16px 0;">Early [in 2025], Nikola, the hydrogen truck =
+company Milton had founded, filed for bankruptcy. Milton had left Nikola in=
+ 2020 under a cloud, and by 2022 had been convicted of defrauding the compa=
+ny=E2=80=99s investors with what prosecutors said were his repeated lies ab=
+out the development of the company=E2=80=99s zero-emissions trucks and tech=
+nology. He faced a four-year prison term=E2=80=94he was free on appeal=E2=
+=80=94and federal prosecutors were seeking roughly $676 million in restitut=
+ion from him.</p> <p style=3D"margin: 16px 0;">It was wiped away with a pho=
+ne call. In March 2025, Trump called Milton to tell him he had signed an un=
+conditional pardon. Milton had styled himself as a political victim of the =
+Biden administration, and Trump agreed. ...</p> <p style=3D"margin: 16px 0;=
+">Now, Milton has joined an exclusive group of post-pardon businesspeople, =
+seemingly anointed by Trump=E2=80=99s favor. =E2=80=9CI walk into meetings =
+now, and I=E2=80=99ll get high-fives from the most wealthy people in the wo=
+rld,=E2=80=9D he said. =E2=80=9CThey=E2=80=99re like, =E2=80=98Welcome to t=
+he club. You can withstand the fire. We can trust you now.=E2=80=99=E2=80=
+=9D</p> </blockquote> <p style=3D"margin: 16px 0;">=E2=80=9CWe can trust yo=
+u now=E2=80=9D=C2=A0<em>because a jury convicted you of fraud</em>. We real=
+ly do live in interesting times. Anyway:</p> <blockquote><p style=3D"margin=
+: 16px 0;">Milton has wasted little time embarking on his second act. He=E2=
+=80=99s now CEO of SyberJet Aircraft, an ailing jet manufacturer, which he =
+said he purchased with an investment group. He brought on dozens of former =
+Nikola staffers to rejuvenate it. =E2=80=9CI love to find products that are=
+ unreal and need someone with vision or guts to be able to bring it to mark=
+et,=E2=80=9D he said.=C2=A0</p></blockquote> <p style=3D"margin: 16px 0;">B=
+ack in 2021, when Nikola released a report saying that Milton had not been =
+entirely truthful about its electric trucks, <a href=3D"https://links.messa=
+ge.bloomberg.com/s/c/f1TSLBMIZ5abU0rqowRYge5efP-zDXEywmu0EOA-LdV_MfiufJjA9U=
+Vf4S_MEg7l4xDi8SZAPYq_4fVtH-9fg7RlGnjBKI0dwzr4h6CNL-b5bSR8AvbqzMuJhJqeptUNG=
+HaGxUQd7tkb8v-p78to4sCC6sRDQ79-eobBK4FZVfOo_T-9-ub3_1DeWva7WGpemgGwDLYUPM_W=
+wZm25xc08CVu8LDx46mo8vHQ6Q1l1pFZGkhBQc3SyVfz_Vni0g2QZzSU8mvKSV21dS0dBVFl4GJ=
+-0Jpnxf2wIT7cJL1HjNYAfef1QYFWmKZ5Hf7sTrnM3hi_xLaV3BBjlMJQDSyQXjBccRpzuMDQct=
+7B6Lmg_K-Mpxv2B92EouQ8sK8/zjC9PD9cEQXkK5aBrHTRQeVNm7I96JQp/18" itemprop=3D"=
+StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #00000=
+0; text-decoration: none !important; border-bottom-width: 1px; border-botto=
+m-color: #000000; border-bottom-style: solid; background-color: #ccc;">I wr=
+ote</a>:</p> <blockquote><p style=3D"margin: 16px 0;">That is, like, startu=
+ps, man. What you want, when you invest in a startup, is a founder who comb=
+ines (1) an insanely ambitious vision with (2) a clear-eyed plan to make it=
+ come true and (3) the ability to make people believe in the vision now. =
+=E2=80=A6=C2=A0The goal is to get the investor to see the future, so she=E2=
+=80=99ll give you money today, so that you can build the future tomorrow.</=
+p></blockquote> <p style=3D"margin: 16px 0;">Milton is apparently good at t=
+hat.</p> <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0"> <tr> <td style=3D"border-collapse: collapse; mso-table-lspace: 0pt;=
+ mso-table-rspace: 0pt;"> <h2 style=3D"font-weight: bold; font-family: &quo=
+t;Arial Black&quot;, Arial, Helvetica, sans-serif; letter-spacing: -1px; fo=
+nt-size: 20px; border-bottom-width: 1px; border-bottom-style: dotted; margi=
+n: 0px; padding: 16px 0px 5px;">Big cowbells</h2> </td> </tr> </table> <p s=
+tyle=3D"margin: 16px 0;">If you work in trading or investment banking at a =
+big bank, and you complete some big project successfully, what generally ha=
+ppens is that the project produces money and you get a big bonus. If you wo=
+rk in the technology infrastructure and back-office parts of the bank, and =
+you complete some big project successfully, what happens, at best, is that =
+everything at the bank runs a bit more smoothly. Or sometimes the big proje=
+ct is just =E2=80=9Cprevent things from running=C2=A0<em>less=C2=A0</em>smo=
+othly.=E2=80=9D The benefits are not as tangible, so you will have to seek =
+fulfillment in other ways.</p> <p style=3D"margin: 16px 0;">Here=E2=80=99s =
+a=C2=A0<a href=3D"https://links.message.bloomberg.com/s/c/CXd4qqYCGW4O6R2q4=
+p9RU7m-7MdbdHN5vgw7GvATDGpdWjJXyjLmk6jGqKEfoFJDV-Yvh_98KVBehTgxtipfn1J1G416=
+ssjhZG8TqnY6ocIBZMHicwRrbc6_SmAKXr7rZOwdE5xUee__4prbtoT4NPAKR1CID_QeM8KdSOn=
+uI9UepB2fsMrt5LL73_7BmNceicgbHJYf8qhM_MgTTT28N0dj4cGQhZs5j53KDh5GFYAkVHGWgl=
+_q6URu0RjgxYQ5rBTJrmXk0rav7AxKwo9nRx5g_rza_L3abUsSAD3QFfa1NDxn-cZCFnFOr-rcf=
+kqo-KJYUYYUEfAeirnWPF7KlggqL1jR-S01IVTEujiRGytRvmw1cDzHshziqNs/pw35gSnZB9vj=
+dSsR0frzWfbdOJNspOer/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" tar=
+get=3D"_blank" style=3D"color: #000000; text-decoration: none !important; b=
+order-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style:=
+ solid; background-color: #ccc;">Financial Times article</a> about how UBS =
+Group AG =E2=80=9Chas completed the most complex stage of its integration o=
+f Credit Suisse, three years after agreeing to buy it, by =E2=80=9Ccomplet[=
+ing] the transfer of 1.2mn of its former rival=E2=80=99s clients on to its =
+own systems after a 10-month operation involving more than 80,000 tests and=
+ 132,000 hours of staff training.=E2=80=9D If you do this transition really=
+ really well then what will happen is pretty much that you won=E2=80=99t lo=
+se track of anyone=E2=80=99s money, which is good, but not particularly exc=
+iting. You=E2=80=99re not supposed to lose track of anyone=E2=80=99s money.=
+ Still there is some excitement:</p> <blockquote> <p style=3D"margin: 16px =
+0;">Executives said that as the project progressed their teams marked miles=
+tones in the changeover by ringing four Swiss cowbells, each so large that =
+two people were required to hold them.</p> <p style=3D"margin: 16px 0;">The=
+ ringing of the bells, modelled on those worn by cows in the Swiss Alps, be=
+came a ritual as the bank completed months of testing, overnight checks and=
+ live migrations.</p> </blockquote> <p style=3D"margin: 16px 0;">It=E2=80=
+=99s something I guess.</p> <table width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0"> <tr> <td style=3D"border-collapse: collapse; mso-=
+table-lspace: 0pt; mso-table-rspace: 0pt;"> <h2 style=3D"font-weight: bold;=
+ font-family: &quot;Arial Black&quot;, Arial, Helvetica, sans-serif; letter=
+-spacing: -1px; font-size: 20px; border-bottom-width: 1px; border-bottom-st=
+yle: dotted; margin: 0px; padding: 16px 0px 5px;">SPACEs</h2> </td> </tr> <=
+/table> <p style=3D"margin: 16px 0;">I used to be a derivatives structurer =
+at an investment bank, and one thing that you learn as a derivatives struct=
+urer is how to construct and appreciate <a href=3D"https://links.message.bl=
+oomberg.com/s/c/NikybM7V_InYZ0ezgaP90idc2yrnw5tu3x9nhWtORGWuh7BdLrEkAli2JM5=
+3NiBLm4pIHs2RleuMwLe58qm7QTMU5gPFHB0vumiLIGEncmMwNccQE8fX0A8YCbrMkBH6DZ9H_B=
+s47yL1Qkz94IgBkc9JOiQuwdkOuvnUPoOi5PcIcrk6uPxEBMSCtLCAXoODyCUxdABbZSNDgr3L5=
+Z7hCqq7d193j50mm-pKbFiieb2_1f6h_iCYFIqqDfc7SY55b2wLesDXtQbQTFqZNgPBUcDF1Eph=
+l3ze6E1s4pX5me6Y-Ewv25tgIi_S2xmINt_3z47N6CvgAQmv6Iz-eiatBuwSEFcj0pWdJ_gpA6F=
+2nggn5dxsPEoqibtslT8/8OWQNUP0h68yHNYuZpNt1BZxyHQcKpAk/18" itemprop=3D"Story=
+Link" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; te=
+xt-decoration: none !important; border-bottom-width: 1px; border-bottom-col=
+or: #000000; border-bottom-style: solid; background-color: #ccc;">good acro=
+nyms</a> for financial instruments. <a href=3D"https://links.message.bloomb=
+erg.com/s/c/AYXWpDbOI0lCZ2qvVe8eRm4qovjAyc5wb_oHcjgQsW5FmUxmZ3sGQme3tjq2JCP=
+g-zkvWG4vgNSJpOGaefT1_fYdiDIXBOmnxffLncqh0aNTvh6T4tQ00659c0XnavGuQ_T6lkGfTy=
+71Zvo1cwjHklQafXagr4pUh16SpZOUN023r_K03MxPPfZs2_LQKOIk3vxBmUAhsAEznGUOCDH1Q=
+fkLibTBSWDAZ5q9nYaehGPgVh0VxtZdCcICVjFHoF6ctLK_HtNx9bbm6_OKy5a08CZHiKZMQZcn=
+uDeWfn1x-O2I8RROT6QcWXKtuh468Fojz7UjsLcZjwD8lbNyBnG45c1_yxV-PyHvfcsss7vFrI9=
+dNUOsvwLHLItsLJk/L6ZX3I7z6Wt3I6VtWmiLogeR4f5KDHA1/18" itemprop=3D"StoryLink=
+" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-d=
+ecoration: none !important; border-bottom-width: 1px; border-bottom-color: =
+#000000; border-bottom-style: solid; background-color: #ccc;">Good job SES<=
+/a>:</p> <blockquote> <p style=3D"margin: 16px 0;">European satellite opera=
+tor SES SA, a rival to Elon Musk=E2=80=99s Starlink network, has launched t=
+he sale of unusually structured hybrid bonds, which it hopes will help it r=
+eclaim an investment-grade credit rating.</p> <p style=3D"margin: 16px 0;">=
+The company aims to raise an expected =E2=82=AC500 million ($576 million) b=
+y issuing so-called Space bonds =E2=80=94 subordinated perpetual with autom=
+atic conversion events =E2=80=94 for which investors have placed more than =
+=E2=82=AC3 billion of bids so far, said a person familiar with the matter w=
+ho asked not to be identified.</p> </blockquote> <p style=3D"margin: 16px 0=
+;">SPACE, =E2=80=9Csubordinated perpetual with automatic conversion events,=
+=E2=80=9D love it. Here=E2=80=99s <a href=3D"https://links.message.bloomber=
+g.com/s/c/FWnIcAf0tmqkuFJPSgdUsX2hsYd6Mu8llvARkR0gN5fbGqhONqOEhhdh7fJkvMJGO=
+31kumMhsPyS_HiBS9LF5n9oUmVSVG1WHyKHR5yNT2l0bLnbo4xZCAL-rT8S5zmeErTKSOiz-Sp4=
+RyxrkPrhvXTzy_eWHZzqSvy1wmdz4feGiJGbd6sgvviuvAa5knBySLiEl2RETrcZZk-_syMnp1w=
+cm-wbdt1kj_hetd88Ib1_tDShiBqp1IbBjcd1YYexQCOvXYOiSEFWv3HF5LtxURNCzGCXUuxeTz=
+7Dyv8Nt05HG9IlwI8DKWPwZknFNdhyseWPxhtPHUVm7DNlMH2fs9sWLxTtmDl56xY2cWknU1pw9=
+QcqKevOwxCxlEM/qXpeA1HVVuG1kwIxGmnfVLmiSeSL6GHw/18" itemprop=3D"StoryLink" =
+itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-dec=
+oration: none !important; border-bottom-width: 1px; border-bottom-color: #0=
+00000; border-bottom-style: solid; background-color: #ccc;">Fitch=E2=80=99s=
+ description</a>; they=E2=80=99re sort of <a href=3D"https://links.message.=
+bloomberg.com/s/c/noj4AFpMpNUconWTUHtC25Z4gnD2pRXQXrf0AEVj8AOGNsixt7Ax_DjM-=
+mjliU0ZsFsJIRUskfIrm2Vbd-PvhadAp1JsujLP8iG3RsvajhRkbLaRFb8Ov2VOEbCgDc9V3iOT=
+3VKYNr4gYVVaiK6rAarhk3aaLnOQ4pCkUeJyuDpOVILFGA6aekj-v2sXDr2CppP9U8oPk4Kd8hG=
+zAhdDmMUxqhmaFZTyI_z7ZgevSglZ1POEZ9XmZxM4-L3DJR_r8wvRryaxXshpnV09qIjeTCUjY-=
+45pELe5CEKJvjO9N690H8BElhfzDe4e86oDFl4fzLXpySsM0w5g8HdILEDr17e4TS1L6sJzIKWd=
+yA4edkxO7KsjND2BozH_GU/OuHluHYPqGFDHP19QKuuJknQBCx5IFq_/18" itemprop=3D"Sto=
+ryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; =
+text-decoration: none !important; border-bottom-width: 1px; border-bottom-c=
+olor: #000000; border-bottom-style: solid; background-color: #ccc;">CoCos</=
+a>, but with a good brand name.</p> <table width=3D"100%" border=3D"0" cell=
+spacing=3D"0" cellpadding=3D"0"> <tr> <td style=3D"border-collapse: collaps=
+e; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"> <h2 style=3D"font-weight=
+: bold; font-family: &quot;Arial Black&quot;, Arial, Helvetica, sans-serif;=
+ letter-spacing: -1px; font-size: 20px; border-bottom-width: 1px; border-bo=
+ttom-style: dotted; margin: 0px; padding: 16px 0px 5px;">Things happen</h2>=
+ </td> </tr> </table> <p style=3D"margin: 16px 0;">Arizona Charges Kalshi W=
+ith <a href=3D"https://links.message.bloomberg.com/s/c/mdevr5krRJb9B83z1alK=
+qa_P6xW-Kq82Cdv_2AT6ZKHpcPkp3azC3mlHtH6CEpjXHQIrtiwQ11n6ewCLglEoc2cqH3WWygZ=
+LnWTqTcnRlP6Ov5rppvnPIX-42cECO9K5DaTIdcW2j_PaCXwwiSvkjNiri80j-WDhFJr1nRUazm=
+4mYbRTE5dAwybl5BPCwubcvXWUCs4poDaq3Lexj4ioKKUUuXsqYyjXoEdbPwvujQqntOLY5TA2_=
+QckJLNz1Z48oDxiWeC6OWMEeweynnpeYr7Bs47uH9wXf2386deVaxYEgI_e-QW8XSaIIRKThf59=
+1IyVJDXCscjHAy4YJTjMv8G7t058RkOQR3pHjC1sZCNwc4LlQdIyhwLMDAE/WEG9aGM522pSNBq=
+v9IJLbWXOZWg5MTgw/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" target=
+=3D"_blank" style=3D"color: #000000; text-decoration: none !important; bord=
+er-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: so=
+lid; background-color: #ccc;"> Illegal Gambling Operation</a>.=C2=A0Kirklan=
+d defies private equity downturn with record <a href=3D"https://links.messa=
+ge.bloomberg.com/s/c/J4RMPyce8utrXn7pKl-HpXtYTSF6QqvxjTrwGn3sLrQ0eo1UDytdjr=
+OQn0u9b8jfvAX1Y2wwPR4uloeu5m10FBvw3-0b-ucSUKp0n3gsOEBbdTbgBZ9coLXM_1MheFmym=
+F-qzrGElVqi6ulLvfLx_upCG4kjXdOk52ACXkCvGiFffdM3YIECG9bCE2xyl7hUt-aqWGrH4R8S=
+XdM5yMOVabTqpzvCwAEZmIBVIowDR022fogKBqxhnqExG31t-ws4svsmtjLA8WSv4zgy-Cn7lQu=
+tDrdCbDcu7QYdMQ0oAmhSxKKGRA2CiUYq3EmAA6F3ciuCWNRnYhaQgXN0svGFaB2AeEuDVuTEcl=
+sGEkXwwmGmVtmx6rCtSTe09v8/pk_BFbzZyL-4EKEB-r5J81ZKYftm0mF7/18" itemprop=3D"=
+StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #00000=
+0; text-decoration: none !important; border-bottom-width: 1px; border-botto=
+m-color: #000000; border-bottom-style: solid; background-color: #ccc;">$11m=
+n partner pay</a>. Texas makes its pitch to lure corporate America to =E2=
+=80=98<a href=3D"https://links.message.bloomberg.com/s/c/ORIL1B721xVno137Vt=
+TkJz7O6byaL6RxRinLRDP7DEKW5pPl6bv1UlPbannt2N2bJEhpdgHwG9zFRoa1k6swI6_UfH9LQ=
+IhntPByZh1KRex_TWNkbW1QcJnMyHAP6kcxeWrUDF4q8ysNfdI-2IIsgMpMrtXEYh6WfAgRa-8O=
+KrSMggDCrOGTVqtBpvBN7xMPZQ3VluS5gwe_con3DNSnc8WOpdKJcnsPCdaAZKCp5r3SaOyo6t_=
+RkNqSNty29sGaWdaMLMx71hKX8iLshVMjmQAMv4Fko6ilaOxSRGP3xrT96kZs6lzyVr2puwb7XJ=
+FehGp56sOI-cFB-Ymz38rxnsVwrd9G1aY0a9x6xPRrnkgut_GQgzYaQlgW5fc/vlY50f2NAf3MF=
+8man_Vz6MPRR2VDIIDg/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" targ=
+et=3D"_blank" style=3D"color: #000000; text-decoration: none !important; bo=
+rder-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: =
+solid; background-color: #ccc;">Y=E2=80=99all Street</a>.=E2=80=99=C2=A0Vic=
+tory Capital Raises Cash Offer in Revised Bid for <a href=3D"https://links.=
+message.bloomberg.com/s/c/-XKK7iBrCo5T3ZYk5usj-QIfasWxuT4xHBIBoSB5uvmvURXp2=
+xwbsCYbCApB3z5vRENxCY13vGOA4lFvE7AsOQFN7Cdpnrjl0OvgidrSrfqmUwbazARdSkUijhFW=
+aWHV2XnmAQOr5S4B2l35VB7T90LQUQ3Khh9i-oWpZItFpUAeQbr6Dd9Iuy5J8tJHmQDP6UbjQRO=
+gMZjvLVTgq5jJnhWRxQ5hl7WWUYvwCLgTzBLLggeb8yH35IGzSHlzCRnww6Ern1U0sMpohQxLv_=
+hy0WvfZh9ZpHueg7iOuaXlIC_YpFT3_mvEQSywm8fvhVMFMqpWaebTZZMV848lVYukarZMyWew_=
+ViERGBjROSoqv9p00lTo620L5loUcU/9lKKa18q_Yox4epHjAc8XYa2C_4eOBkD/18" itempro=
+p=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #=
+000000; text-decoration: none !important; border-bottom-width: 1px; border-=
+bottom-color: #000000; border-bottom-style: solid; background-color: #ccc;"=
+>Janus Henderson</a>. Pimco Sees Private Credit Strains Triggering Wake-Up =
+Call on <a href=3D"https://links.message.bloomberg.com/s/c/K_LLhRyBilzIzHEu=
+5rd4CDH5bDSQh38Kwt03AlOSuRo_yHFyWEkKvGSep6Mo9vXT1SXFmKsRAaRLjQXvXOlsmXQ-L6E=
+pY3uLYpNb4Km1fD87nNookKFhVMCgi_oE7284qG2znnluCldBFophwa_iD45bVsl7dj1pXwOINd=
+Ax3bJ86MEzxpAMJTpa_4EuFfmJ4N4MN6cmniyzbU5SBsDVK4HOzaof_pRqPe6LPYk6GgLlLdSYE=
+qNbgtAD9W3b-s07NocOaKYhEK8Hw9tI_XFoNUVtO45az15ZTsrVpCl7VF6_ss-1mM2ZEoL7D4gd=
+bTEJhLGLQvxATDMOYgzFZJbWn4E4bb7rhPWl0JOdBnzAQO8zuH8Rb-xcGgW4J5Q/nkpt2mp7MyK=
+iuZv2X0VMCOEFkvLR0Gv_/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" ta=
+rget=3D"_blank" style=3D"color: #000000; text-decoration: none !important; =
+border-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style=
+: solid; background-color: #ccc;"> Liquidity Risks</a>. Microsoft weighs le=
+gal action over $50bn <a href=3D"https://links.message.bloomberg.com/s/c/Za=
+L-oCxGvi6UW0lq40NA7Z2i2T1OX52A8S4OX4p_pbjiyWwOZFdDieToVwaDwREqNr2g1By00E6yI=
+FFwRCnehHW9Hrq_ZRlBPS_CawGTApK0KOHjccK3q_jO3NIQp66S-f-YU14zRwNxx8ZXhXuJfkRY=
+5qnMVjMTnZbCoAP1uhmmtFOIfRXSo8uL7l_s5H5DXscffmmWGVf8kOKh95O-3hshNVQNdhHsBUH=
+BDbv4yOelILB_txZCwiEP_VpepIcrTWQUpii9i0EEnQyp-mvmfM1A4a3jTwGuF_VLgTlaTYooK4=
+eiN60Dk9iQlURZz9m5c1-EwhiENYhEnlnM2oAtSQgTnqfbvKvdpDk-jVTJmYWqIONPwVxEcIsX8=
+a8/itmfTXRKdBqzF7HvBR7f-EYcNY8xv9xY/18" itemprop=3D"StoryLink" itemscope=3D=
+"itemscope" target=3D"_blank" style=3D"color: #000000; text-decoration: non=
+e !important; border-bottom-width: 1px; border-bottom-color: #000000; borde=
+r-bottom-style: solid; background-color: #ccc;">Amazon-OpenAI cloud deal</a=
+>.=C2=A0Why Your <a href=3D"https://links.message.bloomberg.com/s/c/X0B64kM=
+zzpRTOsE6JKOeHfZZ7HEn2eSiKOB5x8QosylLGH9kt4unBbyP8sIqpBVJy3pVBj3Lu0oeOGmSG6=
+7HF_IwMvWdmkFyd5sZI5dWhCowVoahR-PZQH8GK2HA4Jn_0R3aGW5i9PHCaK_FF3LdOZaRosCdN=
+9ArnP8pWZo6RhylKBCfLxSDHVi0U9k9OQpjjs9ivjEw80Nes6p_3Gk0ReSGDNM0Z9gVUaNHsk8Q=
+0CX5CD4qAxfZC_yQuDz6mAcZbXjGmCjOkEob9gn7QW6dfypenHwkuzTyjCrA2GbW3-ap7n5NJRA=
+MiaEN1Rkyy2jQKL3QuJ8Hi3inhYtFHFlizq-Xj2UhypDqY2sbdx0Tw92bVX4UUOODcvo-7fk/WS=
+QDhNiqP1A_v-mGQ8QvloGeHljH-BrR/18" itemprop=3D"StoryLink" itemscope=3D"item=
+scope" target=3D"_blank" style=3D"color: #000000; text-decoration: none !im=
+portant; border-bottom-width: 1px; border-bottom-color: #000000; border-bot=
+tom-style: solid; background-color: #ccc;">Private Banker</a> Is Now Handli=
+ng Your Travel and Shopping Needs. People Are <a href=3D"https://links.mess=
+age.bloomberg.com/s/c/rA7EJ2szcl3xN5LsdbN_4fgZLrKAABSO58vtkNO_J6vgsmIA__LwG=
+tJNAsb9mg8x-cu1YMCUpZ133VxYKLl6B2j2ybRKihbWbgPREYQMQNyaxiQo02bMQ-gEEeg_rug9=
+BosLf3xxBUZMRgNR-AcW5h4Yg6XCogh-wPfMVWg7sNrmo8-CtlXi9PulgN3rOcG0pOHiMATG8uN=
+BX4EymRe3rl2viwGsvWEJPa6hI9iozsGHRh4jNOonktuvosz8iYFYV9fCfILaIgpB89nN3Wxs4P=
+yvFyS2zr9rkLs6pzNoWE0wtC5gHsuFkpEqOOqZvl-E-tckiyx8B62zxoyBidUqX7RiLeWx9umcn=
+CIZJ8_wuN3pj38BwkbLpb3CEbA/4gjg7vjSs5XtLhJlas-yQEMgjA7YPLQF/18" itemprop=3D=
+"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #0000=
+00; text-decoration: none !important; border-bottom-width: 1px; border-bott=
+om-color: #000000; border-bottom-style: solid; background-color: #ccc;"> Us=
+ing Claude to Do Their Taxes</a> (But Maybe They Shouldn=E2=80=99t). How Ep=
+stein <a href=3D"https://links.message.bloomberg.com/s/c/TM-DuF4fJHaANKoJ-s=
+Uv-D2_mqdalx11Cu4tiD-lDHV0MYK7vVj6llqyb_H2_gCa6yBu-Jbf82CWFFvHvZmDj9T-f3QYQ=
+qk1B3ba-GDRjM86KfuQzPYQAZ26jbBO7ydCzazk3JyIUVXCwENGdjRhtVah-kyhMf7VPg6TOB6m=
+zbVHlnEG9QK6bQOSzdVzTpP9_IJHSvoRF4tlKMC79-6IXi3i_epg9VqDk_KGqT8uWkR56Rc2zoz=
+FD-wXriImKik97sOzaaDpwZlZstDI9XCFA2J3ErBEC_Ln8y2dCmAI1f15Q3ZqVlUEZ1P8PQT-eN=
+B8ma7rCtNen1t_eok1lZger6wo6wPTzlhILQycsdaLE2XRj95YzLZQMg0HdnE/QhFINrMlz-UZs=
+KOoDN2YMLTtP33NZQgT/18" itemprop=3D"StoryLink" itemscope=3D"itemscope" targ=
+et=3D"_blank" style=3D"color: #000000; text-decoration: none !important; bo=
+rder-bottom-width: 1px; border-bottom-color: #000000; border-bottom-style: =
+solid; background-color: #ccc;">Collected Insider Tips</a> on Stocks and St=
+artups From His Network. =E2=80=98<a href=3D"https://links.message.bloomber=
+g.com/s/c/da5c8_E8hlAXk3Q7Yz3HZf3pZUFwaN7QZiLEIm-aEisfGbwrY8VnQwxRYZ4I_gkVm=
+H9LLn_dY1hhimvSM2iTfTrWuY1fPjVOncZ_054TdtemHIlEyxwIegZ84DvpytWbOBIZXpk9J6eB=
+ZRepcSjLYeLKc2Gug1TtVSYa5ei09UtbpLz4srOx3MhMrbA42_XBBnQpflAgFO6E-AmvHZ1r0Nb=
+bpxzWDq-4qAZ3Bdisb4yRJDx2c6duGujUwkznXaTo0yoRYFjQGm4v_cXOn5LAXbodWFtTLGoPSt=
+JU8xD5xlm7pxWD6NFwCkjvgpSPl_isdtbOa2yg-ehhnXPQDr5nssuOBfVfyr45v-jnnDkdCgsr-=
+zN-A5lJ--WLe_o/UvA-qqoi5T6lU2OAIrwZApY_4WN8QR8X/18" itemprop=3D"StoryLink" =
+itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-dec=
+oration: none !important; border-bottom-width: 1px; border-bottom-color: #0=
+00000; border-bottom-style: solid; background-color: #ccc;">Steroid Olympic=
+s</a>=E2=80=99 company to start selling peptides after Kennedy signals dere=
+gulation.</p> <p style=3D"margin: 16px 0;"><span><em>If you'd like to get=
+=C2=A0Money=C2=A0Stuff=C2=A0in handy email form, right in your inbox, pleas=
+e=C2=A0<a href=3D"https://links.message.bloomberg.com/s/c/hjfm8UoQuDAbamPzW=
+oLkrCM2W_L_dftnHmnwQNussNBq7X_QbPUlyKVKHeF79i1JWlgSB6RQJOLNLaCBD3izEnlkYm8j=
+9cHuPKMVBq5YCrhiNc-sKoJBFD-a-a7TbHOcLsBKKd7XaTzUfog79kS1oLCuTWqcclH0brhq4YI=
+CufjM8JbOZ8mOWPfNguxd7te7cBNFQxfQ8UUy2cNwxhvsP6DyGC4ahGrPL4JEFnQeJDb2kUXu-l=
+EitFWkvg3zPFQFxfV9FIh8HcaWzvdG4oFadcjP1FhMCugFEU-BQH_unZFwU3xnjdXDqp7fxkZ4v=
+vYLHGXG2ZebdkZSMRab_awybUj4Tl_VysE1A4PHRc5hn-OqCUtRVDcM_SU7grs/BOfQdriBBB3L=
+IfLgvIulQld5mPW5dncP/18" target=3D"_blank" style=3D"color: #000000; text-de=
+coration: none !important; border-bottom-width: 1px; border-bottom-color: #=
+000000; border-bottom-style: solid; background-color: #ccc;">subscribe at t=
+his link</a>. Or you can subscribe to Money Stuff and other great Bloomberg=
+ newsletters <a href=3D"https://links.message.bloomberg.com/s/c/x9R6G4mUgnV=
+RlxrIfVX3Q6C8miYPV1LlhP-nPzC5Bp-G6ffYf9cRSVZrBDHCO3sZM4DLNo4UAVMnzwMQCdpHZG=
+BkrubFqm8zPoH8K0y_uShEvhLCC1NK6lMTFKbqx76mX1_-fZf8q4gKIwbYP3-QxIR39VPOxTdjK=
+p5wL_-kwpI0ZYkwZClz3Apb5Y6rfy_Kf_Ep1T2A0eRB6riz1ur7RwxgOIPzQJDByH94LyqznLKm=
+QNtesotsKUa_jdvIYJd6TOYFxTg6BHpJA484UGMqJM_B-axJQECSvKf_qx3El4_pNcb2UBBLdlW=
+NgVrMuIDqRPKp3BDgr-PzapVfKO5xm-xwgKhDC3PD2YET9vpsP5nxhSXVngqg54MZRE8/VKAOib=
+St9gFU2zT5Wy60yqqmoRJ9k2ak/18" itemprop=3D"StoryLink" itemscope=3D"itemscop=
+e" style=3D"color: #000000; text-decoration: none !important; border-bottom=
+-width: 1px; border-bottom-color: #000000; border-bottom-style: solid; back=
+ground-color: #ccc;">here</a>. Thanks!</em></span></p> <div id=3D"footnote-=
+1" style=3D"font-style: italic;"> <p style=3D"margin: 16px 0;">[1] The word=
+ =E2=80=9Cdecentralized=E2=80=9D or its variants appears only nine times in=
+ the SEC release, mostly in footnotes. Nothing really turns, legally, on wh=
+ether the crypto thing is =E2=80=9Cdecentralized.=E2=80=9D Instead, the dis=
+tinction is whether the issuer has =E2=80=9Cfulfilled its representations o=
+r promises to engage in essential managerial efforts, even if the issuer co=
+ntinues to provide efforts that are not essential managerial efforts.=E2=80=
+=9D</p> </div> <div id=3D"footnote-2" style=3D"font-style: italic;"> <p sty=
+le=3D"margin: 16px 0;">[2] These are slightly modified quotations from Llew=
+ellyn=E2=80=99s book =E2=80=9C<a href=3D"https://links.message.bloomberg.co=
+m/s/c/5LyaVhvHb3keV_2u6121pfaCzpmorvY-wxpQvMGxGvvB561JN14bYU9HJxgbsuppePiDG=
+W76zku9uv-URyZOO9N3J_rvKGbiatq7HrR92l1_6rSS4M8BXimyCUOOZsdeFw1Mtz5Gm2O9HC-v=
+JWpUqubAotpEneZzQwm2cn2bBs48AkRZcwaOB6rZN5lvQ1nqorxkkdqx6alr3goZMbGJRgSTHA7=
+amr00ipZ5w_IZYpCbY-GdgfALkEOixX6-OOKp6ohUoOIFqBPVUWv8hX_EF85DfQXeKkRkdDoYGR=
+yiRz_pkNVyuWFCp40N0PlQoP0JZ3kjIP7WvdHSW1mZP-sgCM0Cv3xeKxFKyWbQ9DwZbm1txldhD=
+OwZyBeS4VQ/NpFd2ObnSyqHLjy0h72Y7fCGrvnhzMuk/18" itemprop=3D"StoryLink" item=
+scope=3D"itemscope" target=3D"_blank" style=3D"color: #000000; text-decorat=
+ion: none !important; border-bottom-width: 1px; border-bottom-color: #00000=
+0; border-bottom-style: solid; background-color: #ccc;">The Bramble Bush</a=
+>=E2=80=9D; I have quoted them more accurately <a href=3D"https://links.mes=
+sage.bloomberg.com/s/c/Ap1s7HKS-3Wy_njHTA9GBC4WdesGo8GYqkXl-Y6884492erstS6H=
+TsoQSEsqjFvec7V8-XkEj1JHxRsxWl91z7GjtcI2qpVGBOnz5kUV-0bDTWf8che-K7XzrpYF1eJ=
+OBmQ9RzAHc4pxXw87nkk9f8erC4leDBGkpi53kOUjzpYcLwptPcZsQGo1Kfh2ZUNOZwM66J91gQ=
+kI1kGZfWMcVJ523zV0ZaA55PA6pXHRWxwSWwYJacMxmE-DRSMVWvDI9lCNrt8PXMsntodDaKKIp=
+f5ymUSMbg1yqd9RRnItJ2nCPkk3s1zqvKz8YlEuQ_bL8Z2umTfwCAWuRss8W5WU5BOHO7ZZgeuz=
+bBvnDxMqKWXrvIqBostLG1chuQk/tPg1zddInB8s_vILRJwBigfTUz-KxOXg/18" itemprop=
+=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color: #0=
+00000; text-decoration: none !important; border-bottom-width: 1px; border-b=
+ottom-color: #000000; border-bottom-style: solid; background-color: #ccc;">=
+ here</a>.</p> </div> <div id=3D"footnote-3" style=3D"font-style: italic;">=
+ <p style=3D"margin: 16px 0;">[3] My dreams include teaching Sec Reg at a l=
+aw school and <a href=3D"https://links.message.bloomberg.com/s/c/KkJIJSNjeR=
+4gvPuzaPX0SldlSPPS6NzwexWZuYaQNWcTx8F40lHjTxRQKuXiEvxtZslnuWVUtbn3IIGRIk2s6=
+powpUUMaqeEHJBOXzIyG2tqUzY8vwFXhL6U-phpmeOgABE4K2yEiJE-3NriPzL14jWExcTGrl3v=
+V0Kp2O1ycuni0V0bSG-KGRMmcAb5C_1EcyrTt6fQTPccnkTUcbhQvTnVHifxNhD4zGucIBrPXfi=
+-2MdkNUTHV5ccpYavWB_vfmRsJM-whe1HvRXe0A2PK20HDlCYlBAEz9qo8j96GoT06653ACjMKQ=
+y-JoCz5zlG_2gAmLFvu1CTf0qWa3fFN0DzjPtYXuiHviXmKTfiqP3TG0AFB_6javCof8s/UvgeU=
+2v-jy0xHdlBq9ZgtDW3N0Q5y99g/18" itemprop=3D"StoryLink" itemscope=3D"itemsco=
+pe" target=3D"_blank" style=3D"color: #000000; text-decoration: none !impor=
+tant; border-bottom-width: 1px; border-bottom-color: #000000; border-bottom=
+-style: solid; background-color: #ccc;">teaching</a> <a href=3D"https://lin=
+ks.message.bloomberg.com/s/c/KF7iTOuBPGnpaZ5EKQFlPeZzvyRvj22OaY1JX2FTRSGwWA=
+FxN_dllrvz5p5Eqr951sqZcEGqTWj7NVoYICisaZNpaZrS4wJL6dxYkGMKuHbS7Lti8xH2p47gY=
+Cj1SJX4kP5ypbb7d1qzKny08tj1DFdPmN099HNvYdG0FWoZLN6KMa_p5ypiaiAa2y1XMvCvvHrm=
+6Qm8eXt0KWuvEe2WoWw7mY6Uxw8Y_AmrSgS9Zb-wNhxg4cSmVHEYeShb1wn8zGPwrp1rIK2WT24=
+CFeuMeBAo3sGUMQDUuaBSjzMFsK96LJLKPyc_2q9nGHPFB8voadA-xAuUhXVsKtaZ_QZ_8hH55q=
+xWHyJjn25oby3LTxi2HEJbi7zleGVN91o/hXJtyYuNAqjaBM7z5AQrd0VeNePCZm6D/18" item=
+prop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank" style=3D"color=
+: #000000; text-decoration: none !important; border-bottom-width: 1px; bord=
+er-bottom-color: #000000; border-bottom-style: solid; background-color: #cc=
+c;"> Meme Finance</a> at a business school and I feel like they'll both eve=
+ntually happen.</p> </div> </td> </tr> </table> </td> </tr> <tr> <td style=
+=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt=
+; padding: 0px 10px;"> <table width=3D"100%" border=3D"0" cellspacing=3D"0"=
+ cellpadding=3D"0"> <tr> <td style=3D"width: 100%; border-collapse: collaps=
+e; mso-table-lspace: 0pt; mso-table-rspace: 0pt;" width=3D"100%"> <center> =
+<a href=3D"https://links.message.bloomberg.com/s/c/p8Q1p4OHeYirIHoraPA0FUqa=
+AFRy5mgCf9pfoQfjw8-jEzsxoln4Ua3iSELnuo9eOf2X82gMqLfh_4eaIpgE1kbGYzAqlttrS7-=
+ZczOCOtJx0-LbETke1NHWreqjtZC0zAKi1S8sxYSzpgNe5oPEr8R4kkH-ZG-pSAxZATEkxl64lK=
+Vf464JcIrQOs0CePIUA9tXr_K8JsPwirFZPCeQccUnyf_RDKCeoHaFY2qQjZdcAHyc2imLPy5DD=
+EiXv4JJ3M35L6-82XJ3HVSbvCxaKGdsJFS2UJH8eZ0eVWBOmpPoJqVGCrtdJtKR69lDxM5ypnLe=
+pbkvDf1V4y-EgQhUwvzRPhszXwmMoaNcJVqa-JCn_ESXGma0vxRdddo/6LWB1Imh6TM7cmSH5YN=
+JpFsp7_UWAcxp/18" target=3D"_blank"> <!--[if mso]><table width=3D"550"><tr>=
+<td><img alt=3D"Listen to the Money Stuff Podcast" src=3D"https://assets.bw=
+bx.io/images/users/iqjWHBFdfxIU/i6H.ue2bNPOA/v0/-1x-1.png" width=3D"550"/><=
+/td></tr></table> <div style=3D"display:none"><![endif]--><img src=3D"https=
+://assets.bwbx.io/images/users/iqjWHBFdfxIU/i6H.ue2bNPOA/v0/-1x-1.png" alt=
+=3D"Listen to the Money Stuff Podcast" style=3D"max-width: 550px; display: =
+block; width: 100%;"><!--[if mso]></div><![endif]--> </a> </center> </td> <=
+/tr> </table> </td> </tr> <tr> <td style=3D"border-collapse: collapse; mso-=
+table-lspace: 0pt; mso-table-rspace: 0pt; padding: 20px 10px;"> <table widt=
+h=3D"100%" style=3D"width: 100%;"> <tr> <td style=3D"border-top-width: 1px;=
+ border-top-style: dotted; border-bottom-width: 1px; border-bottom-style: d=
+otted; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: =
+0pt; text-transform: uppercase; font-family: Arial; font-size: 12px; font-w=
+eight: normal; font-style: normal; font-stretch: normal; line-height: 1.17;=
+ letter-spacing: normal; padding: 9px 0;"> <span style=3D"margin-right: 4px=
+; vertical-align: middle;">Follow Us</span> <a href=3D"https://links.messag=
+e.bloomberg.com/s/c/RB-Vw73zUlUgWt5ja8PLJa4AIu2Ir3k53xummP1i0NmUuxWvoKxwxu9=
+r0dZiB7CG0AOiVPhOmM9utbsmX1ezXguL16qMJ3jrV6PwYQkJMmOlXshjcWvHOiO08VQLuhG9ed=
+hE51jILUT27vCkgyHs0WROUddqzI3Eb0wSZzlVynaycXyiqF-MeBqc6Cz9w59h8EJKAaJYScII9=
+rHc-3WkERlmJwW0bVLXhRJAnpx9pE3gKF5gkvBZYPEOeiod8FwZ9xIl-EsZmbcFdnTD0p2T6GEW=
+OeXS0r3sSasQuRqbxxdoPNINDQPLy63ZhIBv8ryxhVFOapeA9HOMkHW6BRirgMsdIwSOUqr3ZyB=
+RiK_eA0-5Yrl0WyLr_8OTLP4/g1wjLbw2CYhxLBgEQ5FRXWyHNCnZMDlS/18" style=3D"text=
+-decoration: none; color: #000;"> <img src=3D"https://assets.bwbx.io/images=
+/users/iqjWHBFdfxIU/i7G4HOaCfw0A/v0/-1x-1.png" width=3D"20 !important" heig=
+ht=3D"20 !important" style=3D"max-width: 550px; vertical-align: middle; wid=
+th: 20px !important; height: 20px !important;"> </a> <a href=3D"https://lin=
+ks.message.bloomberg.com/s/c/g4Q477C-nx0dUDI4LeemQ2jwQnjB3o1gxt5zjovx5KijbY=
+QDvroyb9cKqFgv-rEDOvoUSRAVvd3wqrHlGU81AbhpaHU80zAnkdhc7Gu7u2GzXcX-EEr2CQk0I=
+XN54vBOJU0VcwjlbFGQF6s8vwY1Pw7rWLORyCHHA8u6NtHin7X5oLwBfjupms_PJ_sHzflo7Dal=
+aDztdi1s7dKQ9K6CcuCGZxif9zvoZWeC90kTIr0n2o7N6itMs3iifJBRs4LNDNc25kDIUWj1biG=
+_v2SsGLqzl6z522Jf72o_0czcpk-iQ6zbz0r02y1vSLAEVWjLD84utcSxkm3YK5ML7zv0mhMrqN=
+WUjf9JgmSu89ESgfmKAhB3d0Ah0uG6-38/lVKwUNzWfPE50a_rPjrGozJALYfO10fu/18" styl=
+e=3D"text-decoration: none; color: #000;"> <img src=3D"https://assets.bwbx.=
+io/images/users/iqjWHBFdfxIU/iDRduxloBOSA/v0/-1x-1.png" width=3D"20 !import=
+ant" height=3D"20 !important" style=3D"max-width: 550px; vertical-align: mi=
+ddle; width: 20px !important; height: 20px !important;"> </a> <a href=3D"ht=
+tps://links.message.bloomberg.com/s/c/GiFHYz2rGKjxqXE4-H6f98dLyu_okcCtZNHKX=
+19iA0J6JlSBPb9d4toleZoQ7HQ48rTTymIRtCQOZ1N_D5KmCo-mSOQuh3m56-akrr_m_H8Y8XKX=
+G28783MAy1Gl81Opqmwkl3PQGH6HRhx3dgtTA-AkQLPjdc3g6LfvqZh_-wZBVzLasMMsbazKusE=
+LZhKjO2umjM0l59faJWQ2L36yNAc9kktKMVo_Ocdq-yR9fYkiOaPCcpUGHBd7EI418AaaKaQZYI=
+NxKOhd6WLoRrAV-InBGjcCk2v6eUseUK8mCI9ASY5M7iF9AEObYx00kAYQAdcnZczqManBIeSvB=
+v4pl112qG67K4aPS97Wjtb3fFSpBlJvUZoGyisQSEY/lmr77VG6Zk6zcXHkdvUzG2RFVAuMTabR=
+/18" style=3D"text-decoration: none; color: #000;"> <img src=3D"https://ass=
+ets.bwbx.io/images/users/iqjWHBFdfxIU/i5QE5__h22bE/v0/-1x-1.png" width=3D"2=
+0 !important" height=3D"20 !important" style=3D"max-width: 550px; vertical-=
+align: middle; width: 20px !important; height: 20px !important;"> </a> </td=
+> <td style=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso-table-=
+rspace: 0pt; text-transform: uppercase; font-family: Arial; font-size: 12px=
+; font-weight: normal; font-style: normal; font-stretch: normal; line-heigh=
+t: 1.17; letter-spacing: normal; padding: 9px 0 9px 3px;"></td> <td style=
+=3D"border-top-width: 1px; border-top-style: dotted; border-bottom-width: 1=
+px; border-bottom-style: dotted; border-collapse: collapse; mso-table-lspac=
+e: 0pt; mso-table-rspace: 0pt; text-transform: uppercase; font-family: Aria=
+l; font-size: 12px; font-weight: normal; font-style: normal; font-stretch: =
+normal; line-height: 1.17; letter-spacing: normal; padding: 9px 0;"> <a hre=
+f=3D"https://links.message.bloomberg.com/s/c/ERewEgqQyqm5RbnxQ4DqKMOzxTrODk=
+T2HGahJxi4ANUsGnai2afxTOvhZ-gPOfHixevNw49soEzaYWiJoxKYSaa7gvT-nhY4LvDA86hZW=
+knhaHBoJef4Bifoeg9-gkCcMnoCFf17wY_4c9uuZfpFu-eYhIr_ILQatyrIxP8BBeH5d_YjnXvK=
+eLjYLp0ulnb2U5oBfn3nl2_W4Vr7Uf15B5ux4SpALtZt4RXnD9qxUPz5gJ-xi-MzgZDnyrA8ft5=
+acW9eYaCKEu88BEWeRjF3CIay91QOHdcNLD6jJo7yN1T7hqMoVAfOE56REAOiZ6wop0Nza2oLOs=
+2f4BJqEZVxLHTIsWyRy8OorBsYGZbXLhsSMm9cwoftIVIPOsQ/9bVBKe0_QCzgrb0drtvTYojfB=
+qcYbyiO/18" style=3D"text-decoration: none; color: #000;"> Get the newslett=
+er </a> </td> </tr> </table> </td> </tr> <tr> <td style=3D"border-collapse:=
+ collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; padding: 0px 10px;=
+"> <table style=3D"font-family: Helvetica, Arial, sans-serif; font-size: 16=
+px; line-height: 150%;"> <tbody> <tr> <td style=3D"padding-top: 16px; paddi=
+ng-bottom: 16px;"> <div></div> <div> <p style=3D"margin: 0px;"><em><strong>=
+Like getting this newsletter=3F </strong><a href=3D"https://links.message.b=
+loomberg.com/s/c/iOSNZSKEESfNxoy680xpKJ5iGY4UuW22fSHGXpok25RxSwVbe8cbUCzvsZ=
+mhD3l_MJMX1dYmnoCrTHcWQfnFZhWObbC7ai77MXcWPn-7xorbbOVsUDRHH3HE51nuTSN3-BJNi=
+W83I2da-z_Fhc8q2wwWU906uVS9J_YhRGxgZ4jzUPe6CmJQgUhsBsEYix81rWTUJLKF-f8vz17t=
+GJT3aAV3bB8JfH3_SirUN3Oa79OcHqR9Xhv-RE1JId0GHV78bfROsVG6aFNa6lI75tWosmZ4lSx=
+PvbC58w-TetV_9YxGnqqv2wSsDomn2xuq3-Kxwx7UfZRV8A_Dh3orHnkViX8oT-HWnnPJ_qbE5G=
+15zqduvJSoHkAA8ICzwR5NQKSRuL-hTgKJfiLL5BYieVaaGTeiChcMeZp6ZyAgUtIYGU6RRebsN=
+gFdddiDsE9ZbW-nME5L7NGIHD6fA31W21FULmfppJAFoeIzNTF7fBSqq0Q-z8cCYxHvEr9uQlx1=
+F5d4TycnYjBMXX1HdqJvO8meGRMtjT1BGzukpUIsEzJsSITO5b_LUg_9aWufdr8_4mLuTYmHtq7=
+wVCLIcezbwITUerdNf2wUlbtDh5KVjFgLdkz9KZZ8WQvbUCAVaV_uLjRMzcib5rXxMyKckvacN3=
+zBJDcF8efVeBu4AkJ9Tbbw6Z0FoU1Xci4CMnyq/6g35bSd-JiiQ8-6CNbuL9fCArP6pjWKF/18"=
+ itemprop=3D"StoryLink" itemscope=3D"itemscope" target=3D"_blank"> Subscrib=
+e to Bloomberg.com</a> for unlimited access to trusted, data-driven journal=
+ism and subscriber-only insights.</em></p> <p style=3D"margin: 0px;"><em><s=
+trong>Before it=E2=80=99s here, it=E2=80=99s on the=C2=A0Bloomberg=C2=A0Ter=
+minal</strong>.=C2=A0Find out more about how the Terminal delivers informat=
+ion and analysis that financial professionals can=E2=80=99t find anywhere e=
+lse.=C2=A0<a href=3D"https://links.message.bloomberg.com/s/c/ddIjKpa7GS0qlE=
+WeY1gzaiizbr4p2__p2GrSwG34vhOCRep49U-AnoPAnM7fPdhNM5MZSdfU1dvIyKrw0C3Z2rl-a=
+f00K1bSCUlmEAzKR8Vc2kvXaqPPqaL3t4cYB1wENY4aGLByufdaliK9zFzPpPhxg88whvoDNFxA=
+j1Z4E4tPZww99AGRU1l-q96ReR9Cz03jkCh33GQxtFixqAk-Tgl8Qznn5skNxDt0AnywjvAnpnH=
+VabbGyPERB5KzTFyBx2R8iGf31v4Q9oSsrurYcXrtUwRtZkcnQ-X3fMvq1QBsBxGCtr9jWp27FB=
+ha3ew1PMD-xm5bp4CsdsNqWR0iS5dXJI6mgYUGEHESsRDqtvqMchr3F9LHajQqaNMShaS6wp6oX=
+UwQMnCiPTgJktbulAiWW2CUjy8ZiTogUiBrQ4AJcjb-r2aABHqqtzbTtl77q2malDi1TDINZHAD=
+-UznKXH9LNb7Y-3aH5JLsdy1XaHlOQRuyMN_CavNQPydxtEouvsEPq-oJ3P1ke8cmu1F-AM58GM=
+ZmJdJ0_rEqT1KgYcoIjpGJ046ZgIQG5wjCA6oZu-YiS7an0mkTshtr5SNC8Xaktvy5aWw9G0HfP=
+zwCUd2aYrpbmvCKqoabIRSIpR6cUjro5WMHWfUZeCow3KPiTZJfUdBae4jY9PllNZogmKNvFfIH=
+t2U5aN1WS3g6Z9wrJM2JWQmvPecZD9IuuOpph5OPy3nUCMPkocvz1DBN5dFmdSEoK7nKNx7XBKn=
+bl9c7nnD_SJ-lQJZwZWb8davf65KudDUdfNu9bdP6xgiYOTpOA/x2DXqFyKteZOHFyCugBKDR75=
+s2v3GZWN/18">Learn more</a>.</em></p> <p style=3D"margin: 0px;"><em><strong=
+>Want to sponsor this newsletter=3F</strong> <a href=3D"https://links.messa=
+ge.bloomberg.com/s/c/c-KJMpeqQQ666xkWK3UPtg_nUD1NhBkCOPw6gxfhj1EyxFN5cQAyfw=
+6XxNHc5XFCQHcPmkcjwOLnLk8LIwMTq57zDZh9Z6xWuw3rBYtTtuKojwzj7g-oQNe9Arsc-G4I1=
+U4yrbdH3v-5Rei2tyTBqLK6rxuEqjAZX8bR9OBsr2QmRNj0edB8Gb6bBJKWy6ev6SJjTynQ7Vze=
+gP9X5-CwbGaGBSxMIXgpS4wC4wj7lbATQrubDM-be4quL1rcmEo4zGiQSHDttJyzfKuq--Bw86d=
+FYXLnjoZUttHu-i9pL5bohRh2Vd8taxUXSTTLPfNVaqZjAbB83B3OPAtGSjnb9B8uvBYQKPWfBu=
+SIK1DZR7wd8vEummZl-0O3fU0X5AKS4z6_yZwkS2GbK1MPJwVtr6rGEFJ4Q-OKdfMa51PL8PX9R=
+Uek4J5_TB1X-Np8gc3uEAh_fGi8Tc97-zfbFP9br9qCnR6tNyjuOj934KnTDcAyhH1lIrXHGm1o=
+dzd4LAoKKs7aWEgpt9tBlX_lFIsSafmEFAhApBk2lhc025mcV_QTYhMwo8C1CRkXyAHBh7b13wq=
+KAW5wVxa2pwaN/k932a08V8Zfl1pzM-058m5t_ky3o6kwx/18" itemprop=3D"StoryLink" i=
+temscope=3D"itemscope" target=3D"_blank"> Get in touch here</a>.</em></p> <=
+/div> </td> </tr> </tbody> </table> <table width=3D"100%" align=3D"center" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0"> <tr> <td align=3D"center"=
+ style=3D"font-size: 13px; font-family: Helvetica, Arial, sans-serif; color=
+: #666666; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspa=
+ce: 0pt; padding: 20px 0px 10px;"> You received this message because you ar=
+e subscribed to Bloomberg's Money Stuff newsletter.</td> </tr> <tr> <td ali=
+gn=3D"center" style=3D"font-size: 13px; font-family: Helvetica, Arial, sans=
+-serif; color: #666666; border-collapse: collapse; mso-table-lspace: 0pt; m=
+so-table-rspace: 0pt;"><a href=3D"https://links.message.bloomberg.com/a/sc/=
+_edP7z0RvikwDQ8xa2FuhVaCmqUUXOUiXGQ_TwTvpiJlj11ve1hqAgwt0Kp6ijQCytUV9AFNRQH=
+snLsUi4CCYT59ky0RH5FuHgNi0JTFFyLGsrIiFHkiozrbk_z6jR7Kn8z0y4sczDwDpy8WgIV6hX=
+8Sc-RkU-HhZNTfIj7-tsn1wagkjObAnUcwfu2BiKCUJiCVTgIGAMCEYyEv5U-fH5mFp-8mofjF9=
+HJlDs7YNoWaXp2gNLh01VR8ToIL2PnAtTFi-DkrkB07XslDCK8Usj_Uup15tYc0PXzkp6SlcDN1=
+uuawginiF3dLgo4IRLjmuzLWYi8tw2_yIUIDLQBtxu5GZkJ1IUlE0FrdQL99wsipvRGqgMyCpAB=
+KaZgzzH9_DO9PUXoZClioY1TKqHHGttcwLvPtiTZIqvS4tB6in2834daNAaDXnOaMjEwAcxkmQl=
+s_Whpv2RrK3RYLSjy-50FPT6Q_gzK7k1Yo0RWUXtqxtvg_c-riL_mGH6dXpZ_KeZR1yXxAsHDxj=
+UYeqRpgadVO1gS13hjyuUVDz9LxnQVntN0I1U4UGKEDUhXySI0nM0YCgTcxRk7hPWXjQVdBF6Iz=
+7Wyt94-KB9DG6ZQnAUXgIjo0Sejq2l5KuAu1hflSS-WP6iOC23LZ7YlG0OxZm_yZ3GhjvcCSO5r=
+hE7zbuhEoVFcvKKPYRQ/IsLiOmS3WJmUOwm973pDZVjXDqaE0kTF/18" style=3D"color: #6=
+66666; text-decoration: none;" alias=3D"Unsubscribe">Unsubscribe</a> | <a h=
+ref=3D"https://links.message.bloomberg.com/s/c/A_AuM0rKGLSmpzwHWELi2BDxKpbT=
+5m018SK7PDolgO9r1Ioj6z8Ff1wqVJvPm5o2aLxClEf6vRDG3j5ZBGpnx0PSiys5AYx9b63LKwy=
+AVViLqqQXtHyQb1b_XHJaNq1oNnOw8yPRhQo2c76KBNxf-m0hpK_owKzr3NvEf1lg0vIoM6n_zt=
+AxKYq7-FgLu3KKs1rW3KkXPaViiMX39j2k2P3qEf04kdGR_2YbevhyCRtum7p5lma15kiZPeL3o=
+KfcfyfmZJ1VdYPs25NW0Izcni4nh-N7wwfVDG_hKPKB-AL2sekUKyf0HZC3EWnGkQJY7PYe2orP=
+xkHL64DP6DbH_Pr8HOFbEGD_0Y75UBwkSPnFcuVcyWQiKA4cDwM/dBxagtM-tLL_TIlNfbRkUfU=
+ymeWLu8GD/18" style=3D"color: #666666; text-decoration: none;" target=3D"_b=
+lank">Bloomberg.com</a> | <a href=3D"https://links.message.bloomberg.com/s/=
+c/7ktSECvDcm-P7q2zUR0YaEWzGzKkDxukuMNvzraLIDQ9TCAbSDuFcu2waWmMnyyvH0Z1Oxdsi=
+HJqB-R6_MJvJbTRFyJQQKffEp-_sGHUNvfxxf_igZ7mPlP_gajlV4LB_eZscz8A9bGwXIKZ1fpK=
+bCNn3pPOdrmecGuUI8gC6LDX5trPIcsgdObOOglXPf5YDaE9QJsVL4k0hkfCLOhQL1kocyxbfph=
+dabflSegYQC53idxi2uAMxSoGxIxOFCTl8JrgmP6TKEZqMQgJgz6B2_VY7wVT-fGzj-ym5Awgqh=
+Vgo4FdksOExYTjX_wozXFlwJ9CpB1GQpgNZ5JaOAUbdJaXu-bwbWfeJCz7-4BxNJGnpaW14f9Gg=
+ruGDn0/ihEhfxKdgf7LS-N3CjbGaOyTmbop3Y6f/18" style=3D"color: #666666; text-d=
+ecoration: none;" target=3D"_blank">Contact Us</a></td> </tr> <tr> <td alig=
+n=3D"center" style=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso=
+-table-rspace: 0pt;"> <table> <tr> <td style=3D"border-collapse: collapse; =
+mso-table-lspace: 0pt; mso-table-rspace: 0pt;"> <a href=3D"https://links.me=
+ssage.bloomberg.com/s/c/K5hGAZLrzsS4BM_VW0PgFq8NIJGMcFV1BLd_lRusJy4-5fdJsNv=
+_kTlEdTgCivnC24xJySGQqrDTfIpixIgIRA9RgHW-mJCnPodT7LCjPpv0OONcRdXqJDZeX4SsdT=
+V8jjdjpWgMBnqvCQS6y4tIAmNeFkXKvn8huKcv4xe6bc6z7_NW3B37QKU_65aU545HhyE5NDlxu=
+PKD9pwx8s0rPmf78OHYU2NWHJVMq1MJuKtkHwWoG3mTAEoHsfPmwWY0U81XJgT7154tefwbNTaS=
+RgmKGE5FDkxuuTULg9CpYV5LUt44NF6_u_zG9ECzN-eQvZNBeYZYHh3vLWiDg3JbQ0wENDVWPrf=
+M6hPkh8WGgTQObAo8i0q-jXgnhtM/Zf3M1ebqm9ysaKfNcHg2S8Jcm_SaUY0J/18" target=3D=
+"_blank"> <img height=3D"18 !important" src=3D"https://assets.bwbx.io/image=
+s/users/iqjWHBFdfxIU/i7ESRvr8wb2g/v0/-1x-1.png" border=3D"0" alt=3D"Ads Pow=
+ered By Liveintent" style=3D"max-width: 550px; height: 18px !important;"> <=
+/a> </td> <td style=3D"font-size: 13px; font-family: Helvetica, Arial, sans=
+-serif; color: #666666; border-collapse: collapse; mso-table-lspace: 0pt; m=
+so-table-rspace: 0pt;"> | </td> <td style=3D"border-collapse: collapse; mso=
+-table-lspace: 0pt; mso-table-rspace: 0pt;"> <a href=3D"https://links.messa=
+ge.bloomberg.com/s/c/2XjMW1pQm350--g7vedG4veaWJ5kk264gEjhQqaPrWHzkMVAqgEnpk=
+xtRWQz6IAXc9HhVcgAl5AXE5B1T8Hnk74Km0-dU5yZCFVSELBGwn74gzDpEnLT2rUmJGlAJwRxm=
+0-ByGje9Kq812N6NGzgJo0m22A5GyKch5mnpzbYTVarXzF5aXTStMM7Z1N3m0QEQHpgFbIFMVPm=
+p95rrr-66vgcYuAmDONa20kT7w2aqSc28n6CPAlPxlBu9t-Ud-zFcMKHLXpe5dd8jN4t5M4KDGD=
+cDa4Sho3v0rQeaWZZAdexjocVwMSErg_romVZEaW0LE7mnHcajH6w3q0zRKyFEyy3-aoOYfO0eL=
+d4JPUyVtZ2y72Ry2ttdASH5Uw/xttEv8ZV_Dtj_PVxPojUZInwi-3OYg2n/18" target=3D"_b=
+lank"> <img height=3D"18 !important" src=3D"https://assets.bwbx.io/images/u=
+sers/iqjWHBFdfxIU/iHu0LhjyABMM/v0/-1x-1.png" border=3D"0" alt=3D"Ad Choices=
+" style=3D"max-width: 550px; height: 18px !important;"> </a> </td> </tr> </=
+table> </td> </tr> <tr> <td height=3D"20" align=3D"center" style=3D"font-si=
+ze: 13px; font-family: Helvetica, Arial, sans-serif; color: #666666; border=
+-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">Bloombe=
+rg L.P. 731 Lexington, New York, NY, 10022</td> </tr> </table> </td> </tr> =
+<!--[if mso]></td></tr> </table> </center><![endif]--> </table> </body> </h=
+tml> <a style=3D"display: none" href=3D"https://links.message.bloomberg.com=
+/s/eh/Lkr2bVsSA4__iR32F4-2WfZIAHo7G8x2tuvYj5aBG_-IcKBmLO5Vz9yKFYRi3WjwgUyBa=
+YrsJtKStiyxzGu1LJPyf7XRBs-ZqbOPn5qlUc6yShvZ5upklpftlQP_UCiXrhAfXCgdre7lIWnJ=
+1Y3IERb82O9PjYvA4_GgwJvA8S6f8xjFzdQpQ7tP0YrdOjvPvS8xiXXU103tk964JfcYgdSKT2S=
+mI2p5_0VbFaGuOMpdrEVlc3kz01WUargpZHlxFs1qtMLQ3Sb_d0rmoXS5J2eeh-3FEBnntIU1oW=
+gW-OSe-ddB5CgsmXgqjnzRaVivCcdE9Sp7Bt7t9853kWPOu2UlnOU/qgcWEBSozlXDLU_2Fta-n=
+8LGgVF-5IxC/18"></a>=0D=0A<img border=3D"0" width=3D"1" height=3D"1" alt=3D=
+"" src=3D"https://post.spmailtechnolo.com/q/R8e7WhU9iPflzS6TFfjZqw~~/AARGbB=
+A~/_oRDaK0GHX7z2AaszZd-F6nsm0jqS97JgiPxsrQVBqxEIZNk87jdlb0lcKmwf8DxnaOP_06c=
+v8JbT2UzOyy4Pg~~">=0D=0A
+--_----sZyXeg46LKcc7/3p73AeMw===_FD/19-01040-7E4DAB96--
+

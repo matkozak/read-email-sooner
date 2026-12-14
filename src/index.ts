@@ -17,6 +17,18 @@ export default {
 
 	async email(message, env, ctx) {
 		const key = crypto.randomUUID();
+
+		if (env.FILTER_SENDERS) {
+			const domain = message.from.split("@").pop()?.toLowerCase() ?? "";
+			const allowed = env.ALLOWED_DOMAINS.some(
+				(d) => domain === d || domain.endsWith("." + d),
+			);
+			if (!allowed) {
+				message.setReject("not allowed");
+				return;
+			}
+		}
+
 		const { doc, metadata } = await parseEmail(message);
 		await env.EMAIL_KV.put(key, doc, { metadata, expirationTtl: 604_800 });
 		const credentials = btoa(`${env.INSTAPAPER_USERNAME}:${env.INSTAPAPER_PASSWORD}`);

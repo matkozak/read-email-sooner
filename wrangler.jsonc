@@ -6,7 +6,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "read-email-sooner",
 	"main": "src/index.ts",
-	"compatibility_date": "2025-09-27",
+	"compatibility_date": "2026-12-14",
 	"observability": {
 		"enabled": true,
 	},
@@ -36,6 +36,8 @@
 	 */
 	"vars": {
 		"WORKER_URL": "https://save.kozak.ch",
+		"ALLOWED_DOMAINS": ["bloomberg.com", "substack.com"],
+		"FILTER_SENDERS": true,
 	},
 	/**
 	 * Static Assets

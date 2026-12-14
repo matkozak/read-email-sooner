@@ -1,0 +1,2017 @@
+Delivered-To: fixture-recipient@example.com
+Received: by 2002:a05:6214:4105:b0:88a:43c7:b615 with SMTP id kc5csp2317409qvb;
+        Tue, 27 Jan 2026 13:23:26 -0800 (PST)
+X-Received: by 2002:ad4:574e:0:b0:87a:903:17bd with SMTP id 6a1803df08f44-894cc8205d4mr48918376d6.20.1769549006000;
+        Tue, 27 Jan 2026 13:23:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1769549005; cv=none;
+        d=google.com; s=arc-20240605;
+        b=IFSKqla/dNGRVDbq04WBpoqQLtTM+N2OIbevDAB1QqAO2gmE50rErkitUl25BWzhnh
+         DAgirJ1NODBuhff74vJHjOLSxD5+aPeYsCV4oF6AmLa+EaVvm7F9ck4cTM6/n3pwN4WF
+         djX0gHz0Hzybf6noglYRDhWKXkzGaq1difdA3RyxtbVze6hSca4yhBjjDjkTS3xV3eOY
+         bYYxsrpCkjtVbK+dKCmGEo77f2hW2Aap1piGyaskf4XE36abadxqJg0qb/ivVufJp7PC
+         KjLT9GtL9hwUt8atjOl8iJCD/O5LHKeE9e4Y8EAyjim+91d5BlKj2qQzvK+ip6TaV0Py
+         TrTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe-post:list-unsubscribe:list-post:list-id
+         :list-archive:list-url:list-owner:reply-to:in-reply-to:references
+         :sender:feedback-id:date:message-id:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=UAS7FLEr7SqYds8tMy0DDAdH8NpCJBZn0hCxEzsMBrk=;
+        fh=h53+7Ny7PpMVJycPRwBIV84G3+Kmhv68EC+W6jW1htA=;
+        b=Zk6jdgQ3iE+AjVH+CrRWMMDW/mpGwj6vKp8Mzkw+tGI/HSFbn+jMfwjGbOkG53hdBm
+         mNR8rsfuqNM04safIZHeVYGnh7BzHhlJ0bxqjd3jaTEdVUMko4F+PrKeFdiBfefjJFKS
+         lbbTnRVgYHQOm5F+A8OG+cXq9Yok4qkHtFoqnMWzAFjQvkVP0AvuO+qmcZbvKZsy99Yl
+         LkmKZBaZuXlf/1cVJl9dfXs3fhrp9ywc/lOj6ThkqJtZD91SbM1IVPy5wQSoEfuRr50L
+         lS5xmjDiTOg79hHszdcU32cKqRgpcKO4BkPj4JnFbUiDkUpvsTDUfVs78W4cCeIZK5+i
+         4npw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mg-d1.substack.com header.s=k1 header.b=cri4ssK7;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=oSUxIRQ0;
+       spf=pass (google.com: domain of bounce+95f87b.39b08c6-fixture-recipient=example.com@mg-d1.substack.com designates 159.112.244.4 as permitted sender) smtp.mailfrom="bounce+95f87b.39b08c6-fixture-recipient=example.com@mg-d1.substack.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=substack.com
+Return-Path: <bounce+95f87b.39b08c6-fixture-recipient=example.com@mg-d1.substack.com>
+Received: from m244-4.mailgun.net (v54.v5375b7fa.use4.send.mailgun.net. [159.112.244.4])
+        by mx.google.com with UTF8SMTPS id 6a1803df08f44-894d38368e6si8042196d6.591.2026.01.27.13.23.25
+        for <fixture-recipient@example.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 27 Jan 2026 13:23:25 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce+95f87b.39b08c6-fixture-recipient=example.com@mg-d1.substack.com designates 159.112.244.4 as permitted sender) client-ip=159.112.244.4;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mg-d1.substack.com header.s=k1 header.b=cri4ssK7;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=oSUxIRQ0;
+       spf=pass (google.com: domain of bounce+95f87b.39b08c6-fixture-recipient=example.com@mg-d1.substack.com designates 159.112.244.4 as permitted sender) smtp.mailfrom="bounce+95f87b.39b08c6-fixture-recipient=example.com@mg-d1.substack.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=substack.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mg-d1.substack.com; q=dns/txt; s=k1; t=1769549005; x=1769556205;
+ h=List-Unsubscribe-Post: List-Unsubscribe: List-Post: List-Id: List-Archive: List-Owner: Reply-To: In-Reply-To: References: Sender: Sender: Date: Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: X-Feedback-Id;
+ bh=UAS7FLEr7SqYds8tMy0DDAdH8NpCJBZn0hCxEzsMBrk=;
+ b=cri4ssK7EvcSh+IkXmdtiaTtFT/0rzwKBxXfa9nUVv3puvrREeGiY/jr7jBFIf8ynJL6H1L5cthoYenOjaVqkzTW3XkNgkA2dVLiNp33l0L305MVMxmtuxFnnabuGpS55LV+6v8c2GBCwih0HlQGJVt+Ld7BeShqZ0icnuB0mH4=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1769549005; x=1769556205;
+ h=List-Unsubscribe-Post: List-Unsubscribe: List-Post: List-Id: List-Archive: List-Owner: Reply-To: In-Reply-To: References: Sender: Sender: Date: Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: X-Feedback-Id;
+ bh=UAS7FLEr7SqYds8tMy0DDAdH8NpCJBZn0hCxEzsMBrk=;
+ b=oSUxIRQ0M04BlY28Kfr+ZbALR+yxtqFTY1pPSlHm/Q22coG//P9k1Gk54vviArEwGQ4ursDM8zL+k3Oz2fgIQEeYs9rJO1IFUJsfVE5BaBaDbxnqs+sRHMya+xZMKsNUZuHWofF5ho7rteE8uBwNGFEb5HSOi7AxJ10j/dj/Bgg=
+X-Mailgun-Sid: REDACTED
+X-Feedback-Id: REDACTED
+Received: by 956418da11af3195ebc4febe3e38f2c60d6f6f73191aa6b42a92acd94d84c157 with HTTP
+ id 69792ccd1fdc4dfd55937ded; Tue, 27 Jan 2026 21:23:24 GMT
+X-Mailgun-Sending-Ip: 159.112.244.4
+X-Mailgun-Batch-Id: 69792ccd354e306ba9954e19
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="f0ae7830a4d0266e40881b0b103eceb3b159356b3925300c86a44b80b552"
+Subject: The sad and self-inflicted decline of the Washington Post, in one chart
+From: Silver Bulletin <natesilver+politics@substack.com>
+To: fixture-recipient@example.com
+X-Mailgun-Tag: post
+X-Mailgun-Track-Clicks: false
+Message-Id: <fixture-message-id.invalid>
+Date: Tue, 27 Jan 2026 21:22:11 +0000
+Feedback-Id: REDACTED
+Sender: Silver Bulletin <natesilver+politics@substack.com>
+References: <post-186010289@substack.com>
+In-Reply-To: <post-186010289@substack.com>
+Reply-To: Silver Bulletin
+ <reply+redacted@mg1.substack.com>
+List-Owner: <mailto:natesilver+politics@substack.com>
+List-Url: <https://www.natesilver.net/>
+List-Archive: <https://www.natesilver.net/archive>
+List-Id: <natesilver.substack.com>
+List-Post: <https://www.natesilver.net/p/the-sad-and-self-inflicted-decline>
+List-Unsubscribe: <https://www.natesilver.net/action/disable_email/disable?token=REDACTED&all_sections=true>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Mailgun-Variables: REDACTED
+
+--f0ae7830a4d0266e40881b0b103eceb3b159356b3925300c86a44b80b552
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+View this post on the web at https://www.natesilver.net/p/the-sad-and-self-=
+inflicted-decline
+
+It=E2=80=99s a busy week here. I wrote over the weekend about public opinio=
+n on immigration, which has turned against [ https://substack.com/redirect/=
+f650807a-fc8e-4ad1-8694-9557b96bfea9?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKX=
+eoclqM6WZ9ohmLc450JlNDm0h5gs ] Trump after Minneapolis. I also have some bi=
+g-picture thoughts that I=E2=80=99m trying to pull together that might stri=
+ke a more optimistic note than you=E2=80=99re probably seeing elsewhere, es=
+pecially given how much Trump has had to backtrack [ https://substack.com/r=
+edirect/4e2a03eb-4ad2-4163-a468-fcda304d63c4?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4=
+bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ].
+We updated ELWAY [ https://substack.com/redirect/290fc09e-0d13-4b89-b7cd-08=
+2ec8271822?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5=
+gs ] and QBERT [ https://substack.com/redirect/9e5773d0-d121-4edc-994f-0e85=
+64af6b61?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs=
+ ] and will have a Super Bowl preview soon. And I=E2=80=99m still going to =
+get you the one-year-in update to 113 Trump predictions [ https://substack.=
+com/redirect/8837a507-4d51-49bd-bbe4-e12e47b95bd1?j=3DeyJ1IjoiaXRqOXMifQ.8c=
+lZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] once the news cycle calms down =
+a little bit. But let=E2=80=99s see if we can get away with a relatively sh=
+ort newsletter.
+The Washington Post, one of the very small handful of true newspapers of re=
+cord [ https://substack.com/redirect/057cc27b-7cd9-457d-8008-b0cf40149d55?j=
+=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] in the =
+United States, is reportedly considering a major round of layoffs [ https:/=
+/substack.com/redirect/f243cf32-3e84-4169-8bec-179b52e30162?j=3DeyJ1IjoiaXR=
+qOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ]. There have been omin=
+ous signs, such as the Post cancelling plans to send its reporters to the W=
+inter Olympics (it later reversed the decision [ https://substack.com/redir=
+ect/a983eaad-a8ea-47a2-a337-2782911af243?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEi=
+ZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ]). Because the Post has been private sinc=
+e Amazon founder Jeff Bezos purchased it in 2013, there isn=E2=80=99t much =
+reliable data on its financial condition.
+However, there are various ways to measure what platforms and publishers ar=
+e gaining or rising in influence. Dirty little secret: sometimes I=E2=80=99=
+ll make a chart or two, and that will be the basis for deciding whether it=
+=E2=80=99s worth publishing a newsletter on a given subject. This is a case=
+ where the chart tells pretty much the whole story unto itself:
+This is data that I gathered from the news aggregation site Memeorandum [ h=
+ttps://substack.com/redirect/e49f3ecd-ab28-43d2-b36b-4de0bceb7983?j=3DeyJ1I=
+joiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ], which algorith=
+mically tracks which news and politics stories other people are linking to.=
+ Memeorandum has been around for almost 20 years now, and while I have some=
+ esoteric critiques of its algorithm that aren=E2=80=99t worth getting into=
+, it=E2=80=99s a good way to monitor which stories are getting traction. It=
+ also has a longstanding leaderboard [ https://substack.com/redirect/10fce0=
+9f-13c9-4416-acb1-40eec04358a8?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM=
+6WZ9ohmLc450JlNDm0h5gs ] that shows how many stories originate at a given n=
+ews outlet.
+Over the past 30 days, for instance, about 14 percent of Memeorandum headli=
+nes =E2=80=94 again, these are the stories that other people are linking to=
+ and talking about =E2=80=94 originated at the New York Times, the highest =
+for any news outlet. Another way to think about this is that the New York T=
+imes has about 14 percent of the overall =E2=80=9Cmindshare=E2=80=9D for U.=
+S. politics news coverage.
+Note that I said =E2=80=9CU.S. politics news coverage=E2=80=9D; Memeorandum=
+ usually won=E2=80=99t pick up stories in sports, culture, international ne=
+ws, etc.; basically, =E2=80=9Cjust=E2=80=9D politics or hard news stories t=
+hat have clear political implications. For instance, their #2 outlet right =
+now is Politico, which pretty much only publishes in this category.
+But this ought to play into the strengths of the Washington Post, a brand l=
+eader in its coverage of American politics since the Watergate days. But wh=
+ere is the Post? A distant fourth, with only about 5 percent of mindshare, =
+about one-third as much as the NYT.
+And as you can see from the chart, this is a rather abrupt change. Four yea=
+rs ago at this point, the Post actually ranked a bit higher than the Times =
+by the same measure.
+Even in the pre-digital era, the New York Times was always a little bigger =
+[ https://substack.com/redirect/d8702bce-123a-4c5b-9592-3c7bf43ade3a?j=3Dey=
+J1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] and certainl=
+y broader in its coverage than the Post, and this carried over into the lat=
+e 2000s and early 2010s, when Memeorandum=E2=80=99s tracking begins. Howeve=
+r, Donald Trump=E2=80=99s 2016 election was a boon for many publishers [ ht=
+tps://substack.com/redirect/47d7d7f8-187e-4697-bdba-a3dc057884b4?j=3DeyJ1Ij=
+oiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ], especially thos=
+e focused on American politics and who provided original reporting on hard =
+news. The Post had a particularly steep increase in the Memeorandum data, c=
+atching up to and sometimes exceeding the Times in U.S. politics coverage, =
+while its digital subscriptions roughly doubled [ https://substack.com/redi=
+rect/61e23119-0af5-4d1b-ad5c-f27008a804ac?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfE=
+iZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] during Trump=E2=80=99s first term.
+The Post and Times both remained relatively strong during the first two yea=
+rs of Joe Biden=E2=80=99s term in office =E2=80=94 though keep in mind ther=
+e was plenty of hard news during this period, especially the COVID pandemic=
+=2E By the end of Biden=E2=80=99s tenure,=20=
+however, the relative influence of=20=
+both publications was waning, perhaps part of a broader vibe shift [ https:=
+//substack.com/redirect/d683ed04-4779-439d-8393-9abc953710b6?j=3DeyJ1IjoiaX=
+RqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] in news coverage aga=
+inst the center-left consensus that I=E2=80=99ve sometimes called the Indig=
+o Blob [ https://substack.com/redirect/dc668cdb-f4ab-4257-8181-1b74a788eb3e=
+?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ].
+Now is not really the time or the place to provide an editorial critique of=
+ the Post=E2=80=99s coverage during this period. I have friends and former =
+colleagues and the paper and I am deeply sympathetic to anyone whose job is=
+ threatened there. (Full disclosure: there were discussions between FiveThi=
+rtyEight and the Post at various points about a sale or collaboration. We h=
+ad conversations with many news outlets over the years, but the Post was no=
+teworthy for always being extremely professional, and I don=E2=80=99t have =
+any hard feelings. FiveThirtyEight also partnered with the Times from 2010 =
+through 2013, and I occasionally write freelance articles for the Times now=
+=2E)
+The Times experienced significant internal strife in 2020, culminating in t=
+he forced resignation of editorial page editor James Bennet [ https://subst=
+ack.com/redirect/ad3cb182-d8ac-498d-9095-4f7899b1183c?j=3DeyJ1IjoiaXRqOXMif=
+Q.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] for publishing an editorial=
+ by Republican Senator Tom Cotton headlined =E2=80=9CSend In The Troops [ h=
+ttps://substack.com/redirect/865be7f0-3082-46fa-92e1-a225373d2de9?j=3DeyJ1I=
+joiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ]=E2=80=9D. I=E2=
+=80=99d argue, however, that the Post leaned further into its anti-Trump co=
+verage than the Times did and was more discernibly left-wing =E2=80=94 perh=
+aps =E2=80=9Cwoke=E2=80=9D =E2=80=94 especially on coverage of topics like =
+tech [ https://substack.com/redirect/fe6d5fff-1c66-447a-97ae-373584dceb7a?j=
+=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ].
+But then in October, 2024, Bezos quashed the paper=E2=80=99s planned endors=
+ement [ https://substack.com/redirect/0c5a3c85-2340-4906-8157-0c76ce527eb5?=
+j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] of Kam=
+ala Harris. While I=E2=80=99m sympathetic to the idea that news outlets sho=
+uld not endorse political candidates =E2=80=94 much of the audience doesn=
+=E2=80=99t understand the firewall between news and opinion pages =E2=80=94=
+ the timing was poor, and it understandably played into concerns about the =
+increasing assertiveness of billionaires [ https://substack.com/redirect/61=
+54f330-cd89-4e08-bba1-826703a5ca02?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeo=
+clqM6WZ9ohmLc450JlNDm0h5gs ] seeking to curry favor with the Trump administ=
+ration and protect their financial interest. Around 250,000 people cancelle=
+d [ https://substack.com/redirect/1f1a851c-ee83-4fad-aba7-7fff69625e07?j=3D=
+eyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ], about 10 =
+percent of the Post=E2=80=99s digital subscriber base. Since then, the Post=
+ has also fired or let go [ https://substack.com/redirect/c19241b8-f63a-474=
+3-861e-8032403590a9?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc45=
+0JlNDm0h5gs ] many of its liberal columnists (some of whom have wound up on=
+ Substack), replaced its leadership team [ https://substack.com/redirect/cf=
+b907f2-1bdf-4c89-8615-60c22ed42fd9?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeo=
+clqM6WZ9ohmLc450JlNDm0h5gs ] with a goal of championing =E2=80=9Cpersonal l=
+iberties and free markets,=E2=80=9D and has also seen a massive exodus [ ht=
+tps://substack.com/redirect/bb9b8dbb-6687-43d0-9a1d-a551d355d994?j=3DeyJ1Ij=
+oiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] from traditional=
+ news reporters.
+There=E2=80=99s nothing wrong with personal liberties and free markets; I=
+=E2=80=99m a fan of these things myself [ https://substack.com/redirect/f72=
+d28a8-21b9-4edf-abd6-a6b2c3d99bce?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoc=
+lqM6WZ9ohmLc450JlNDm0h5gs ]. Perhaps an explicitly centrist or center-right=
+ outlet could be a good business if it were starting from scratch; this is =
+arguably something of a blind-spot [ https://substack.com/redirect/2c065a35=
+-f0f3-4116-89ca-332f6e8888a4?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6W=
+Z9ohmLc450JlNDm0h5gs ] even as the center-right has been hollowed out, eith=
+er joining Team MAGA or Team Democrat. But it=E2=80=99s understandable that=
+ many subscribers felt betrayed. The Post rebuilt its brand from subscriber=
+s who wanted unflinching coverage of Trump, and then it pulled the rug out.=
+ And it doesn=E2=80=99t provide as much coverage [ https://substack.com/red=
+irect/cb10abcb-8c61-4bd2-9b6b-644903dd29c7?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bf=
+EiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs ] in areas ranging from culture to real =
+estate to Wordle that have long been profit centers for the Times.
+And now it=E2=80=99s paying the price for that.
+Personally, if I were a centibillionaire, I=E2=80=99d buy a sports team rat=
+her than a newspaper; that sounds a lot more fun. But it=E2=80=99s hard to =
+understand what Bezos thought he was getting into. The Post is reportedly l=
+osing lots of money [ https://substack.com/redirect/0d9115a7-fee1-4e8a-93f1=
+-e2eb53e9a065?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm=
+0h5gs ]. But it=E2=80=99s still a rounding error for Bezos, and if you lose=
+ 10 percent of your subscribers overnight for a business with a large cost =
+base, it=E2=80=99s naturally going to create problems. And Times has consis=
+tently turned a healthy operating profit [ https://substack.com/redirect/ab=
+af7548-6109-4154-9747-efcba89fef16?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeo=
+clqM6WZ9ohmLc450JlNDm0h5gs ].
+The fracturing of the media ecosystem has produced winners (including Subst=
+ack, certainly) as well as losers. And outlets like the Wall Street Journal=
+ frequently provide excellent political coverage, in addition to their cove=
+rage of financial markets. But local and regional news coverage has been ho=
+llowed out. It would be good to have at least a handful of truly muscular n=
+ational news outlets to complement all the niche publishers and opinion sit=
+es. We may be increasingly heading to the point where there are just one or=
+ two truly comprehensive national news brands, and a long tail of everythin=
+g else.
+Silver Bulletin is a reader-supported publication. To receive new posts and=
+ support our work, please becoming a subscriber.
+
+Unsubscribe https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cubmF0ZXN=
+pbHZlci5uZXQvYWN0aW9uL2Rpc2FibGVfZW1haWw_dG9rZW49ZXlKMWMyVnlYMmxrSWpvek1UWX=
+hNVEE0T0N3aWNHOXpkRjlwWkNJNk1UZzJNREV3TWpnNUxDSnBZWFFpT2pFM05qazFORGt3TURRc=
+0ltVjRjQ0k2TVRnd01UQTROVEF3TkN3aWFYTnpJam9pY0hWaUxURXhPVGd4TVRZaUxDSnpkV0lp=
+T2lKa2FYTmhZbXhsWDJWdFlXbHNJbjAuU1FORVZ0Z3ZaUUF2RUVMcFUwbmFEVm1YdGpRY2tKODh=
+DUjVzdXJDT05zNCIsInAiOjE4NjAxMDI4OSwicyI6MTE5ODExNiwiZiI6dHJ1ZSwidSI6MzE2MT=
+EwODgsImlhdCI6MTc2OTU0OTAwNCwiZXhwIjoyMDg1MTI1MDA0LCJpc3MiOiJwdWItMCIsInN1Y=
+iI6ImxpbmstcmVkaXJlY3QifQ.rjXKJOB-0iERJGlJDKmR5EDPOxEaZ-g7cL7LCDk8OnU?
+--f0ae7830a4d0266e40881b0b103eceb3b159356b3925300c86a44b80b552
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html style=3D"scrollbar-width: thin;scrollbar-color: rgb(219,219,219)rgb(2=
+55,255,255);"><head><meta charset=3D"utf-8"><title>The sad and self-inflict=
+ed decline of the Washington Post, in one chart</title><style>
+@media (max-width: 1024px) {
+  .typography .pullquote-align-left,
+  .typography.editor .pullquote-align-left,
+  .typography .pullquote-align-right,
+  .typography.editor .pullquote-align-right,
+  .typography .pullquote-align-wide,
+  .typography.editor .pullquote-align-wide,
+  .typography .pullquote-align-center,
+  .typography.editor .pullquote-align-center {
+    float: none;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .typography .markup table.image-wrapper img,
+  .typography.editor .markup table.image-wrapper img,
+  .typography .markup table.kindle-wrapper img,
+  .typography.editor .markup table.kindle-wrapper img {
+    max-width: 550px;
+  }
+}
+@media (min-width: 1024px) {
+  .typography:not(:has(#toc)) .captioned-image-container figure:has(> a.ima=
+ge2-offset-left),
+  .typography.editor:not(:has(#toc)) .captioned-image-container figure:has(=
+> a.image2-offset-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  .typography:not(:has(#toc)) .captioned-image-container figure:has(> a.ima=
+ge2-offset-right),
+  .typography.editor:not(:has(#toc)) .captioned-image-container figure:has(=
+> a.image2-offset-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (min-width: 1300px) {
+  .typography .captioned-image-container figure:has(> a.image2-offset-left)=
+,
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  .typography .captioned-image-container figure:has(> a.image2-offset-right=
+),
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (max-width: 1024px) {
+  .typography,
+  .typography.editor {
+    /* Disable offset on mobile/tablet */
+  }
+  .typography .captioned-image-container figure:has(> a.image2-align-left),
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-left),
+  .typography .captioned-image-container figure:has(> a.image2-align-right)=
+,
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-right) {
+    float: none;
+    margin: 1em auto;
+    max-width: 100%;
+    width: auto;
+    padding: 0;
+  }
+  .typography .captioned-image-container figure:has(> a.image2-align-left.t=
+hefp),
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-left.thefp),
+  .typography .captioned-image-container figure:has(> a.image2-align-right.=
+thefp),
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-right.thefp) {
+    margin: 1em auto;
+  }
+  .typography .captioned-image-container figure:has(> a.image2-offset-left)=
+,
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-left),
+  .typography .captioned-image-container figure:has(> a.image2-offset-right=
+),
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-right) {
+    margin: 1em auto;
+  }
+  .typography .captioned-image-container figure:has(> a.image2-align-left) =
+=2Eimage2-inset,
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-left) .image2-inset,
+  .typography .captioned-image-container figure:has(> a.image2-align-right)=
+ .image2-inset,
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-right) .image2-inset {
+    display: block;
+    justify-content: initial;
+  }
+}
+@media (max-width: 768px) {
+  .typography .markup div.sponsorship-campaign-embed,
+  .typography.editor .markup div.sponsorship-campaign-embed {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+  .typography .markup div.sponsorship-campaign-embed:first-child,
+  .typography.editor .markup div.sponsorship-campaign-embed:first-child {
+    margin-top: 0px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.youtube-overlay,
+  .typography.editor .markup div.youtube-overlay,
+  .typography .markup div.vimeo-overlay,
+  .typography.editor .markup div.vimeo-overlay {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 370px) {
+  .typography .markup div.tiktok-wrap,
+  .typography.editor .markup div.tiktok-wrap {
+    width: calc(95vw - 32px);
+    height: calc((95vw - 32px - 2px) / 0.485714);
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.embedded-publication-wrap .embedded-publication.s=
+how-subscribe,
+  .typography.editor .markup div.embedded-publication-wrap .embedded-public=
+ation.show-subscribe {
+    padding: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.subscription-widget-wrap .subscription-widget.sho=
+w-subscribe,
+  .typography.editor .markup div.subscription-widget-wrap .subscription-wid=
+get.show-subscribe,
+  .typography .markup div.subscription-widget-wrap-editor .subscription-wid=
+get.show-subscribe,
+  .typography.editor .markup div.subscription-widget-wrap-editor .subscript=
+ion-widget.show-subscribe,
+  .typography .markup div.captioned-button-wrap .subscription-widget.show-s=
+ubscribe,
+  .typography.editor .markup div.captioned-button-wrap .subscription-widget=
+=2Eshow-subscribe {
+    padding: 0px 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.subscription-widget-wrap .subscription-widget.sho=
+w-subscribe .subscription-widget-subscribe .button,
+  .typography.editor .markup div.subscription-widget-wrap .subscription-wid=
+get.show-subscribe .subscription-widget-subscribe .button,
+  .typography .markup div.subscription-widget-wrap-editor .subscription-wid=
+get.show-subscribe .subscription-widget-subscribe .button,
+  .typography.editor .markup div.subscription-widget-wrap-editor .subscript=
+ion-widget.show-subscribe .subscription-widget-subscribe .button,
+  .typography .markup div.captioned-button-wrap .subscription-widget.show-s=
+ubscribe .subscription-widget-subscribe .button,
+  .typography.editor .markup div.captioned-button-wrap .subscription-widget=
+=2Eshow-subscribe .subscription-widget-subscribe .button {
+    padding: 10px 12px;
+    min-width: 110px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed,
+  .typography.editor .markup .twitter-embed,
+  .typography .markup .tweet,
+  .typography.editor .markup .tweet {
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed .tweet-text,
+  .typography.editor .markup .twitter-embed .tweet-text,
+  .typography .markup .tweet .tweet-text,
+  .typography.editor .markup .tweet .tweet-text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed .tweet-photos-container.two,
+  .typography.editor .markup .twitter-embed .tweet-photos-container.two,
+  .typography .markup .tweet .tweet-photos-container.two,
+  .typography.editor .markup .tweet .tweet-photos-container.two,
+  .typography .markup .twitter-embed .tweet-photos-container.three,
+  .typography.editor .markup .twitter-embed .tweet-photos-container.three,
+  .typography .markup .tweet .tweet-photos-container.three,
+  .typography.editor .markup .tweet .tweet-photos-container.three,
+  .typography .markup .twitter-embed .tweet-photos-container.four,
+  .typography.editor .markup .twitter-embed .tweet-photos-container.four,
+  .typography .markup .tweet .tweet-photos-container.four,
+  .typography.editor .markup .tweet .tweet-photos-container.four {
+    height: 200px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed a.expanded-link .expanded-link-img,
+  .typography.editor .markup .twitter-embed a.expanded-link .expanded-link-=
+img,
+  .typography .markup .tweet a.expanded-link .expanded-link-img,
+  .typography.editor .markup .tweet a.expanded-link .expanded-link-img {
+    max-height: 180px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed a.expanded-link .expanded-link-descrip=
+tion,
+  .typography.editor .markup .twitter-embed a.expanded-link .expanded-link-=
+description,
+  .typography .markup .tweet a.expanded-link .expanded-link-description,
+  .typography.editor .markup .tweet a.expanded-link .expanded-link-descript=
+ion {
+    display: none;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup .apple-podcast-container,
+  .typography.editor .markup .apple-podcast-container {
+    width: unset;
+  }
+}
+@media (max-width: 420px) {
+  .typography .markup .install-substack-app-embed img.install-substack-app-=
+embed-img,
+  .typography.editor .markup .install-substack-app-embed img.install-substa=
+ck-app-embed-img {
+    margin: 0 auto 16px auto;
+  }
+}
+@media (max-width: 420px) {
+  .typography .markup .install-substack-app-embed .install-substack-app-emb=
+ed-text,
+  .typography.editor .markup .install-substack-app-embed .install-substack-=
+app-embed-text {
+    margin: 0 0 12px 0;
+    max-width: 100%;
+    width: auto;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .typography .markup .install-substack-app-embed .install-substack-app-emb=
+ed-link,
+  .typography.editor .markup .install-substack-app-embed .install-substack-=
+app-embed-link {
+    display: flex;
+    justify-content: center;
+  }
+}
+@media screen and (min-width: 481px) {
+  .share-button-container {
+    height: 38px;
+  }
+}
+@media screen and (min-width: 481px) {
+  .share-button-container a.comment {
+    height: 38px;
+    line-height: 38px;
+    padding-right: 10px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .share-button-container .separator {
+    display: block;
+    margin: 0;
+    height: 8px;
+    border-left: none;
+  }
+}
+@media screen and (max-width: 480px) {
+  .share-button-container a.share.first img {
+    padding-left: 0;
+  }
+}
+@media screen and (min-width: 481px) {
+  .share-button-container a.mobile {
+    display: none !important;
+  }
+}
+@media screen and (min-width: 541px) {
+  .settings-add-pub-modal-wrapper .container .add-recommending-pub-modal-co=
+ntainer {
+    padding: 36px;
+    height: 680px;
+  }
+}
+@media screen and (min-width: 541px) {
+  .settings-add-pub-modal-wrapper .container .add-recommending-pub-modal-co=
+ntainer .footer {
+    position: absolute;
+    bottom: 36px;
+    margin: 0px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .header-anchor-parent {
+    display: none;
+  }
+}
+@media screen and (max-width: 768px) {
+  .post {
+    padding: 16px 0 0 0;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-header .post-label {
+    margin-top: 8px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-header .meta-author-wrap.alternative-meta .meta-right-column =
+=2Epost-meta {
+    margin-top: 6px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .footer-facepile-container {
+    height: 64px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-footer.use-separators {
+    justify-content: center;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-footer.next-prev {
+    height: 64px;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-contributor-footer .post-contributor-bio-table {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-table-row {
+    display: flex;
+    flex-direction: row;
+  }
+  .post-contributor-footer .post-contributor-bio-userhead-cell,
+  .post-contributor-footer .post-contributor-bio-body-cell {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-body-cell {
+    flex-grow: 1;
+  }
+  .post-contributor-footer .post-contributor-bio-body-table {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-body-table-row {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-copy-cell,
+  .post-contributor-footer .post-contributor-bio-controls-cell {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-copy-cell {
+    margin: 0 0 16px 0;
+  }
+  .post-contributor-footer .post-contributor-bio-controls-cell {
+    width: auto;
+  }
+  .post-contributor-footer .post-contributor-bio-controls {
+    margin: auto;
+  }
+  .post-contributor-footer .post-contributor-bio-controls .button.primary {
+    width: 100%;
+  }
+  .post-contributor-footer .post-contributor-bio-text {
+    font-size: 14px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .post-silhouette {
+    padding: 32px 0;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-silhouette .post-silhouette-title {
+    margin-top: 10.44225025px;
+    height: 120px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-silhouette .post-silhouette-meta {
+    width: 75%;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-silhouette .post-silhouette-meta.with-byline-image {
+    margin: 20px 0;
+  }
+}
+@media screen and (max-width: 650px) {
+  .use-theme-bg .post-meta.alternative-meta .post-meta-item,
+  .post-meta.alternative-meta .post-meta-item {
+    padding-right: 16px;
+  }
+}
+@media screen and (max-width: 370px) {
+  .use-theme-bg .post-meta.alternative-meta .post-meta-item,
+  .post-meta.alternative-meta .post-meta-item {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .use-theme-bg .post-meta.alternative-meta .post-meta-item.guest-author-pu=
+blication,
+  .post-meta.alternative-meta .post-meta-item.guest-author-publication {
+    display: none;
+  }
+}
+@media screen and (max-width: 370px) {
+  .post-meta .post-meta-item .post-meta-button {
+    height: 36px !important;
+    /* important to override in-line height style on emails */
+  }
+  .post-meta .post-meta-item .post-meta-button .meta-button-label {
+    display: none;
+  }
+  .post-meta .post-meta-item .post-meta-button > svg {
+    margin-right: 0;
+  }
+}
+@media screen and (max-width: 370px) {
+  .post-meta .post-meta-item {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .floating-subscribe-button {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+@media (max-width: 1024px) {
+  body .pullquote-align-left,
+  body .pullquote-align-right,
+  body .pullquote-align-wide,
+  body .pullquote-align-center {
+    float: none;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  body .markup table.image-wrapper img,
+  body .markup table.kindle-wrapper img {
+    max-width: 550px;
+  }
+}
+@media (min-width: 1024px) {
+  body:not(:has(#toc)) .captioned-image-container figure:has(> a.image2-off=
+set-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  body:not(:has(#toc)) .captioned-image-container figure:has(> a.image2-off=
+set-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (min-width: 1300px) {
+  body .captioned-image-container figure:has(> a.image2-offset-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  body .captioned-image-container figure:has(> a.image2-offset-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (max-width: 1024px) {
+  body {
+    /* Disable offset on mobile/tablet */
+  }
+  body .captioned-image-container figure:has(> a.image2-align-left),
+  body .captioned-image-container figure:has(> a.image2-align-right) {
+    float: none;
+    margin: 1em auto;
+    max-width: 100%;
+    width: auto;
+    padding: 0;
+  }
+  body .captioned-image-container figure:has(> a.image2-align-left.thefp),
+  body .captioned-image-container figure:has(> a.image2-align-right.thefp) =
+{
+    margin: 1em auto;
+  }
+  body .captioned-image-container figure:has(> a.image2-offset-left),
+  body .captioned-image-container figure:has(> a.image2-offset-right) {
+    margin: 1em auto;
+  }
+  body .captioned-image-container figure:has(> a.image2-align-left) .image2=
+-inset,
+  body .captioned-image-container figure:has(> a.image2-align-right) .image=
+2-inset {
+    display: block;
+    justify-content: initial;
+  }
+}
+@media (max-width: 768px) {
+  body .markup div.sponsorship-campaign-embed {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+  body .markup div.sponsorship-campaign-embed:first-child {
+    margin-top: 0px;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.youtube-overlay,
+  body .markup div.vimeo-overlay {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 370px) {
+  body .markup div.tiktok-wrap {
+    width: calc(95vw - 32px);
+    height: calc((95vw - 32px - 2px) / 0.485714);
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.embedded-publication-wrap .embedded-publication.show-sub=
+scribe {
+    padding: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.subscription-widget-wrap .subscription-widget.show-subsc=
+ribe,
+  body .markup div.subscription-widget-wrap-editor .subscription-widget.sho=
+w-subscribe,
+  body .markup div.captioned-button-wrap .subscription-widget.show-subscrib=
+e {
+    padding: 0px 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.subscription-widget-wrap .subscription-widget.show-subsc=
+ribe .subscription-widget-subscribe .button,
+  body .markup div.subscription-widget-wrap-editor .subscription-widget.sho=
+w-subscribe .subscription-widget-subscribe .button,
+  body .markup div.captioned-button-wrap .subscription-widget.show-subscrib=
+e .subscription-widget-subscribe .button {
+    padding: 10px 12px;
+    min-width: 110px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed,
+  body .markup .tweet {
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed .tweet-text,
+  body .markup .tweet .tweet-text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed .tweet-photos-container.two,
+  body .markup .tweet .tweet-photos-container.two,
+  body .markup .twitter-embed .tweet-photos-container.three,
+  body .markup .tweet .tweet-photos-container.three,
+  body .markup .twitter-embed .tweet-photos-container.four,
+  body .markup .tweet .tweet-photos-container.four {
+    height: 200px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed a.expanded-link .expanded-link-img,
+  body .markup .tweet a.expanded-link .expanded-link-img {
+    max-height: 180px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed a.expanded-link .expanded-link-description,
+  body .markup .tweet a.expanded-link .expanded-link-description {
+    display: none;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup .apple-podcast-container {
+    width: unset;
+  }
+}
+@media (max-width: 420px) {
+  body .markup .install-substack-app-embed img.install-substack-app-embed-i=
+mg {
+    margin: 0 auto 16px auto;
+  }
+}
+@media (max-width: 420px) {
+  body .markup .install-substack-app-embed .install-substack-app-embed-text=
+ {
+    margin: 0 0 12px 0;
+    max-width: 100%;
+    width: auto;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  body .markup .install-substack-app-embed .install-substack-app-embed-link=
+ {
+    display: flex;
+    justify-content: center;
+  }
+}
+@media screen and (min-width: 500px) {
+  body .header a.logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+}
+@media screen and (max-width: 420px) {
+  body .subscription-receipt table:first-of-type .subscription-amount .subs=
+cription-discount {
+    width: 72px !important;
+  }
+}
+@media screen and (min-width: 481px) {
+  body .share-button-container {
+    height: auto;
+  }
+}
+@media screen and (max-width: 480px) {
+  body .share-button-container .separator {
+    display: block !important;
+    margin: 0 !important;
+    height: 8px !important;
+    border-left: none !important;
+  }
+}
+@media screen and (max-width: 650px) {
+  .digest .item .post-meta-item.audience {
+    display: none;
+  }
+}
+@media screen and (min-width: 500px) {
+  .digest-publication .logo img {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .comments-page .container .comment-list .collapsed-reply {
+    margin-left: calc(10 + 32px - 24px);
+  }
+}
+@media screen and (max-width: 650px) {
+  .comment > .comment-list {
+    padding-left: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .finish-magic-login-modal .modal-content .container {
+    padding: 24px 0;
+  }
+}
+@media (max-width: 650px) {
+  .reader2-text-b3 {
+    line-height: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .reader2-text-h4 {
+    line-height: 24px;
+  }
+}
+@media screen and (min-width: 541px) {
+  .user-profile-modal {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .subscribe-widget form.form .sideBySideWrap button.rightButton {
+    padding: 10px 12px;
+  }
+}
+@media screen and (min-width: 541px) {
+  .pub-icon:hover .logo-hover,
+  .feed-item-icon:hover .logo-hover {
+    display: block;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-ufi.single-full-width-button .post-ufi-button-wrapper {
+    width: 100%;
+    padding: 16px;
+  }
+  .post-ufi.single-full-width-button .post-ufi-button-wrapper:empty {
+    display: none;
+  }
+  .post-ufi.single-full-width-button .post-ufi-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media screen and (max-width: 768px) {
+  .file-embed-wrapper {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .file-embed-wrapper-editor {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .file-embed-wrapper-editor:active {
+    padding: 0;
+  }
+}
+@media only screen and (max-width: 650px) {
+  .file-embed-button.wide,
+  .file-embed-error-button.wide {
+    display: none;
+  }
+}
+@media only screen and (min-width: 630px) {
+  .file-embed-button.narrow,
+  .file-embed-error-button.narrow {
+    display: none;
+  }
+}
+@media screen and (min-width: 541px) {
+  .audio-player-wrapper .audio-player {
+    min-width: 500px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper .audio-player .audio-player-progress {
+    border-left-width: 16px;
+    border-right-width: 16px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper .audio-player .audio-player-progress .audio-player-=
+progress-bar .audio-player-progress-bar-popup {
+    top: -54px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-progress {
+    border-left-width: 16px;
+    border-right-width: 16px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-progress .audio-p=
+layer-progress-bar .audio-player-progress-bar-popup {
+    top: -54px;
+  }
+}
+@media (min-width: 250px) {
+  .audio-player-wrapper-fancy .audio-player {
+    padding: 32px;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    display: flex;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:last-of-type=
+ {
+    display: block;
+  }
+}
+@media (min-width: 300px) {
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:first-of-typ=
+e {
+    display: block;
+  }
+}
+@media (min-width: 350px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-substack-logo {
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .audio-player-title {
+    margin-top: 16px;
+  }
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 15%;
+    width: 15%;
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:first-of-typ=
+e {
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .audio-player-substack-logo {
+    display: block;
+  }
+}
+@media (min-width: 350px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 25%;
+    width: 25%;
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    display: flex;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:first-of-typ=
+e {
+    display: block;
+  }
+}
+@media (min-width: 400px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 40%;
+    width: 40%;
+  }
+}
+@media (max-width: 400px) {
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    margin-top: 12px;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button {
+    font-size: 13px;
+    padding: 6px 12px;
+    height: auto;
+    margin-top: 10px;
+  }
+}
+@media (min-width: 600px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 55%;
+    width: 55%;
+  }
+}
+@media (max-width: 650px) {
+  .poll-editor-modal {
+    min-width: calc(100% - 20px);
+  }
+}
+@media (max-width: 750px) {
+  .poll-embed .poll-anchor-target .poll-anchor-copy-button {
+    left: 8px;
+    top: 45px;
+  }
+}
+@media not all and (min-resolution: 0.001dpcm) {
+  @supports (-webkit-appearance: none) {
+    p a:not(.primary.button),
+    .post p:not(.button-wrapper) a:not(.primary.button),
+    .footnote a.footnote-anchor:not(.primary.button),
+    .thread-head .markup p:not(.button-wrapper) a:not(.primary.button) {
+      color: hsl(134.3426294820717, 100%, 40%);
+      text-decoration: none;
+    }
+    p a:not(.primary.button):hover,
+    .post p:not(.button-wrapper) a:not(.primary.button):hover,
+    .footnote a.footnote-anchor:not(.primary.button):hover,
+    .thread-head .markup p:not(.button-wrapper) a:not(.primary.button):hove=
+r {
+      text-decoration: underline;
+    }
+  }
+}</style></head><body class=3D"email-body" style=3D"font-kerning: auto;--im=
+age-offset-margin: -120px;"><img src=3D"https://eotrx.substackcdn.com/open?=
+token=REDACTED=
+zdGFjay5jb20-IiwidSI6MzE2MTEwODgsInIiOiJrb3phay5tYXRldXN6QGdtYWlsLmNvbSIsIm=
+QiOiJtZy1kMS5zdWJzdGFjay5jb20iLCJwIjoxODYwMTAyODksInQiOiJuZXdzbGV0dGVyIiwiY=
+SI6ImV2ZXJ5b25lIiwicyI6MTE5ODExNiwiYyI6InBvc3QiLCJmIjp0cnVlLCJwb3NpdGlvbiI6=
+InRvcCIsImlhdCI6MTc2OTU0OTAwNCwiZXhwIjoxNzcyMTQxMDA0LCJpc3MiOiJwdWItMCIsInN=
+1YiI6ImVvIn0.e2WNGHoxpsQ0_qFN_RG1ZMepRrM0CIzGKfqKRtqTRbc" alt=3D"" width=3D=
+"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !imp=
+ortant;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !i=
+mportant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !=
+important;padding-bottom:0 !important;padding-right:0 !important;padding-le=
+ft:0 !important;"/><div class=3D"preview" style=3D"display:none;font-size:1=
+px;color:#333333;line-height:1px;max-height:0px;max-width:0px;opacity:0;ove=
+rflow:hidden;">Under Jeff Bezos, the paper retreated from the adversarial, =
+anti-Trump posture that helped fuel its growth. And now its influence has f=
+allen sharply.</div><div class=3D"preview" style=3D"display:none;font-size:=
+1px;color:#333333;line-height:1px;max-height:0px;max-width:0px;opacity:0;ov=
+erflow:hidden;">&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#8=
+47; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; =
+&#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp;=
+ &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#84=
+7; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &=
+#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; =
+&#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847=
+; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#=
+173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &=
+#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847;=
+ &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#1=
+73;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#=
+8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; =
+&nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#17=
+3;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8=
+199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &=
+nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173=
+;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#81=
+99; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &n=
+bsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;=
+&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#819=
+9; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nb=
+sp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&=
+#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199=
+; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbs=
+p; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#=
+847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199;=
+ &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp=
+; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#8=
+47; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; =
+&#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp;=
+ &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#84=
+7; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &=
+#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; =
+&#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847=
+; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#=
+173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &=
+#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847;=
+ &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#1=
+73;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#=
+8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; =
+&nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#17=
+3;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8=
+199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &=
+nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173=
+;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#81=
+99; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &n=
+bsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;=
+&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#819=
+9; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nb=
+sp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&=
+#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199=
+; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbs=
+p; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#=
+847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199;=
+ &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp=
+; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#8=
+47; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; =
+&#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp;=
+ &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#84=
+7; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &=
+#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; =
+&#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847=
+; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#=
+173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &=
+#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847;=
+ &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#1=
+73;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#=
+8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; =
+&nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#17=
+3;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8=
+199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &=
+nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173=
+;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#81=
+99; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;</div><ta=
+ble class=3D"email-body-container" role=3D"presentation" width=3D"100%" bor=
+der=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td></td><td class=
+=3D"content" width=3D"550"></td><td></td></tr><tr><td></td><td class=3D"con=
+tent" width=3D"550" align=3D"left"><div style=3D"font-size: 16px;line-heigh=
+t: 26px;max-width: 550px;width: 100%;margin: 0 auto;overflow-wrap: break-wo=
+rd;"><table role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"right" style=3D"height:20p=
+x;"><table role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D=
+"0" cellpadding=3D"0"><tbody><tr><td style=3D"vertical-align:middle;"><span=
+ class=3D"pencraft pc-reset reset-IxiVJZ tw-font-body tw-text-ssm tw-text-s=
+ubstack-secondary" style=3D"font-family: SF Pro Text, -apple-system, system=
+-ui, BlinkMacSystemFont, Inter, Segoe UI, Roboto, Helvetica, Arial, sans-se=
+rif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol;font-size: 13px;col=
+or: unset;list-style: none;text-decoration: unset;margin: 0;"><div class=3D=
+"pencraft pc-reset align-right-VJbKw5 size-12-mmZ61m reset-IxiVJZ" style=3D=
+"list-style: none;color: unset;text-align: right;font-size: 12px;line-heigh=
+t: 16px;text-decoration: unset;margin: 0;"><span class=3D"pencraft pc-reset=
+ reset-IxiVJZ" translated=3D"" style=3D"list-style: none;color: unset;text-=
+decoration: unset;margin: 0;">Forwarded this email? <a class=3D"pencraft pc=
+-reset decoration-underline-ClTkYc reset-IxiVJZ" href=3D"https://substack.c=
+om/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cubmF0ZXNpbHZlci5uZXQvc3Vic2NyaWJlP3V0b=
+V9zb3VyY2U9ZW1haWwmdXRtX2NhbXBhaWduPWVtYWlsLXN1YnNjcmliZSZyPWl0ajlzJm5leHQ9=
+aHR0cHMlM0ElMkYlMkZ3d3cubmF0ZXNpbHZlci5uZXQlMkZwJTJGdGhlLXNhZC1hbmQtc2VsZi1=
+pbmZsaWN0ZWQtZGVjbGluZSIsInAiOjE4NjAxMDI4OSwicyI6MTE5ODExNiwiZiI6dHJ1ZSwidS=
+I6MzE2MTEwODgsImlhdCI6MTc2OTU0OTAwNCwiZXhwIjoyMDg1MTI1MDA0LCJpc3MiOiJwdWItM=
+CIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.A6UCqU-6PGob28ct6aovWLgubVbaVx6WQIVfgHssR=
+zE?" style=3D"list-style: none;color: unset;text-decoration: unset;margin: =
+0;-webkit-text-decoration-line: underline;text-decoration-line: underline;"=
+>Subscribe here</a> for more</span></div></span></td></tr></tbody></table><=
+/td></tr></tbody></table><div class=3D"post typography" dir=3D"auto" style=
+=3D"--image-offset-margin: -120px;padding: 32px 0 0 0;font-size: 16px;line-=
+height: 26px;"><div class=3D"post-header" role=3D"region" aria-label=3D"Pos=
+t header" style=3D"font-size: 16px;line-height: 26px;"><h1 class=3D"post-ti=
+tle published title-X77sOw" dir=3D"auto" style=3D"direction: auto;text-alig=
+n: start;unicode-bidi: isolate;color: rgb(54,55,55);font-family: 'SF Pro Di=
+splay', -apple-system, system-ui, BlinkMacSystemFont, 'Inter', 'Segoe UI', =
+Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'=
+, 'Segoe UI Symbol';font-weight: 700;-webkit-font-smoothing: antialiased;-m=
+oz-osx-font-smoothing: antialiased;-webkit-appearance: optimizelegibility;-=
+moz-appearance: optimizelegibility;appearance: optimizelegibility;margin: 0=
+;line-height: 36px;font-size: 32px;"><a href=3D"https://substack.com/app-li=
+nk/post?publication_id=3D1198116&post_id=3D186010289&utm_source=3Dpost-emai=
+l-title&utm_campaign=3Demail-post-title&isFreemail=REDACTED&r=3DREDACTED&token=
+=3DeyJ1c2VyX2lkIjozMTYxMTA4OCwicG9zdF9pZCI6MTg2MDEwMjg5LCJpYXQiOjE3Njk1NDkw=
+MDQsImV4cCI6MTc3MjE0MTAwNCwiaXNzIjoicHViLTExOTgxMTYiLCJzdWIiOiJwb3N0LXJlYWN=
+0aW9uIn0.q4mbnIsWS98VumwexrRP64vL6PMPB180crnsmc2ehbY" style=3D"color: rgb(5=
+4,55,55);text-decoration: none;">The sad and self-inflicted decline of the =
+Washington Post, in one chart</a></h1><h3 class=3D"subtitle subtitle-HEEcLo=
+" dir=3D"auto" style=3D"direction: auto;text-align: start;unicode-bidi: iso=
+late;font-family: 'SF Pro Display',-apple-system-headline,system-ui,-apple-=
+system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'App=
+le Color Emoji','Segoe UI Emoji','Segoe UI Symbol';font-weight: normal;-web=
+kit-font-smoothing: antialiased;-moz-osx-font-smoothing: antialiased;-webki=
+t-appearance: optimizelegibility;-moz-appearance: optimizelegibility;appear=
+ance: optimizelegibility;margin: 4px 0 0;color: #777777;line-height: 24px;f=
+ont-size: 18px;margin-top: 12px;">Under Jeff Bezos, the paper retreated fro=
+m the adversarial, anti-Trump posture that helped fuel its growth. And now =
+its influence has fallen sharply.</h3><table class=3D"post-meta" role=3D"pr=
+esentation" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"=
+ style=3D"margin: 1em 0;height: 20px;align-items: center;"><tbody><tr><td><=
+table role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0"><tbody><tr><td><table role=3D"presentation" width=3D"auto"=
+ border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td style=3D"v=
+ertical-align:middle;"><div class=3D"pencraft pc-reset color-primary-zABazT=
+ line-height-20-t4M0El font-meta-MWBumP size-11-NuY2Zx weight-medium-fw81nC=
+ transform-uppercase-yKDgcq reset-IxiVJZ meta-EgzBVA custom-css-email-post-=
+author" style=3D"list-style: none;font-size: 11px;line-height: 20px;text-de=
+coration: unset;color: rgb(54,55,55);margin: 0;font-family: 'SF Compact',-a=
+pple-system,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,He=
+lvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Sym=
+bol';font-weight: 500;text-transform: uppercase;letter-spacing: .2px;"><a c=
+lass=3D"pencraft pc-reset color-primary-zABazT line-height-20-t4M0El font-m=
+eta-MWBumP size-11-NuY2Zx weight-medium-fw81nC transform-uppercase-yKDgcq r=
+eset-IxiVJZ meta-EgzBVA" style=3D"list-style: none;color: rgb(54,55,55);mar=
+gin: 0;font-size: 11px;line-height: 20px;font-family: 'SF Compact',-apple-s=
+ystem,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetic=
+a,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';f=
+ont-weight: 500;text-transform: uppercase;letter-spacing: .2px;text-decorat=
+ion: none" href=3D"https://substack.com/@natesilver">Nate Silver</a></div><=
+/td></tr></tbody></table></td></tr><tr><td><table role=3D"presentation" wid=
+th=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td=
+ style=3D"vertical-align:middle;"><div class=3D"pencraft pc-reset color-sec=
+ondary-ls1g8s line-height-20-t4M0El font-meta-MWBumP size-11-NuY2Zx weight-=
+medium-fw81nC transform-uppercase-yKDgcq reset-IxiVJZ meta-EgzBVA" style=3D=
+"list-style: none;font-size: 11px;line-height: 20px;text-decoration: unset;=
+color: rgb(119,119,119);margin: 0;font-family: 'SF Compact',-apple-system,s=
+ystem-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial=
+,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';font-wei=
+ght: 500;text-transform: uppercase;letter-spacing: .2px;"><time datetime=3D=
+"2026-01-27T21:22:24.048Z">Jan 27</time></div></td></tr></tbody></table></t=
+d></tr></tbody></table></td><td align=3D"right"><table role=3D"presentation=
+" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><t=
+r><td style=3D"vertical-align:middle;"><a href=3D"https://substack.com/@nat=
+esilver"><img class=3D"custom-css-email-avatar avatar-QIQ5yR" src=3D"https:=
+//substackcdn.com/image/fetch/$s_!1oRi!,f_auto,q_auto:good,fl_progressive:s=
+teep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2=
+F13e5ea2b-2c4b-45f4-9fce-66c268368691_512x512.jpeg" style=3D"box-sizing: bo=
+rder-box;max-width: 550px;border: none;vertical-align: middle;width: 40px;h=
+eight: 40px;min-width: 40px;min-height: 40px;object-fit: cover;margin: 0px;=
+display: inline;border-radius: 50%" width=3D"40" height=3D"40"></a></td></t=
+r></tbody></table></td></tr></tbody></table><table class=3D"email-ufi-2-top=
+" role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=3D"0" cellp=
+adding=3D"0" style=3D"border-top: 1px solid rgb(0,0,0,.1);border-bottom: 1p=
+x solid rgb(0,0,0,.1);min-width: 100%;"><tbody><tr height=3D"16"><td height=
+=3D"16" style=3D"font-size:0px;line-height:0;">&nbsp;</td></tr><tr><td><tab=
+le role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0"><tbody><tr><td><table role=3D"presentation" width=3D"auto" bo=
+rder=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td style=3D"vert=
+ical-align:middle;"><table role=3D"presentation" width=3D"38" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"center"><a clas=
+s=3D"email-icon-button" href=3D"https://substack.com/app-link/post?publicat=
+ion_id=3D1198116&post_id=3D186010289&utm_source=3Dsubstack&isFreemail=REDACTED
+e&submitLike=3Dtrue&token=REDACTED&utm_medium=3Demail&utm_campaign=3Demail-reaction&r=3Ditj=
+9s" style=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe=
+ UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji'=
+,'Segoe UI Symbol';display: inline-block;font-weight: 500;border: 1px solid=
+ rgb(0,0,0,.1);border-radius: 9999px;text-transform: uppercase;font-size: 1=
+2px;line-height: 1;padding: 9px 0;text-decoration: none;color: rgb(119,119,=
+119);min-width: 38px;box-sizing: border-box;width: 38px"><img class=3D"icon=
+" src=3D"https://substackcdn.com/image/fetch/$s_!PeVs!,w_36,c_scale,f_png,q=
+_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Ficon%2FLucideH=
+eart%3Fv%3D4%26height%3D36%26fill%3Dnone%26stroke%3D%2523808080%26strokeWid=
+th%3D2" width=3D"18" height=3D"18" style=3D"border: none;vertical-align: mi=
+ddle;max-width: 18px" alt=3D""></a></td></tr></tbody></table></td><td width=
+=3D"8" style=3D"min-width: 8px"></td><td style=3D"vertical-align:middle;"><=
+table role=3D"presentation" width=3D"38" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0"><tbody><tr><td align=3D"center"><a class=3D"email-icon-butto=
+n" href=3D"https://substack.com/app-link/post?publication_id=3D1198116&post=
+_id=3D186010289&utm_source=3Dsubstack&utm_medium=3Demail&isFreemail=REDACTED&=
+comments=3Dtrue&token=REDACTED&r=
+=3DREDACTED&utm_campaign=3Demail-half-magic-comments&action=3Dpost-comment&utm=
+_source=3Dsubstack&utm_medium=3Demail" style=3D"font-family: system-ui,-app=
+le-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'=
+Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';display: inline-block=
+;font-weight: 500;border: 1px solid rgb(0,0,0,.1);border-radius: 9999px;tex=
+t-transform: uppercase;font-size: 12px;line-height: 1;padding: 9px 0;text-d=
+ecoration: none;color: rgb(119,119,119);min-width: 38px;box-sizing: border-=
+box;width: 38px"><img class=3D"icon" src=3D"https://substackcdn.com/image/f=
+etch/$s_!x1tS!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A=
+%2F%2Fsubstack.com%2Ficon%2FLucideComments%3Fv%3D4%26height%3D36%26fill%3Dn=
+one%26stroke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" st=
+yle=3D"border: none;vertical-align: middle;max-width: 18px" alt=3D""></a></=
+td></tr></tbody></table></td><td width=3D"8" style=3D"min-width: 8px"></td>=
+<td style=3D"vertical-align:middle;"><table role=3D"presentation" width=3D"=
+38" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=
+=3D"center"><a class=3D"email-icon-button" href=3D"https://substack.com/app=
+-link/post?publication_id=3D1198116&post_id=3D186010289&utm_source=3Dsubsta=
+ck&utm_medium=3Demail&utm_content=3Dshare&utm_campaign=3Demail-share&action=
+=3Dshare&triggerShare=3Dtrue&isFreemail=REDACTED&r=3DREDACTED&token=REDACTED=
+lkIjozMTYxMTA4OCwicG9zdF9pZCI6MTg2MDEwMjg5LCJpYXQiOjE3Njk1NDkwMDQsImV4cCI6M=
+Tc3MjE0MTAwNCwiaXNzIjoicHViLTExOTgxMTYiLCJzdWIiOiJwb3N0LXJlYWN0aW9uIn0.q4mb=
+nIsWS98VumwexrRP64vL6PMPB180crnsmc2ehbY" style=3D"font-family: system-ui,-a=
+pple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif=
+,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';display: inline-blo=
+ck;font-weight: 500;border: 1px solid rgb(0,0,0,.1);border-radius: 9999px;t=
+ext-transform: uppercase;font-size: 12px;line-height: 1;padding: 9px 0;text=
+-decoration: none;color: rgb(119,119,119);min-width: 38px;box-sizing: borde=
+r-box;width: 38px"><img class=3D"icon" src=3D"https://substackcdn.com/image=
+/fetch/$s_!_L14!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%=
+3A%2F%2Fsubstack.com%2Ficon%2FLucideShare2%3Fv%3D4%26height%3D36%26fill%3Dn=
+one%26stroke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" st=
+yle=3D"border: none;vertical-align: middle;max-width: 18px" alt=3D""></a></=
+td></tr></tbody></table></td><td width=3D"8" style=3D"min-width: 8px"></td>=
+<td style=3D"vertical-align:middle;"><table role=3D"presentation" width=3D"=
+38" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=
+=3D"center"><a class=3D"email-icon-button" href=3D"https://substack.com/red=
+irect/2/eyJlIjoiaHR0cHM6Ly9vcGVuLnN1YnN0YWNrLmNvbS9wdWIvbmF0ZXNpbHZlci9wL3R=
+oZS1zYWQtYW5kLXNlbGYtaW5mbGljdGVkLWRlY2xpbmU_dXRtX3NvdXJjZT1zdWJzdGFjayZ1dG=
+1fbWVkaXVtPWVtYWlsJnV0bV9jYW1wYWlnbj1lbWFpbC1yZXN0YWNrLWNvbW1lbnQmYWN0aW9uP=
+XJlc3RhY2stY29tbWVudCZyPWl0ajlzJnRva2VuPWV5SjFjMlZ5WDJsa0lqb3pNVFl4TVRBNE9D=
+d2ljRzl6ZEY5cFpDSTZNVGcyTURFd01qZzVMQ0pwWVhRaU9qRTNOamsxTkRrd01EUXNJbVY0Y0N=
+JNk1UYzNNakUwTVRBd05Dd2lhWE56SWpvaWNIVmlMVEV4T1RneE1UWWlMQ0p6ZFdJaU9pSndiM0=
+4wTFhKbFlXTjBhVzl1SW4wLnE0bWJuSXNXUzk4VnVtd2V4clJQNjR2TDZQTVBCMTgwY3Juc21jM=
+mVoYlkiLCJwIjoxODYwMTAyODksInMiOjExOTgxMTYsImYiOnRydWUsInUiOjMxNjExMDg4LCJp=
+YXQiOjE3Njk1NDkwMDQsImV4cCI6MjA4NTEyNTAwNCwiaXNzIjoicHViLTAiLCJzdWIiOiJsaW5=
+rLXJlZGlyZWN0In0.KJrRRQvyfClYCIRdpTWv_xykiqEShsV01ZuwBLt8kH8?&utm_source=3D=
+substack&utm_medium=3Demail" style=3D"font-family: system-ui,-apple-system,=
+BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Colo=
+r Emoji','Segoe UI Emoji','Segoe UI Symbol';display: inline-block;font-weig=
+ht: 500;border: 1px solid rgb(0,0,0,.1);border-radius: 9999px;text-transfor=
+m: uppercase;font-size: 12px;line-height: 1;padding: 9px 0;text-decoration:=
+ none;color: rgb(119,119,119);min-width: 38px;box-sizing: border-box;width:=
+ 38px"><img class=3D"icon" src=3D"https://substackcdn.com/image/fetch/$s_!5=
+EGt!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubs=
+tack.com%2Ficon%2FNoteForwardIcon%3Fv%3D4%26height%3D36%26fill%3Dnone%26str=
+oke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" style=3D"bo=
+rder: none;vertical-align: middle;max-width: 18px" alt=3D""></a></td></tr><=
+/tbody></table></td></tr></tbody></table></td><td align=3D"right"><table ro=
+le=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0"><tbody><tr><td style=3D"vertical-align:middle;"><table role=3D"pre=
+sentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">=
+<tbody><tr><td align=3D"center"><a class=3D"email-button-outline" href=3D"h=
+ttps://open.substack.com/pub/natesilver/p/the-sad-and-self-inflicted-declin=
+e?utm_source=3Demail&redirect=3Dapp-store&utm_campaign=3Demail-read-in-app"=
+ style=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI=
+',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','S=
+egoe UI Symbol';display: inline-block;font-weight: 500;border: 1px solid rg=
+b(0,0,0,.1);border-radius: 9999px;text-transform: uppercase;font-size: 12px=
+;line-height: 12px;padding: 9px 14px;text-decoration: none;color: rgb(119,1=
+19,119);"><div class=3D"email-button-spacer" style=3D"font-size: 16px;line-=
+height: 26px;display: inline-block;vertical-align: middle;max-width: 0;min-=
+height: 18px;"></div><span class=3D"email-button-text" style=3D"vertical-al=
+ign: middle;margin-right: 4px">READ IN APP</span><img class=3D"icon text-ic=
+on" src=3D"https://substackcdn.com/image/fetch/$s_!ET-_!,w_36,c_scale,f_png=
+,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Ficon%2FLucid=
+eArrowUpRight%3Fv%3D4%26height%3D36%26fill%3Dnone%26stroke%3D%2523808080%26=
+strokeWidth%3D2" width=3D"18" height=3D"18" style=3D"min-width: 18px;min-he=
+ight: 18px;border: none;vertical-align: middle;margin-right: 0;margin-left:=
+ 0;max-width: 18px" alt=3D""></a></td></tr></tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr><tr height=3D"16"><td height=
+=3D"16" style=3D"font-size:0px;line-height:0;">&nbsp;</td></tr></tbody></ta=
+ble></div></div><div class=3D"post typography" dir=3D"auto" style=3D"--imag=
+e-offset-margin: -120px;padding: 32px 0 0 0;font-size: 16px;line-height: 26=
+px;"><div class=3D"body markup" dir=3D"auto" style=3D"text-align: initial;f=
+ont-size: 16px;line-height: 26px;width: 100%;word-break: break-word;margin-=
+bottom: 16px;"><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-hei=
+ght: 26px;font-size: 16px;margin-top: 0;"><em><span>It&#8217;s a busy week =
+here. I wrote over the weekend about public opinion on immigration, which h=
+as </span><a href=3D"https://substack.com/redirect/f650807a-fc8e-4ad1-8694-=
+9557b96bfea9?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0=
+h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decor=
+ation: none;">turned against</a><span> Trump after Minneapolis. I also have=
+ some big-picture thoughts that I&#8217;m trying to pull together that migh=
+t strike a more optimistic note than you&#8217;re probably seeing elsewhere=
+, especially given how much Trump </span><a href=3D"https://substack.com/re=
+direct/4e2a03eb-4ad2-4163-a468-fcda304d63c4?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4b=
+fEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.34262=
+94820717, 100%, 40%);text-decoration: none;">has had to backtrack</a><span>=
+=2E</span></em></p><p style=3D"margin: 0=
+ 0 20px 0;color: rgb(54,55,55);line-h=
+eight: 26px;font-size: 16px;"><em><span>We updated </span><a href=3D"https:=
+//substack.com/redirect/290fc09e-0d13-4b89-b7cd-082ec8271822?j=3DeyJ1IjoiaX=
+RqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"col=
+or: hsl(134.3426294820717, 100%, 40%);text-decoration: none;">ELWAY</a><spa=
+n> and </span><a href=3D"https://substack.com/redirect/9e5773d0-d121-4edc-9=
+94f-0e8564af6b61?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450Jl=
+NDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-d=
+ecoration: none;">QBERT</a><span> and will have a Super Bowl preview soon. =
+And I&#8217;m still going to get you the one-year-in update to </span><a hr=
+ef=3D"https://substack.com/redirect/8837a507-4d51-49bd-bbe4-e12e47b95bd1?j=
+=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D""=
+ style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decoration: none;">=
+113 Trump predictions</a><span> once the news cycle calms down a little bit=
+=2E But let&#8217;s see if we can get a=
+way with a relatively short newsletter=
+=2E</span></em></p><div class=3D"subscri=
+be-widget is-signed-up" data-componen=
+t-name=3D"SubscribeWidget" style=3D"margin: 0 0 1em;direction: ltr;font-siz=
+e: 16px;line-height: 26px;"><div class=3D"pencraft pc-reset button-wrapper"=
+ style=3D"text-decoration: unset;list-style: none;font-size: 16px;line-heig=
+ht: 26px;text-align: center;cursor: pointer;border-radius: 4px;"><a class=
+=3D"button subscribe-btn primary" href=3D"https://substack.com/redirect/2/e=
+yJlIjoiaHR0cHM6Ly93d3cubmF0ZXNpbHZlci5uZXQvc3Vic2NyaWJlP3V0bV9zb3VyY2U9cG9z=
+dCZ1dG1fY2FtcGFpZ249ZW1haWwtY2hlY2tvdXQmbmV4dD1odHRwcyUzQSUyRiUyRnd3dy5uYXR=
+lc2lsdmVyLm5ldCUyRnAlMkZ0aGUtc2FkLWFuZC1zZWxmLWluZmxpY3RlZC1kZWNsaW5lJnI9aX=
+RqOXMmdG9rZW49ZXlKMWMyVnlYMmxrSWpvek1UWXhNVEE0T0N3aWFXRjBJam94TnpZNU5UUTVNR=
+EEwTENKbGVIQWlPakUzTnpJeE5ERXdNRFFzSW1semN5STZJbkIxWWkweE1UazRNVEUySWl3aWMz=
+VmlJam9pWTJobFkydHZkWFFpZlEuVjNLZW1BMlBGZEFGMExiZ2tMeGt1NDd6ZkQ1dTI2VlhqY0p=
+vdU9GZ29UcyIsInAiOjE4NjAxMDI4OSwicyI6MTE5ODExNiwiZiI6dHJ1ZSwidSI6MzE2MTEwOD=
+gsImlhdCI6MTc2OTU0OTAwNCwiZXhwIjoyMDg1MTI1MDA0LCJpc3MiOiJwdWItMCIsInN1YiI6I=
+mxpbmstcmVkaXJlY3QifQ.sV51BoWQg4L4AD0ikIKURxCe9Pk8WIB_Z2AIfSsQ9n8?&utm_medi=
+um=3Demail&utm_source=3Dsubscribe-widget&utm_content=3D186010289" style=3D"=
+font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,H=
+elvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Sy=
+mbol';display: inline-block;box-sizing: border-box;cursor: pointer;border: =
+none;border-radius: 8px;font-size: 14px;line-height: 20px;font-weight: 600;=
+text-align: center;opacity: 1;outline: none;white-space: nowrap;text-decora=
+tion: none !important;margin: 0 auto;background-color: #04ff40;color: #3637=
+37 !important;padding: 12px 20px;height: auto;"><span style=3D"color: #3637=
+37;text-decoration: none;">Upgrade to paid</span></a></div></div><div style=
+=3D"font-size: 16px;line-height: 26px;"><hr style=3D"margin: 32px 0;padding=
+: 0;height: 1px;background: rgb(0,0,0,.1);border: none;"></div><div class=
+=3D"captioned-image-container-static" style=3D"font-size: 16px;line-height:=
+ 26px;margin: 32px auto;"><figure style=3D"width: 100%;margin: 0 auto;"><ta=
+ble class=3D"image-wrapper" width=3D"100%" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0" data-component-name=3D"Image2ToDOMStatic" style=3D"mso-pad=
+ding-alt: 1em 0 1.6em;"><tbody><tr><td style=3D"text-align: center;"></td><=
+td class=3D"content" align=3D"left" width=3D"1456" style=3D"text-align: cen=
+ter;"><a class=3D"image-link" target=3D"_blank" href=3D"https://substack.co=
+m/redirect/9e12b9da-54b4-4fc7-8211-f4ee999b5a04?j=3DeyJ1IjoiaXRqOXMifQ.8clZ=
+oP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"position: relati=
+ve;flex-direction: column;align-items: center;padding: 0;width: auto;height=
+: auto;border: none;text-decoration: none;display: block;margin: 0;"><img c=
+lass=3D"wide-image" data-attrs=3D"{&quot;src&quot;:&quot;https://substack-p=
+ost-media.s3.amazonaws.com/public/images/0d5eb14f-b68d-41b7-b067-59b1d32b8c=
+35_3000x2000.jpeg&quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&qu=
+ot;:null,&quot;imageSize&quot;:null,&quot;height&quot;:971,&quot;width&quot=
+;:1456,&quot;resizeWidth&quot;:null,&quot;bytes&quot;:2089934,&quot;alt&quo=
+t;:null,&quot;title&quot;:null,&quot;type&quot;:&quot;image/jpeg&quot;,&quo=
+t;href&quot;:null,&quot;belowTheFold&quot;:false,&quot;topImage&quot;:true,=
+&quot;internalRedirect&quot;:&quot;https://www.natesilver.net/i/186010289?i=
+mg=3Dhttps%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2=
+F0d5eb14f-b68d-41b7-b067-59b1d32b8c35_3000x2000.jpeg&quot;,&quot;isProcessi=
+ng&quot;:false,&quot;align&quot;:null,&quot;offset&quot;:false}" alt=3D"" w=
+idth=3D"550" height=3D"366.7925824175824" src=3D"https://substackcdn.com/im=
+age/fetch/$s_!LEGA!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/=
+https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0d5e=
+b14f-b68d-41b7-b067-59b1d32b8c35_3000x2000.jpeg" style=3D"border: none !imp=
+ortant;vertical-align: middle;display: block;-ms-interpolation-mode: bicubi=
+c;height: auto;margin-bottom: 0;width: auto !important;max-width: 100% !imp=
+ortant;margin: 0 auto;"></a></td><td style=3D"text-align: center;"></td></t=
+r></tbody></table><figcaption class=3D"image-caption" style=3D"box-sizing: =
+content-box;color: rgb(119,119,119);font-size: 14px;line-height: 20px;font-=
+weight: 400;letter-spacing: -.15px;margin-top: 8px;width: 70%;padding-left:=
+ 15%;padding-right: 15%;text-align: center;">Obligatory photo of the Washin=
+gton Post&#8217;s headquarters in Washington at around the time of Bezos&#8=
+217;s purchase of the paper. Win McNamee/Getty Images</figcaption></figure>=
+</div><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px=
+;font-size: 16px;"><span>The Washington Post, one of the very small handful=
+ of true </span><a href=3D"https://substack.com/redirect/057cc27b-7cd9-457d=
+-8008-b0cf40149d55?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450=
+JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text=
+-decoration: none;">newspapers of record</a><span> in the United States, is=
+ </span><a href=3D"https://substack.com/redirect/f243cf32-3e84-4169-8bec-17=
+9b52e30162?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5=
+gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decorat=
+ion: none;">reportedly considering a major round of layoffs</a><span>. Ther=
+e have been ominous signs, such as the Post cancelling plans to send its re=
+porters to the Winter Olympics (it </span><a href=3D"https://substack.com/r=
+edirect/a983eaad-a8ea-47a2-a337-2782911af243?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4=
+bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426=
+294820717, 100%, 40%);text-decoration: none;">later reversed the decision</=
+a><span>). Because the Post has been private since Amazon founder Jeff Bezo=
+s purchased it in 2013, there isn&#8217;t much reliable data on its financi=
+al condition.</span></p><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55)=
+;line-height: 26px;font-size: 16px;">However, there are various ways to mea=
+sure what platforms and publishers are gaining or rising in influence. Dirt=
+y little secret: sometimes I&#8217;ll make a chart or two, and that will be=
+ the basis for deciding whether it&#8217;s worth publishing a newsletter on=
+ a given subject. This is a case where the chart tells pretty much the whol=
+e story unto itself:</p><div class=3D"datawrapper-wrap static" data-compone=
+nt-name=3D"DatawrapperToDOMStatic" style=3D"font-size: 16px;line-height: 26=
+px;align-items: center;justify-content: center;display: block;"><div class=
+=3D"datawrapper-title" style=3D"line-height: 26px;font-family: system-ui,-a=
+pple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif=
+,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';font-size: 16px;fon=
+t-weight: bold;padding: 0 12px;">WaPo's Trump surge turned into a bust</div=
+><div class=3D"datawrapper-description" style=3D"line-height: 26px;font-fam=
+ily: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica=
+,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';fo=
+nt-size: 14px;padding: 0 12px;">Share of Memeorandum news coverage for the =
+trailing 30 days. Shaded areas indicate Trump terms</div><div style=3D"font=
+-size: 16px;line-height: 26px;"><a href=3D"https://substack.com/redirect/66=
+390ef3-41ac-45f9-b728-62663e1a7c03?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeo=
+clqM6WZ9ohmLc450JlNDm0h5gs" target=3D"_blank" rel=3D""><img class=3D"datawr=
+apper-wrap thumbnail" src=3D"https://substackcdn.com/image/fetch/$s_!Oiql!,=
+w_640,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstac=
+k-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff7871725-b33d-4f14-bd03-9=
+88b8195521b_1220x728.png" style=3D"border: none;vertical-align: middle;disp=
+lay: block;-ms-interpolation-mode: bicubic;max-width: 100%;height: auto;mar=
+gin: 0 auto;background-image: url(https://substack-post-media.s3.amazonaws.=
+com/public/images/f7871725-b33d-4f14-bd03-988b8195521b_1220x728.png)"></a><=
+/div></div><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height:=
+ 26px;font-size: 16px;"><span>This is data that I gathered from the news ag=
+gregation site </span><a href=3D"https://substack.com/redirect/e49f3ecd-ab2=
+8-43d2-b36b-4de0bceb7983?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9oh=
+mLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%=
+);text-decoration: none;">Memeorandum</a><span>, which algorithmically trac=
+ks which news and politics stories other people are linking to. Memeorandum=
+ has been around for almost 20 years now, and while I have some esoteric cr=
+itiques of its algorithm that aren&#8217;t worth getting into, it&#8217;s a=
+ good way to monitor which stories are getting traction. It also has a long=
+standing </span><a href=3D"https://substack.com/redirect/10fce09f-13c9-4416=
+-acb1-40eec04358a8?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450=
+JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text=
+-decoration: none;">leaderboard</a><span> that shows how many stories origi=
+nate at a given news outlet.</span></p><p style=3D"margin: 0 0 20px 0;color=
+: rgb(54,55,55);line-height: 26px;font-size: 16px;">Over the past 30 days, =
+for instance, about 14 percent of Memeorandum headlines &#8212; again, thes=
+e are the stories that other people are linking to and talking about &#8212=
+; originated at the New York Times, the highest for any news outlet. Anothe=
+r way to think about this is that the New York Times has about 14 percent o=
+f the overall &#8220;mindshare&#8221; for U.S. politics news coverage.</p><=
+p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-s=
+ize: 16px;">Note that I said &#8220;U.S. politics news coverage&#8221;; Mem=
+eorandum usually won&#8217;t pick up stories in sports, culture, internatio=
+nal news, etc.; basically, &#8220;just&#8221; politics or hard news stories=
+ that have clear political implications. For instance, their #2 outlet righ=
+t now is Politico, which pretty much only publishes in this category.</p><p=
+ style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-si=
+ze: 16px;">But this ought to play into the strengths of the Washington Post=
+, a brand leader in its coverage of American politics since the Watergate d=
+ays. But where is the Post? A distant fourth, with only about 5 percent of =
+mindshare, about one-third as much as the NYT.</p><p style=3D"margin: 0 0 2=
+0px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16px;">And as you c=
+an see from the chart, this is a rather abrupt change. Four years ago at th=
+is point, the Post actually ranked a bit higher than the Times by the same =
+measure.</p><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height=
+: 26px;font-size: 16px;"><span>Even in the pre-digital era, the New York Ti=
+mes was always </span><a href=3D"https://substack.com/redirect/d8702bce-123=
+a-4c5b-9592-3c7bf43ade3a?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9oh=
+mLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%=
+);text-decoration: none;">a little bigger</a><span> and certainly broader i=
+n its coverage than the Post, and this carried over into the late 2000s and=
+ early 2010s, when Memeorandum&#8217;s tracking begins. However, Donald Tru=
+mp&#8217;s 2016 election was a </span><a href=3D"https://substack.com/redir=
+ect/47d7d7f8-187e-4697-bdba-a3dc057884b4?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEi=
+ZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.34262948=
+20717, 100%, 40%);text-decoration: none;">boon for many publishers</a><span=
+>, especially those focused on American politics and who provided original =
+reporting on hard news. The Post had a particularly steep increase in the M=
+emeorandum data, catching up to and sometimes exceeding the Times in U.S. p=
+olitics coverage, while its digital subscriptions </span><a href=3D"https:/=
+/substack.com/redirect/61e23119-0af5-4d1b-ad5c-f27008a804ac?j=3DeyJ1IjoiaXR=
+qOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"colo=
+r: hsl(134.3426294820717, 100%, 40%);text-decoration: none;">roughly double=
+d</a><span> during Trump&#8217;s first term.</span></p><p style=3D"margin: =
+0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16px;"><span>T=
+he Post and Times both remained relatively strong during the first two year=
+s of Joe Biden&#8217;s term in office &#8212; though keep in mind there was=
+ plenty of hard news during this period, especially the COVID pandemic. By =
+the end of Biden&#8217;s tenure, however, the relative influence of both pu=
+blications was waning, perhaps part of a broader </span><a href=3D"https://=
+substack.com/redirect/d683ed04-4779-439d-8393-9abc953710b6?j=3DeyJ1IjoiaXRq=
+OXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color=
+: hsl(134.3426294820717, 100%, 40%);text-decoration: none;">vibe shift</a><=
+span> in news coverage against the center-left consensus that I&#8217;ve </=
+span><a href=3D"https://substack.com/redirect/dc668cdb-f4ab-4257-8181-1b74a=
+788eb3e?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs"=
+ rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decoration=
+: none;">sometimes called the Indigo Blob</a><span>.</span></p><p style=3D"=
+margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16px;"=
+><span>Now is not really the time or the place to provide an editorial crit=
+ique of the Post&#8217;s coverage during this period. I have friends and fo=
+rmer colleagues and the paper and I am deeply sympathetic to anyone whose j=
+ob is threatened there.</span><span class=3D"footnote-anchor-email" data-co=
+mponent-name=3D"FootnoteAnchorToDOMStatic" style=3D"font-size: 20px;">&#185=
+;</span><span> (Full disclosure: there were discussions between FiveThirtyE=
+ight and the Post at various points about a sale or collaboration. We had c=
+onversations with many news outlets over the years, but the Post was notewo=
+rthy for always being extremely professional, and I don&#8217;t have any ha=
+rd feelings. FiveThirtyEight also partnered with the Times from 2010 throug=
+h 2013, and I occasionally write freelance articles for the Times now.)</sp=
+an></p><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26p=
+x;font-size: 16px;"><span>The Times experienced significant internal strife=
+ in 2020, culminating in the </span><a href=3D"https://substack.com/redirec=
+t/ad3cb182-d8ac-498d-9095-4f7899b1183c?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZe=
+KXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820=
+717, 100%, 40%);text-decoration: none;">forced resignation of editorial pag=
+e editor James Bennet</a><span> for publishing an editorial by Republican S=
+enator Tom Cotton headlined &#8220;</span><a href=3D"https://substack.com/r=
+edirect/865be7f0-3082-46fa-92e1-a225373d2de9?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4=
+bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426=
+294820717, 100%, 40%);text-decoration: none;">Send In The Troops</a><span>&=
+#8221;. I&#8217;d argue, however, that the Post leaned further into its ant=
+i-Trump coverage than the Times did and was more discernibly left-wing &#82=
+12; perhaps &#8220;woke&#8221; &#8212; </span><a href=3D"https://substack.c=
+om/redirect/fe6d5fff-1c66-447a-97ae-373584dceb7a?j=3DeyJ1IjoiaXRqOXMifQ.8cl=
+ZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.=
+3426294820717, 100%, 40%);text-decoration: none;">especially on coverage of=
+ topics like tech</a><span>.</span></p><p style=3D"margin: 0 0 20px 0;color=
+: rgb(54,55,55);line-height: 26px;font-size: 16px;"><span>But then in Octob=
+er, 2024, Bezos </span><a href=3D"https://substack.com/redirect/0c5a3c85-23=
+40-4906-8157-0c76ce527eb5?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9o=
+hmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40=
+%);text-decoration: none;">quashed the paper&#8217;s planned endorsement</a=
+><span> of Kamala Harris. While I&#8217;m sympathetic to the idea that news=
+ outlets should not endorse political candidates &#8212; much of the audien=
+ce doesn&#8217;t understand the firewall between news and opinion pages &#8=
+212; the timing was poor, and it understandably played into concerns about =
+the </span><a href=3D"https://substack.com/redirect/6154f330-cd89-4e08-bba1=
+-826703a5ca02?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm=
+0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-deco=
+ration: none;">increasing assertiveness of billionaires</a><span> seeking t=
+o curry favor with the Trump administration and protect their financial int=
+erest. Around </span><a href=3D"https://substack.com/redirect/1f1a851c-ee83=
+-4fad-aba7-7fff69625e07?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohm=
+Lc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%)=
+;text-decoration: none;">250,000 people cancelled</a><span>, about 10 perce=
+nt of the Post&#8217;s digital subscriber base. Since then, the Post has al=
+so </span><a href=3D"https://substack.com/redirect/c19241b8-f63a-4743-861e-=
+8032403590a9?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0=
+h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decor=
+ation: none;">fired or let go</a><span> many of its liberal columnists (som=
+e of whom have wound up on Substack), </span><a href=3D"https://substack.co=
+m/redirect/cfb907f2-1bdf-4c89-8615-60c22ed42fd9?j=3DeyJ1IjoiaXRqOXMifQ.8clZ=
+oP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3=
+426294820717, 100%, 40%);text-decoration: none;">replaced its leadership te=
+am</a><span> with a goal of championing &#8220;personal liberties and free =
+markets,&#8221; and has </span><a href=3D"https://substack.com/redirect/bb9=
+b8dbb-6687-43d0-9a1d-a551d355d994?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoc=
+lqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, =
+100%, 40%);text-decoration: none;">also seen a massive exodus</a><span> fro=
+m traditional news reporters.</span></p><p style=3D"margin: 0 0 20px 0;colo=
+r: rgb(54,55,55);line-height: 26px;font-size: 16px;"><span>There&#8217;s no=
+thing wrong with personal liberties and free markets; I&#8217;m a </span><a=
+ href=3D"https://substack.com/redirect/f72d28a8-21b9-4edf-abd6-a6b2c3d99bce=
+?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D=
+"" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decoration: none;=
+">fan of these things myself</a><span>. Perhaps an explicitly centrist or c=
+enter-right outlet could be a good business if it were starting from scratc=
+h; this is </span><a href=3D"https://substack.com/redirect/2c065a35-f0f3-41=
+16-89ca-332f6e8888a4?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc4=
+50JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);te=
+xt-decoration: none;">arguably something of a blind-spot</a><span> even as =
+the center-right has been hollowed out, either joining Team MAGA or Team De=
+mocrat. But it&#8217;s understandable that many subscribers felt betrayed. =
+The Post rebuilt its brand from subscribers who wanted unflinching coverage=
+ of Trump, and then it pulled the rug out. And it </span><a href=3D"https:/=
+/substack.com/redirect/cb10abcb-8c61-4bd2-9b6b-644903dd29c7?j=3DeyJ1IjoiaXR=
+qOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"colo=
+r: hsl(134.3426294820717, 100%, 40%);text-decoration: none;">doesn&#8217;t =
+provide as much coverage</a><span> in areas ranging from culture to real es=
+tate to Wordle that have long been profit centers for the Times.</span></p>=
+<p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-=
+size: 16px;">And now it&#8217;s paying the price for that.</p><p style=3D"m=
+argin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16px;">=
+<span>Personally, if I were a centibillionaire, I&#8217;d buy a sports team=
+ rather than a newspaper; that sounds a lot more fun. But it&#8217;s hard t=
+o understand what Bezos thought he was getting into. The Post is </span><a =
+href=3D"https://substack.com/redirect/0d9115a7-fee1-4e8a-93f1-e2eb53e9a065?=
+j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc450JlNDm0h5gs" rel=3D"=
+" style=3D"color: hsl(134.3426294820717, 100%, 40%);text-decoration: none;"=
+>reportedly losing lots of money</a><span>. But it&#8217;s still a rounding=
+ error for Bezos, and if you lose 10 percent of your subscribers overnight =
+for a business with a large cost base, it&#8217;s naturally going to create=
+ problems. And Times </span><a href=3D"https://substack.com/redirect/abaf75=
+48-6109-4154-9747-efcba89fef16?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM=
+6WZ9ohmLc450JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100=
+%, 40%);text-decoration: none;">has consistently turned a healthy operating=
+ profit</a><span>.</span></p><p style=3D"margin: 0 0 20px 0;color: rgb(54,5=
+5,55);line-height: 26px;font-size: 16px;">The fracturing of the media ecosy=
+stem has produced winners (including Substack, certainly) as well as losers=
+=2E And outlets like the Wall Street Jo=
+urnal frequently provide excellent pol=
+itical coverage, in addition to their coverage of financial markets. But lo=
+cal and regional news coverage has been hollowed out. It would be good to h=
+ave at least a handful of truly muscular national news outlets to complemen=
+t all the niche publishers and opinion sites. We may be increasingly headin=
+g to the point where there are just one or two truly comprehensive national=
+ news brands, and a long tail of everything else.</p><div class=3D"subscrip=
+tion-widget-wrap" style=3D"font-size: 16px;line-height: 26px;"><div class=
+=3D"subscription-widget show-subscribe" style=3D"font-size: 16px;direction:=
+ ltr !important;font-weight: 400;text-decoration: none;font-family: system-=
+ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-=
+serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';color: #363737=
+;line-height: 1.5;max-width: 560px;margin: 24px auto;align-items: flex-star=
+t;display: block;text-align: center;padding: 0px 32px;"><div class=3D"pream=
+ble" style=3D"margin-top: 16px;font-family: system-ui,-apple-system,BlinkMa=
+cSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji=
+','Segoe UI Emoji','Segoe UI Symbol';font-size: 18px;max-width: 384px;width=
+: fit-content;line-height: 22px;display: flex;align-items: center;text-alig=
+n: center;font-weight: 400;margin-left: auto;margin-right: auto;"><p style=
+=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16=
+px;">Silver Bulletin is a reader-supported publication. To receive new post=
+s and support our work, please becoming a subscriber.</p></div><div class=
+=3D"subscribe-widget is-signed-up" data-component-name=3D"SubscribeWidget" =
+style=3D"margin: 0 0 1em;direction: ltr;font-size: 16px;line-height: 26px;"=
+><div class=3D"pencraft pc-reset button-wrapper" style=3D"text-decoration: =
+unset;list-style: none;font-size: 16px;line-height: 26px;text-align: center=
+;cursor: pointer;border-radius: 4px;"><a class=3D"button subscribe-btn prim=
+ary" href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cubmF0ZX=
+NpbHZlci5uZXQvc3Vic2NyaWJlP3V0bV9zb3VyY2U9cG9zdCZ1dG1fY2FtcGFpZ249ZW1haWwtY=
+2hlY2tvdXQmbmV4dD1odHRwcyUzQSUyRiUyRnd3dy5uYXRlc2lsdmVyLm5ldCUyRnAlMkZ0aGUt=
+c2FkLWFuZC1zZWxmLWluZmxpY3RlZC1kZWNsaW5lJnI9aXRqOXMmdG9rZW49ZXlKMWMyVnlYMmx=
+rSWpvek1UWXhNVEE0T0N3aWFXRjBJam94TnpZNU5UUTVNREEwTENKbGVIQWlPakUzTnpJeE5ERX=
+dNRFFzSW1semN5STZJbkIxWWkweE1UazRNVEUySWl3aWMzVmlJam9pWTJobFkydHZkWFFpZlEuV=
+jNLZW1BMlBGZEFGMExiZ2tMeGt1NDd6ZkQ1dTI2VlhqY0pvdU9GZ29UcyIsInAiOjE4NjAxMDI4=
+OSwicyI6MTE5ODExNiwiZiI6dHJ1ZSwidSI6MzE2MTEwODgsImlhdCI6MTc2OTU0OTAwNCwiZXh=
+wIjoyMDg1MTI1MDA0LCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.sV51BoW=
+Qg4L4AD0ikIKURxCe9Pk8WIB_Z2AIfSsQ9n8?&utm_medium=3Demail&utm_source=3Dsubsc=
+ribe-widget-preamble&utm_content=3D186010289" style=3D"font-family: system-=
+ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-=
+serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';display: inlin=
+e-block;box-sizing: border-box;cursor: pointer;border: none;border-radius: =
+8px;font-size: 14px;line-height: 20px;font-weight: 600;text-align: center;o=
+pacity: 1;outline: none;white-space: nowrap;text-decoration: none !importan=
+t;margin: 0 auto;background-color: #04ff40;color: #363737 !important;paddin=
+g: 12px 20px;height: auto;"><span style=3D"color: #363737;text-decoration: =
+none;">Upgrade to paid</span></a></div></div></div></div><div class=3D"foot=
+note" data-component-name=3D"FootnoteToDOMStatic" style=3D"line-height: 26p=
+x;display: flex;border-top: solid 1px rgb(0,0,0,.1);padding-top: 1.5em;font=
+-size: 90%;flex-direction: row;align-items: baseline;margin-bottom: 0;"><sp=
+an class=3D"footnote-number" style=3D"display: block;margin-right: 6px;min-=
+width: 24px;">1</span><div class=3D"footnote-content" style=3D"font-size: 1=
+6px;line-height: 26px;display: block;"><p style=3D"margin: 0 0 20px 0;color=
+: rgb(54,55,55);line-height: 26px;font-size: 16px;min-width: 10px;"><span>W=
+e have an </span><a href=3D"https://substack.com/redirect/fcb91e84-ddca-480=
+7-a2e9-f7476feacc40?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeKXeoclqM6WZ9ohmLc45=
+0JlNDm0h5gs" rel=3D"" style=3D"color: hsl(134.3426294820717, 100%, 40%);tex=
+t-decoration: none;">open job listing</a><span> for an assistant editor tha=
+t we&#8217;re now reviewing applications for; the deadline has passed but w=
+e&#8217;ll certainly make an exception if you&#8217;re facing an impending =
+layoff.</span></p></div></div></div></div><div class=3D"container-border" s=
+tyle=3D"margin: 32px 0 0;width: 100%;box-sizing: border-box;border-top: 1px=
+ solid #e1dde6;font-size: 16px;line-height: 26px;"></div><div class=3D"post=
+-cta typography markup" style=3D"--image-offset-margin: -120px;text-align: =
+initial;word-break: break-word;margin-bottom: 32px;margin: 32px 0;font-size=
+: 16px;line-height: 26px;"><p style=3D"color: rgb(54,55,55);margin: 0 auto =
+20px;text-align: center;width: 90%;line-height: 26px;font-size: 16px;margin=
+-top: 0;"><span class=3D"pencraft pc-reset reset-IxiVJZ" translated=3D"" st=
+yle=3D"list-style: none;color: unset;text-decoration: unset;margin: 0;">You=
+'re currently a free subscriber to <a href=3D"https://substack.com/redirect=
+/4a1cc0a4-c470-4115-b071-324c1ecfb9fa?j=3DeyJ1IjoiaXRqOXMifQ.8clZoP4bfEiZeK=
+XeoclqM6WZ9ohmLc450JlNDm0h5gs" style=3D"color: hsl(134.3426294820717, 100%,=
+ 40%);text-decoration: none;">Silver Bulletin</a>. For the full experience,=
+ <a href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cubmF0ZXN=
+pbHZlci5uZXQvc3Vic2NyaWJlP3V0bV9zb3VyY2U9cG9zdCZ1dG1fY2FtcGFpZ249ZW1haWwtY2=
+hlY2tvdXQmbmV4dD1odHRwcyUzQSUyRiUyRnd3dy5uYXRlc2lsdmVyLm5ldCUyRnAlMkZ0aGUtc=
+2FkLWFuZC1zZWxmLWluZmxpY3RlZC1kZWNsaW5lJnI9aXRqOXMmdG9rZW49ZXlKMWMyVnlYMmxr=
+SWpvek1UWXhNVEE0T0N3aWFXRjBJam94TnpZNU5UUTVNREEwTENKbGVIQWlPakUzTnpJeE5ERXd=
+NRFFzSW1semN5STZJbkIxWWkweE1UazRNVEUySWl3aWMzVmlJam9pWTJobFkydHZkWFFpZlEuVj=
+NLZW1BMlBGZEFGMExiZ2tMeGt1NDd6ZkQ1dTI2VlhqY0pvdU9GZ29UcyIsInAiOjE4NjAxMDI4O=
+SwicyI6MTE5ODExNiwiZiI6dHJ1ZSwidSI6MzE2MTEwODgsImlhdCI6MTc2OTU0OTAwNCwiZXhw=
+IjoyMDg1MTI1MDA0LCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.sV51BoWQ=
+g4L4AD0ikIKURxCe9Pk8WIB_Z2AIfSsQ9n8?&utm_source=3Dsubstack&utm_medium=3Dema=
+il&utm_content=3Dpostcta" style=3D"color: hsl(134.3426294820717, 100%, 40%)=
+;text-decoration: none;">upgrade your subscription.</a></span></p><p class=
+=3D"cta-box" style=3D"color: rgb(54,55,55);margin: 0 auto 20px;width: 90%;l=
+ine-height: 26px;font-size: 16px;margin-bottom: 0;text-align: center;margin=
+-left: auto;margin-right: auto;"><a class=3D"button primary" role=3D"button=
+" href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cubmF0ZXNpb=
+HZlci5uZXQvc3Vic2NyaWJlP3V0bV9zb3VyY2U9cG9zdCZ1dG1fY2FtcGFpZ249ZW1haWwtY2hl=
+Y2tvdXQmbmV4dD1odHRwcyUzQSUyRiUyRnd3dy5uYXRlc2lsdmVyLm5ldCUyRnAlMkZ0aGUtc2F=
+kLWFuZC1zZWxmLWluZmxpY3RlZC1kZWNsaW5lJnI9aXRqOXMmdG9rZW49ZXlKMWMyVnlYMmxrSW=
+pvek1UWXhNVEE0T0N3aWFXRjBJam94TnpZNU5UUTVNREEwTENKbGVIQWlPakUzTnpJeE5ERXdNR=
+FFzSW1semN5STZJbkIxWWkweE1UazRNVEUySWl3aWMzVmlJam9pWTJobFkydHZkWFFpZlEuVjNL=
+ZW1BMlBGZEFGMExiZ2tMeGt1NDd6ZkQ1dTI2VlhqY0pvdU9GZ29UcyIsInAiOjE4NjAxMDI4OSw=
+icyI6MTE5ODExNiwiZiI6dHJ1ZSwidSI6MzE2MTEwODgsImlhdCI6MTc2OTU0OTAwNCwiZXhwIj=
+oyMDg1MTI1MDA0LCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.sV51BoWQg4=
+L4AD0ikIKURxCe9Pk8WIB_Z2AIfSsQ9n8?&utm_source=3Dsubstack&utm_medium=3Demail=
+&utm_content=3Dpostcta" style=3D"font-family: system-ui,-apple-system,Blink=
+MacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emo=
+ji','Segoe UI Emoji','Segoe UI Symbol';display: inline-block;box-sizing: bo=
+rder-box;cursor: pointer;border: none;height: 40px;border-radius: 8px;font-=
+size: 14px;line-height: 20px;font-weight: 600;text-align: center;padding: 1=
+0px 20px;margin: 0;opacity: 1;outline: none;white-space: nowrap;color: #363=
+737 !important;text-decoration: none !important;background-color: #04ff40;"=
+>Upgrade to paid</a></p></div><table class=3D"email-ufi-2-bottom" role=3D"p=
+resentation" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" style=3D"border-top: 1px solid rgb(0,0,0,.1);border-bottom: 1px solid rgb=
+(0,0,0,.1);min-width: 100%;"><tbody><tr height=3D"16"><td height=3D"16" sty=
+le=3D"font-size:0px;line-height:0;">&nbsp;</td></tr><tr><td><table role=3D"=
+presentation" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0"><tbody><tr><td><table role=3D"presentation" width=3D"auto" border=3D"0" =
+cellspacing=3D"0" cellpadding=3D"0" style=3D"margin:0 auto;"><tbody><tr><td=
+ style=3D"vertical-align:middle;"><table role=3D"presentation" width=3D"aut=
+o" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D=
+"center"><a class=3D"email-button-outline" href=3D"https://substack.com/app=
+-link/post?publication_id=3D1198116&post_id=3D186010289&utm_source=3Dsubsta=
+ck&isFreemail=REDACTED&submitLike=3Dtrue&token=REDACTED&utm_medium=3Demail&utm_campaign=3Dema=
+il-reaction&r=3DREDACTED" style=3D"font-family: system-ui,-apple-system,BlinkM=
+acSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoj=
+i','Segoe UI Emoji','Segoe UI Symbol';display: inline-block;font-weight: 50=
+0;border: 1px solid rgb(0,0,0,.1);border-radius: 9999px;text-transform: upp=
+ercase;font-size: 12px;line-height: 12px;padding: 9px 14px;text-decoration:=
+ none;color: rgb(119,119,119);"><img class=3D"icon" src=3D"https://substack=
+cdn.com/image/fetch/$s_!PeVs!,w_36,c_scale,f_png,q_auto:good,fl_progressive=
+:steep/https%3A%2F%2Fsubstack.com%2Ficon%2FLucideHeart%3Fv%3D4%26height%3D3=
+6%26fill%3Dnone%26stroke%3D%2523808080%26strokeWidth%3D2" width=3D"18" heig=
+ht=3D"18" style=3D"margin-right: 8px;min-width: 18px;min-height: 18px;borde=
+r: none;vertical-align: middle;max-width: 18px" alt=3D""><span class=3D"ema=
+il-button-text" style=3D"vertical-align: middle;">Like</span></a></td></tr>=
+</tbody></table></td><td width=3D"8" style=3D"min-width: 8px"></td><td styl=
+e=3D"vertical-align:middle;"><table role=3D"presentation" width=3D"auto" bo=
+rder=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"cent=
+er"><a class=3D"email-button-outline" href=3D"https://substack.com/app-link=
+/post?publication_id=3D1198116&post_id=3D186010289&utm_source=3Dsubstack&ut=
+m_medium=3Demail&isFreemail=REDACTED&comments=3Dtrue&token=REDACTED&r=3DREDACTED&utm_campaign=3Demail-half-magic=
+-comments&action=3Dpost-comment&utm_source=3Dsubstack&utm_medium=3Demail" s=
+tyle=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',=
+Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Seg=
+oe UI Symbol';display: inline-block;font-weight: 500;border: 1px solid rgb(=
+0,0,0,.1);border-radius: 9999px;text-transform: uppercase;font-size: 12px;l=
+ine-height: 12px;padding: 9px 14px;text-decoration: none;color: rgb(119,119=
+,119);"><img class=3D"icon" src=3D"https://substackcdn.com/image/fetch/$s_!=
+x1tS!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsub=
+stack.com%2Ficon%2FLucideComments%3Fv%3D4%26height%3D36%26fill%3Dnone%26str=
+oke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" style=3D"ma=
+rgin-right: 8px;min-width: 18px;min-height: 18px;border: none;vertical-alig=
+n: middle;max-width: 18px" alt=3D""><span class=3D"email-button-text" style=
+=3D"vertical-align: middle;">Comment</span></a></td></tr></tbody></table></=
+td><td width=3D"8" style=3D"min-width: 8px"></td><td style=3D"vertical-alig=
+n:middle;"><table role=3D"presentation" width=3D"auto" border=3D"0" cellspa=
+cing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"center"><a class=3D"em=
+ail-button-outline" href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM=
+6Ly9vcGVuLnN1YnN0YWNrLmNvbS9wdWIvbmF0ZXNpbHZlci9wL3RoZS1zYWQtYW5kLXNlbGYtaW=
+5mbGljdGVkLWRlY2xpbmU_dXRtX3NvdXJjZT1zdWJzdGFjayZ1dG1fbWVkaXVtPWVtYWlsJnV0b=
+V9jYW1wYWlnbj1lbWFpbC1yZXN0YWNrLWNvbW1lbnQmYWN0aW9uPXJlc3RhY2stY29tbWVudCZy=
+PWl0ajlzJnRva2VuPWV5SjFjMlZ5WDJsa0lqb3pNVFl4TVRBNE9Dd2ljRzl6ZEY5cFpDSTZNVGc=
+yTURFd01qZzVMQ0pwWVhRaU9qRTNOamsxTkRrd01EUXNJbVY0Y0NJNk1UYzNNakUwTVRBd05Dd2=
+lhWE56SWpvaWNIVmlMVEV4T1RneE1UWWlMQ0p6ZFdJaU9pSndiM04wTFhKbFlXTjBhVzl1SW4wL=
+nE0bWJuSXNXUzk4VnVtd2V4clJQNjR2TDZQTVBCMTgwY3Juc21jMmVoYlkiLCJwIjoxODYwMTAy=
+ODksInMiOjExOTgxMTYsImYiOnRydWUsInUiOjMxNjExMDg4LCJpYXQiOjE3Njk1NDkwMDQsImV=
+4cCI6MjA4NTEyNTAwNCwiaXNzIjoicHViLTAiLCJzdWIiOiJsaW5rLXJlZGlyZWN0In0.KJrRRQ=
+vyfClYCIRdpTWv_xykiqEShsV01ZuwBLt8kH8?&utm_source=3Dsubstack&utm_medium=3De=
+mail" style=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Seg=
+oe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoj=
+i','Segoe UI Symbol';display: inline-block;font-weight: 500;border: 1px sol=
+id rgb(0,0,0,.1);border-radius: 9999px;text-transform: uppercase;font-size:=
+ 12px;line-height: 12px;padding: 9px 14px;text-decoration: none;color: rgb(=
+119,119,119);"><img class=3D"icon" src=3D"https://substackcdn.com/image/fet=
+ch/$s_!5EGt!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2=
+F%2Fsubstack.com%2Ficon%2FNoteForwardIcon%3Fv%3D4%26height%3D36%26fill%3Dno=
+ne%26stroke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" sty=
+le=3D"margin-right: 8px;min-width: 18px;min-height: 18px;border: none;verti=
+cal-align: middle;max-width: 18px" alt=3D""><span class=3D"email-button-tex=
+t" style=3D"vertical-align: middle;">Restack</span></a></td></tr></tbody></=
+table></td></tr></tbody></table></td><td align=3D"right"><table role=3D"pre=
+sentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">=
+<tbody><tr></tr></tbody></table></td></tr></tbody></table></td></tr><tr hei=
+ght=3D"16"><td height=3D"16" style=3D"font-size:0px;line-height:0;">&nbsp;<=
+/td></tr></tbody></table><div class=3D"footer footer-ZM59BM" style=3D"color=
+: rgb(119,119,119);text-align: center;font-size: 16px;line-height: 26px;pad=
+ding: 24px0;"><div style=3D"font-size: 16px;line-height: 26px;padding-botto=
+m: 24px"><p class=3D"pencraft pc-reset color-secondary-ls1g8s size-12-mmZ61=
+m reset-IxiVJZ small meta-B2bqa5" style=3D"list-style: none;font-family: sy=
+stem-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,=
+sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';padding-b=
+ottom: 0;font-size: 12px;line-height: 16px;margin: 0;color: rgb(119,119,119=
+);text-decoration: unset;">&#169; 2026 <span>Nate Silver</span><br>548 Mark=
+et Street PMB 72296, San Francisco, CA 94104 <br><a href=3D"https://substac=
+k.com/redirect/2/eyJlIjoiaHR0cHM6Ly93d3cubmF0ZXNpbHZlci5uZXQvYWN0aW9uL2Rpc2=
+FibGVfZW1haWw_dG9rZW49ZXlKMWMyVnlYMmxrSWpvek1UWXhNVEE0T0N3aWNHOXpkRjlwWkNJN=
+k1UZzJNREV3TWpnNUxDSnBZWFFpT2pFM05qazFORGt3TURRc0ltVjRjQ0k2TVRnd01UQTROVEF3=
+TkN3aWFYTnpJam9pY0hWaUxURXhPVGd4TVRZaUxDSnpkV0lpT2lKa2FYTmhZbXhsWDJWdFlXbHN=
+JbjAuU1FORVZ0Z3ZaUUF2RUVMcFUwbmFEVm1YdGpRY2tKODhDUjVzdXJDT05zNCIsInAiOjE4Nj=
+AxMDI4OSwicyI6MTE5ODExNiwiZiI6dHJ1ZSwidSI6MzE2MTEwODgsImlhdCI6MTc2OTU0OTAwN=
+CwiZXhwIjoyMDg1MTI1MDA0LCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.r=
+jXKJOB-0iERJGlJDKmR5EDPOxEaZ-g7cL7LCDk8OnU?" style=3D"color: hsl(134.342629=
+4820717, 100%, 40%);text-decoration: none;"><span style=3D"color: rgb(119,1=
+19,119);text-decoration: underline;">Unsubscribe</span></a></p></div><p cla=
+ss=3D"footerSection-EHR0jG small powered-by-substack" style=3D"padding: 0 2=
+4px;font-size: 12px;line-height: 20px;margin: 0;color: rgb(119,119,119);fon=
+t-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helv=
+etica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbo=
+l';padding-bottom: 0;margin-top: 0;"><a href=3D"https://substack.com/redire=
+ct/2/eyJlIjoiaHR0cHM6Ly9zdWJzdGFjay5jb20vc2lnbnVwP3V0bV9zb3VyY2U9c3Vic3RhY2=
+smdXRtX21lZGl1bT1lbWFpbCZ1dG1fY29udGVudD1mb290ZXImdXRtX2NhbXBhaWduPWF1dG9ma=
+WxsZWQtZm9vdGVyJmZyZWVTaWdudXBFbWFpbD1rb3phay5tYXRldXN6QGdtYWlsLmNvbSZyPWl0=
+ajlzIiwicCI6MTg2MDEwMjg5LCJzIjoxMTk4MTE2LCJmIjp0cnVlLCJ1IjozMTYxMTA4OCwiaWF=
+0IjoxNzY5NTQ5MDA0LCJleHAiOjIwODUxMjUwMDQsImlzcyI6InB1Yi0wIiwic3ViIjoibGluay=
+1yZWRpcmVjdCJ9.6HpqW-U54GnP5y_95svtLm_1MbiNsHnH__bl5-_JFk4?" style=3D"color=
+: hsl(134.3426294820717, 100%, 40%);text-decoration: none;display: inline-b=
+lock;margin: 0 4px;"><img src=3D"https://substackcdn.com/image/fetch/$s_!Lk=
+rL!,w_270,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsub=
+stack.com%2Fimg%2Femail%2Fpublish-button%402x.png" srcset=3D"https://substa=
+ckcdn.com/image/fetch/$s_!wgfj!,w_135,c_limit,f_auto,q_auto:good,fl_progres=
+sive:steep/https%3A%2F%2Fsubstack.com%2Fimg%2Femail%2Fpublish-button.png, h=
+ttps://substackcdn.com/image/fetch/$s_!LkrL!,w_270,c_limit,f_auto,q_auto:go=
+od,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Fimg%2Femail%2Fpublish-=
+button%402x.png 2x, https://substackcdn.com/image/fetch/$s_!KjtY!,w_405,c_l=
+imit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Fi=
+mg%2Femail%2Fpublish-button%403x.png 3x" width=3D"135" alt=3D"Start writing=
+" height=3D"40" style=3D"max-width: 550px;border: none !important;vertical-=
+align: middle;"></a></p></div></div></td><td></td></tr></tbody></table><img=
+ src=3D"https://eotrx.substackcdn.com/open?token=REDACTED=
+MjExLjMuMTRkNWE3Njk2YWM5ZTg0YUBtZy1kMS5zdWJzdGFjay5jb20-IiwidSI6MzE2MTEwODg=
+sInIiOiJrb3phay5tYXRldXN6QGdtYWlsLmNvbSIsImQiOiJtZy1kMS5zdWJzdGFjay5jb20iLC=
+JwIjoxODYwMTAyODksInQiOiJuZXdzbGV0dGVyIiwiYSI6ImV2ZXJ5b25lIiwicyI6MTE5ODExN=
+iwiYyI6InBvc3QiLCJmIjp0cnVlLCJwb3NpdGlvbiI6ImJvdHRvbSIsImlhdCI6MTc2OTU0OTAw=
+NCwiZXhwIjoxNzcyMTQxMDA0LCJpc3MiOiJwdWItMCIsInN1YiI6ImVvIn0.sVlqPtZEJ4fJXDx=
+qNdxtkDO3EimFq0rXcn-hbr2qj_o" alt=3D"" width=3D"1" height=3D"1" border=3D"0=
+" style=3D"height:1px !important;width:1px !important;border-width:0 !impor=
+tant;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !imp=
+ortant;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 !=
+important;padding-right:0 !important;padding-left:0 !important;"/><img widt=
+h=3D"1" height=3D"1" alt=3D"" src=3D"https://email.mg-d1.substack.com/o/eJx=
+E0N2q6yAQhuGrqWc7OCYx5sBrCaNOs6VRi45dpFe_6A-s02_g5WE8Mu2lnvZeGotgx9VJ47UgC4=
+te52mVchaUMB7bTpkqMoUN-e86aSPFfwuwAAVC1Np5cqCkN-M8B7fIEZZrENEqqbQEtShQCmAYB=
+5jCjIteNfqVzISXSab9X4ChddcY_W3wJYnYtmulN8Fy7SRe0g17iJQ9WXpQPUv-zjFYMFqCVGb9=
+LHzeyWb6aQcxUxX37jZfUuo58rlRRndQ-Ia7O6JHjiW_Q7AaAC2qvZUn3oaETL09L5PcX5g3rnU=
+XSsKYbUamFo8HVcGfZ_ZG9dUZQQNIY8TDqt8AAAD__8RJeb0"></body></html>
+--f0ae7830a4d0266e40881b0b103eceb3b159356b3925300c86a44b80b552--
