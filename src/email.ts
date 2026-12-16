@@ -20,6 +20,17 @@ export function serve(doc: string, metadata: EmailMetadata | null) {
 	});
 }
 
+/** Why an email isn't worth reading later, or null if it should be kept. */
+export function skipReason(doc: string, metadata: EmailMetadata): string | null {
+	// Substack renders this block only when the post is cut off for free subscribers
+	if (doc.includes('data-component-name="Paywall"')) return "paywalled preview";
+	if (doc.includes("This is your receipt for invoice")) return "receipt";
+	if (metadata.subject.startsWith("Open Thread")) return "open thread";
+	// Money Stuff podcast episodes don't always say so in the subject
+	if (doc.includes("moneypod@bloomberg.net")) return "podcast announcement";
+	return null;
+}
+
 export async function parseEmail(message: ForwardableEmailMessage) {
 	const rawEmail = await new Response(message.raw).text();
 	const parsed = await PostalMime.parse(rawEmail);

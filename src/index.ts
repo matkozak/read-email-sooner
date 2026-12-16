@@ -1,4 +1,4 @@
-import { parseEmail, serve, EmailMetadata } from "./email";
+import { parseEmail, serve, skipReason, EmailMetadata } from "./email";
 
 const KV_TTL_SECONDS = 30 * 24 * 60 * 60;
 
@@ -32,6 +32,11 @@ export default {
 		}
 
 		const { doc, metadata } = await parseEmail(message);
+		const reason = skipReason(doc, metadata);
+		if (reason) {
+			console.log(`skipped (${reason}): ${metadata.from} - ${metadata.subject}`);
+			return;
+		}
 		await env.EMAIL_KV.put(key, doc, { metadata, expirationTtl: KV_TTL_SECONDS });
 		const credentials = btoa(`${env.INSTAPAPER_USERNAME}:${env.INSTAPAPER_PASSWORD}`);
 		await fetch("https://www.instapaper.com/api/add", {
