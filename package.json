@@ -2,6 +2,7 @@
 	"name": "read-email-sooner",
 	"version": "0.0.1",
 	"private": true,
+	"packageManager": "pnpm@12.28.0",
 	"scripts": {
 		"deploy": "wrangler deploy",
 		"dev": "wrangler dev",
